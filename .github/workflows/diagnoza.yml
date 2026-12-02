@@ -17,11 +17,13 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: "IndexNow: 33bots.de i 33bots.at"
-        run: mkdir -p badania/wyniki/po-wdrozeniu && python3 badania/indexnow_de.py badania/wyniki/po-wdrozeniu/2026-11-27-indexnow.json d26cc6827bff8b3fdaebd366644a7aec
+      - name: whois
+        run: sudo apt-get install -y -qq whois >/dev/null || true
+      - name: "Robonova: strona .pl i stan domen"
+        run: mkdir -p badania/wyniki/po-wdrozeniu && python3 badania/robonova.py badania/wyniki/po-wdrozeniu/2026-12-02-robonova.json
       - name: Zapis wyników na gałąź
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add badania/wyniki
-          git commit -q -m "Wyniki: IndexNow 27.11" && git push -q origin HEAD:diagnoza-domen
+          git commit -q -m "Wyniki: robonova 02.12" && git push -q origin HEAD:diagnoza-domen
