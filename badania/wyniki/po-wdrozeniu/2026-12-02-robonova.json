@@ -1,0 +1,1252 @@
+{
+ "dns_robonova.pl": "185.208.164.77",
+ "dns_www.robonova.pl": "185.208.164.77",
+ "dns_robonova.de": "34.117.176.22",
+ "dns_www.robonova.de": "34.117.176.22",
+ "dns_robonova.com": "76.223.54.146",
+ "dns_robonova.eu": "brak: [Errno -2] Name or service not known",
+ "whois_robonova.de": "% Restricted rights.\n% \n% Terms and Conditions of Use\n% \n% The above data may only be used within the scope of technical or\n% administrative necessities of Internet operation or to remedy legal\n% problems.\n% The use for other purposes, in particular for advertising, is not permitted.\n% \n% The DENIC whois service on port 43 doesn't disclose any information concerning\n% the domain holder, general request and abuse contact.\n% This information can be obtained through use of our web-based whois service\n% available at the DENIC website:\n% https://webwhois.denic.de/?lang=en\n% \n% \n\nDomain: robonova.de\nNserver: ns1.gofruits.co\nNserver: ns2.gofruits.co\nStatus: connect\nChanged: 2026-04-15T04:25:40+02:00\n",
+ "whois_robonova.pl": "DOMAIN NAME:                    robonova.pl\nregistrant type:                individual\nnameservers:                    ns1.cyberfolks.pl. [94.152.254.111]\n                                ns2.cyberfolks.pl. [94.152.255.111]\n                                ns3.cyberfolks.pl. [94.152.254.161]\ncreated:                        2026.11.14 21:39:29\nlast modified:                  2026.11.14 21:39:31\nrenewal date:                   2027.11.14 21:39:29\n\noption:                         no\n\ndnssec:                         Unsigned\n\nREGISTRAR:\ncyber_Folks S.A.\nul. Wierzbięcice 1B\n61-569 Poznań\nPolska/Poland\nTel: +48.122963663\nhttps://cyberfolks.pl/\ndomeny@cyberfolks.pl\n\nWHOIS database responses:       https://dns.pl/en/whois\n\nWHOIS displays data with a delay not exceeding 15 minutes in relation to the .pl Registry system\n\n",
+ "whois_robonova.eu": "% The WHOIS service offered by EURid and the access to the records\n% in the EURid WHOIS database are provided for information purposes\n% only. It allows persons to check whether a specific domain name\n% is still available or not and to obtain information related to\n% the registration records of existing domain names.\n%\n% EURid cannot, under any circumstances, be held liable in case the\n% stored information would prove to be wrong, incomplete or not\n% accurate in any sense.\n%\n% By submitting a query, you agree not to use the information made\n% available to:\n%\n% - allow, enable or otherwise support the transmission of unsolicited,\n%   commercial advertising or other solicitations whether via email or\n%   otherwise;\n% - target advertising in any possible way;\n% - cause nuisance in any possible way by sending messages to registrants,\n%   whether by automated, electronic processes capable of enabling\n%   high volumes or by other possible means.\n%\n% Without prejudice to the above, it is explicitly forbidden to extract,\n% copy and/or use or re-utilise in any form and by any means\n% (electronically or not) the whole or a quantitatively or qualitatively\n% substantial part of the contents of the WHOIS database without prior\n% and explicit permission by EURid, nor in any attempt hereof, to apply\n% automated, electronic processes to EURid (or its systems).\n%\n% You agree that any reproduction and/or transmission of data for\n% commercial purposes will always be considered as the extraction of a\n% substantial part of the content of the WHOIS database.\n%\n% By submitting the query, you agree to abide by this policy and accept\n% that EURid can take measures to limit the use of its WHOIS services\n% to protect the privacy of its registrants or the integrity\n% of the database.\n%\n% The EURid WHOIS service on port 43 (textual WHOIS) never discloses\n% any information concerning the registrant.\n% Registrant and on-site contact information can be obtained through use of the\n% web-based WHOIS service available from the EURid website www.eurid.eu\n%\n% WHOIS robonova.eu\nDomain: robonova.eu\nScript: LATIN\nStatus: AVAILABLE\n",
+ "whois_robonova.com": "   Domain Name: ROBONOVA.COM\n   Registry Domain ID: 1953269143_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.hosting.kr\n   Registrar URL: http://HOSTING.KR\n   Updated Date: 2026-11-22T06:35:15Z\n   Creation Date: 2015-08-15T18:32:20Z\n   Registry Expiry Date: 2027-08-15T18:32:20Z\n   Registrar: Megazone Corp., dba HOSTING.KR\n   Registrar IANA ID: 1489\n   Registrar Abuse Contact Email: abuse@hosting.kr\n   Registrar Abuse Contact Phone: +82.216447378\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Name Server: NS1.AFTERNIC.COM\n   Name Server: NS2.AFTERNIC.COM\n   DNSSEC: unsigned\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n>>> Last update of whois database: 2026-12-02T17:43:43Z <<<\n\nFor more information on Whois status codes, please visit https://icann.org/epp\n\nNOTICE: The expiration date displayed in this record is the date the\nregistrar's sponsorship of the domain name registration in the registry is\ncurrently set to expire. This date does not necessarily reflect the expiration\ndate of the domain name registrant's agreement with the sponsoring\nregistrar.  Users may consult the sponsoring registrar's Whois database to\nview the registrar's reported date of expiration for this registration.\n\nTERMS OF USE: You are not authorized to access or query our Whois\ndatabase through the use of electronic processes that are high-volume and\nautomated except as reasonably necessary to register domain names or\nmodify existing registrations; the Data in VeriSign Global Registry\nServices' (\"VeriSign\") Whois database is provided by VeriSign for\ninformation purposes only, and to assist persons in obtaining information\nabout or related to a domain name registration record. VeriSign does not\nguarantee its accuracy. By submitting a Whois query, you agree to abide\nby the following terms of use: You agree that you may use this Data only\nfor lawful purposes and that under no circumstances will you use this Data\nto: (1) allow, enable, or otherwise support the transmission of mass\nunsolicited, commercial advertising or solicitations via e-mail, telephone,\nor facsimile; or (2) enable high volume, automated, electronic processes\nthat apply to VeriSign (or its computer systems). The compilation,\nrepackaging, dissemination or other use of this Data is expressly\nprohibited without the prior written consent of VeriSign. You agree not to\nuse electronic processes that are automated and high-volume to access or\nqu",
+ "glowna": {
+  "kod": 200,
+  "koncowy": "https://robonova.pl/",
+  "title": "Wynajem robota humanoidalnego — od 5 500 zł | Robonova",
+  "description": "Wynajem robota humanoidalnego na imprezy, wesela i gale w całej Polsce. Małe pakiety od 3 500 zł netto, cenę sprawdzisz od razu w kalkulatorze.",
+  "lang": "pl",
+  "naglowki": [
+   [
+    "h1",
+    "Wynajem robota humanoidalnego"
+   ],
+   [
+    "h2",
+    "Program dnia"
+   ],
+   [
+    "h2",
+    "Realizacje"
+   ],
+   [
+    "h2",
+    "Wydarzenia"
+   ],
+   [
+    "h2",
+    "Cennik"
+   ],
+   [
+    "h2",
+    "Kalkulator"
+   ],
+   [
+    "h2",
+    "Karta techniczna"
+   ],
+   [
+    "h2",
+    "Współpraca"
+   ],
+   [
+    "h2",
+    "Pytania"
+   ],
+   [
+    "h2",
+    "Poradnik"
+   ],
+   [
+    "h3",
+    "Dlaczego robot humanoidalny się nie przewraca?"
+   ],
+   [
+    "h3",
+    "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie"
+   ],
+   [
+    "h3",
+    "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+   ],
+   [
+    "h3",
+    "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+   ],
+   [
+    "h2",
+    "Napisz, kiedy i gdzie."
+   ]
+  ],
+  "linki": [
+   [
+    "https://robonova.pl/#tresc",
+    "Przejdź do treści"
+   ],
+   [
+    "https://robonova.pl/kalkulator/",
+    "Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulat"
+   ],
+   [
+    "https://robonova.pl/",
+    "Robonova"
+   ],
+   [
+    "tel:+48735053659",
+    "Zadzwoń"
+   ],
+   [
+    "https://robonova.pl/#wydarzenia",
+    "Wydarzenia"
+   ],
+   [
+    "https://robonova.pl/#realizacje",
+    "Realizacje"
+   ],
+   [
+    "https://robonova.pl/cennik/",
+    "Cennik"
+   ],
+   [
+    "https://robonova.pl/kalkulator/",
+    "Kalkulator"
+   ],
+   [
+    "https://robonova.pl/robot-unitree-g1/",
+    "Robot"
+   ],
+   [
+    "https://robonova.pl/miasta/",
+    "Miasta"
+   ],
+   [
+    "https://robonova.pl/poradnik/",
+    "Poradnik"
+   ],
+   [
+    "https://robonova.pl/#kontakt",
+    "Sprawdź wolny termin"
+   ],
+   [
+    "https://robonova.pl/#kalkulator",
+    "Policz cenę od razu"
+   ],
+   [
+    "https://robonova.pl/#kontakt",
+    "Sprawdź wolny termin"
+   ],
+   [
+    "https://robonova.pl/robot-na-event-firmowy/",
+    "Event firmowy Integracje, wigilie firmowe i spotkania roczne"
+   ],
+   [
+    "https://robonova.pl/robot-na-wesele/",
+    "Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi"
+   ],
+   [
+    "https://robonova.pl/robot-na-gale/",
+    "Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na p"
+   ],
+   [
+    "https://robonova.pl/robot-do-galerii-handlowej/",
+    "Galeria handlowa Akcje promocyjne i weekendy tematyczne. Rob"
+   ],
+   [
+    "https://robonova.pl/robot-na-otwarcie/",
+    "Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zap"
+   ],
+   [
+    "https://robonova.pl/robot-na-piknik-firmowy/",
+    "Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś "
+   ],
+   [
+    "https://robonova.pl/robot-na-targi/",
+    "Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do T"
+   ],
+   [
+    "https://robonova.pl/robot-na-konferencje/",
+    "Konferencja Wita uczestników przy rejestracji, otwiera wydar"
+   ],
+   [
+    "https://robonova.pl/#kontakt",
+    "Sprawdź wolny termin"
+   ],
+   [
+    "https://robonova.pl/cennik/",
+    "Co wpływa na cenę"
+   ],
+   [
+    "https://robonova.pl/#kontakt",
+    "Sprawdź wolny termin"
+   ],
+   [
+    "https://robonova.pl/robot-unitree-g1/",
+    "Więcej o robocie Unitree G1"
+   ],
+   [
+    "https://robonova.pl/poradnik/dlaczego-robot-humanoidalny-sie-nie-przewraca/",
+    "Dlaczego robot humanoidalny się nie przewraca?"
+   ],
+   [
+    "https://robonova.pl/poradnik/dzien-z-robotem-na-evencie/",
+    "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, god"
+   ],
+   [
+    "https://robonova.pl/poradnik/rider-techniczny-robota-humanoidalnego/",
+    "Rider techniczny robota humanoidalnego: wzór dla producenta "
+   ],
+   [
+    "https://robonova.pl/poradnik/robot-na-evencie-rodo-wizerunek-gosci/",
+    "Robot na evencie a RODO i wizerunek gości: co ustalić przed "
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-warszawa/",
+    "Warszawa"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-krakow/",
+    "Kraków"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-wroclaw/",
+    "Wrocław"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-poznan/",
+    "Poznań"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-gdansk/",
+    "Gdańsk"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-katowice/",
+    "Katowice"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-lodz/",
+    "Łódź"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-lublin/",
+    "Lublin"
+   ],
+   [
+    "mailto:kontakt@robonova.pl",
+    "kontakt@robonova.pl"
+   ],
+   [
+    "tel:+48735053659",
+    "+48 735 053 659"
+   ],
+   [
+    "https://robonova.pl/polityka-prywatnosci/",
+    "polityka prywatności"
+   ],
+   [
+    "https://robonova.pl/",
+    "Robonova"
+   ],
+   [
+    "mailto:kontakt@robonova.pl",
+    "kontakt@robonova.pl"
+   ],
+   [
+    "tel:+48735053659",
+    "+48 735 053 659"
+   ],
+   [
+    "https://robonova.pl/robot-na-event-firmowy/",
+    "Robot na: event firmowy"
+   ],
+   [
+    "https://robonova.pl/robot-na-wesele/",
+    "Robot na: wesele"
+   ],
+   [
+    "https://robonova.pl/robot-na-gale/",
+    "Robot na: gala"
+   ],
+   [
+    "https://robonova.pl/robot-do-galerii-handlowej/",
+    "Robot na: galeria handlowa"
+   ],
+   [
+    "https://robonova.pl/robot-na-otwarcie/",
+    "Robot na: otwarcie"
+   ],
+   [
+    "https://robonova.pl/robot-na-piknik-firmowy/",
+    "Robot na: piknik i plener"
+   ],
+   [
+    "https://robonova.pl/robot-na-targi/",
+    "Robot na: targi"
+   ],
+   [
+    "https://robonova.pl/robot-na-konferencje/",
+    "Robot na: konferencja"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-warszawa/",
+    "Warszawa"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-krakow/",
+    "Kraków"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-wroclaw/",
+    "Wrocław"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-poznan/",
+    "Poznań"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-gdansk/",
+    "Gdańsk"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-katowice/",
+    "Katowice"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-lodz/",
+    "Łódź"
+   ],
+   [
+    "https://robonova.pl/wynajem-robota-lublin/",
+    "Lublin"
+   ],
+   [
+    "https://robonova.pl/o-nas/",
+    "O nas"
+   ],
+   [
+    "https://robonova.pl/cennik/",
+    "Cennik"
+   ],
+   [
+    "https://robonova.pl/kalkulator/",
+    "Kalkulator wyceny"
+   ],
+   [
+    "https://robonova.pl/robot-unitree-g1/",
+    "Robot Unitree G1"
+   ],
+   [
+    "https://robonova.pl/miasta/",
+    "Wynajem robota w Polsce"
+   ],
+   [
+    "https://robonova.pl/poradnik/dlaczego-robot-humanoidalny-sie-nie-przewraca/",
+    "Jak robot humanoidalny utrzymuje równowagę?"
+   ],
+   [
+    "https://robonova.pl/poradnik/dzien-z-robotem-na-evencie/",
+    "Dzień z robotem na evencie, godzina po godzinie"
+   ],
+   [
+    "https://robonova.pl/poradnik/rider-techniczny-robota-humanoidalnego/",
+    "Rider techniczny robota humanoidalnego: wzór"
+   ],
+   [
+    "https://robonova.pl/poradnik/robot-na-evencie-rodo-wizerunek-gosci/",
+    "RODO i wizerunek gości na evencie z robotem"
+   ],
+   [
+    "https://robonova.pl/poradnik/robot-na-studniowke/",
+    "Robot na studniówkę: poradnik dla komitetu"
+   ],
+   [
+    "https://robonova.pl/poradnik/",
+    "Wszystkie artykuły"
+   ],
+   [
+    "https://robonova.pl/polityka-prywatnosci/",
+    "Polityka prywatności"
+   ]
+  ],
+  "kolory": [
+   "#34343a",
+   "#ff4a1c"
+  ],
+  "fonty": [],
+  "skrypty": [
+   "/app.04a2b2e8.js",
+   "/kalkulator.3f24792c.js"
+  ],
+  "tekst": "Wynajem robota humanoidalnego — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Wynajem robota humanoidalnego Na imprezy firmowe, wesela, gale i otwarcia. Robot przyjeżdża z operatorem, a Ty mówisz, gdzie ma stanąć i kiedy wejść na scenę lub parkiet. Policz cenę od razu Sprawdź wolny termin Małe pakiety od 3 500 zł netto krótki występ, z operatorem Wynajem od 5 500 zł netto z operatorem i transportem Doświadczenie 50+ wydarzeń tyle ma za sobą nasz zespół Zasięg Cała Polska jeździmy do każdego miasta Na parkiecie z gośćmi Pauza Program dnia Robot pracuje według rozkładu, jak każdy punkt programu. Wybierz rodzaj wydarzenia, żeby zobaczyć przykład. Twój plan ułożymy pod Twoje wydarzenie. Impreza firmowa Wesele Gala Galeria handlowa Targi Przykładowy program dnia: Impreza firmowa Godzina Miejsce Co się dzieje 17:00 Zaplecze Przyjazd, rozruch i sprawdzenie parkietu 18:00 Wejście Wita pracowników przy wejściu na salę 18:30 Ścianka Zdjęcia z zespołem przy ściance 19:15 Scena Wychodzi na scenę z zarządem na otwarcie części oficjalnej 19:45 Zaplecze Wymiana baterii na czas przemówień i kolacji 20:45 Sala Przechodzi między stolikami 21:30 Sala Pierwsze wyjście na parkiet razem z zespołem 22:15 Zaplecze Wymiana baterii 22:45 Sala Drugie wyjście na parkiet 23:30 Wejście Żegna gości Przykładowy program dnia: Wesele Godzina Miejsce Co się dzieje 15:00 Zaplecze Przyjazd na salę, rozruch i sprawdzenie parkietu 16:30 Wejście Wita gości przed salą 17:00 Sala Wejście pary młodej: robot stoi w szpalerze 17:45 Ścianka Zdjęcia z gośćmi 18:30 Zaplecze Wymiana baterii w czasie obiadu 19:30 Sala Pierwsze wyjście na parkiet 20:30 Ścianka Zdjęcia z parą młodą 21:15 Zaplecze Wymiana baterii 22:00 Sala Drugie wyjście na parkiet 23:00 Wejście Pożegnanie z gośćmi Przykładowy program dnia: Gala Godzina Miejsce Co się dzieje 16:00 Zaplecze Przyjazd i próba wejścia na scenę 18:00 Wejście Wita gości przy wejściu 18:45 Ścianka Zdjęcia przy ściance 19:30 Zaplecze Wymiana baterii 20:00 Scena Otwiera galę razem z prowadzącym 20:45 Sala Przechodzi między stolikami 21:30 Scena Stoi na scenie obok prowadzącego podczas wręczania nagród 22:15 Zaplecze Wymiana baterii 22:45 Sala Parkiet: układ taneczny 23:30 Wejście Żegna gości Przykładowy program dnia: Galeria handlowa Godzina Miejsce Co się dzieje 09:00 Zaplecze Przyjazd przed otwarciem galerii, rozruch 10:00 Wejście Wita klientów przy głównym wejściu 11:30 Stoisko Praca przy lokalu lub stoisku akcji 12:30 Zaplecze Wymiana baterii 13:00 Foyer Spacer po pasażu 15:00 Ścianka Strefa zdjęć dla rodzin 16:00 Zaplecze Wymiana baterii 16:30 Foyer Popołudniowy szczyt: pasaż i strefa restauracyjna 18:00 Scena Finał akcji: konkurs na scenie 19:00 Wejście Koniec dnia Przykładowy program dnia: Targi Godzina Miejsce Co się dzieje 08:00 Zaplecze Przyjazd przed otwarciem hal, rozruch 09:00 Wejście Otwarcie: wita pierwszych odwiedzających 10:00 Stoisko Pracuje przy stoisku i zatrzymuje przechodzących 11:30 Zaplecze Wymiana baterii 12:00 Foyer Obchód alejek: ściąga ruch w stronę stoiska 13:30 Stoisko Godziny szczytu przy stoisku 15:00 Ścianka Zdjęcia z gośćmi na tle Twojego brandingu 16:00 Zaplecze Wymiana baterii 16:30 Stoisko Ostatnia godzina: zaprasza na rozmowy z handlowcami 17:30 Wejście Zamknięcie dnia targowego Realizacje Nagrania i zdjęcia z wydarzeń, na których pracował nasz robot. Taniec wśród gości Na scenie obok DJ-a Zdjęcia z gośćmi w foyer Scena widziana z sali Pamiątkowe zdjęcie grupy Układ taneczny na scenie Taniec przed gośćmi Układ taneczny w firmowej koszulce Wydarzenia Osiem rodzajów wydarzeń, na które jeździmy najczęściej. Każde ma własną stronę z programem dnia i wskazówkami dla organizatora. Event firmowy Integracje, wigilie firmowe i spotkania roczne z atrakcją, której zespół nie widział. → Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi na parkiet. → Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na parkiecie. → Galeria handlowa Akcje promocyjne i weekendy tematyczne. Robot ożywia pasaż i przyciąga rodziny. → Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zaprasza przechodniów do środka. → Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś dla dzieci i dla rodziców. → Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do Twoich handlowców. → Konferencja Wita uczestników przy rejestracji, otwiera wydarzenie i pracuje w przerwach. → Cennik Jedna kwota za robota z operatorem, transportem i logistyką. Zależy od miejsca i czasu pracy. Cena od 5 500 zł netto, robot z operatorem W cenie Operator przez cały czas wydarzenia Transport robota Logistyka na miejscu Zaprogramowanie robota pod wydarzenie Sprawdź wolny termin Małe pakiety Krótki występ: otwarcie konferencji, jedno wejście na scenę albo najruchliwsze godziny na stoisku. od 3 500 zł netto Kilka dni Targi, festiwal albo trasa po kilku miastach. Zostajemy na miejscu przez całe wydarzenie. jedna cena za całość Transport Wliczony w wycenę. Jej wysokość zależy od tego, jak daleko jedziemy. w cenie Wszystkie ceny netto. Co wpływa na cenę Kalkulator Wybierz liczbę dni, czas występu i miasto. Zobaczysz orientacyjny koszt. Liczba dni 1 dzień 2 dni 3 dni 4 dni 5 dni 6 dni 7 dni Czas występu na miejscu (jednego dnia) 2 godziny 4 godziny 8 godzin Małe pakiety, czyli krótszy występ, od 3 500 zł netto. Miasto wydarzenia wybierz Białystok Bielsko-Biała Bydgoszcz Bytom Chełm Chorzów Częstochowa Elbląg Ełk Gdańsk Gdynia Giżycko Gliwice Gorzów Wielkopolski Grudziądz Jelenia Góra Kalisz Karpacz Katowice Kielce Kołobrzeg Konin Koszalin Kraków Legnica Leszno Lublin Łomża Łódź Mikołajki Nowy Sącz Olsztyn Opole Ostrołęka Piła Płock Poznań Przemyśl Radom Rybnik Rzeszów Siedlce Słupsk Sopot Sosnowiec Suwałki Szczecin Świnoujście Tarnów Toruń Tychy Wałbrzych Warszawa Włocławek Wrocław Zabrze Zakopane Zamość Zielona Góra Inne miasto Orientacyjny koszt od 5 500 zł netto, z operatorem Sprawdź wolny termin Kwota orientacyjna, netto. Ostateczną podajemy po zapytaniu. Karta techniczna Robot, z którym przyjeżdżamy, i warunki, jakich potrzebuje. Wyślij tę listę do obiektu albo realizatora. ok. 130 cm 175 cm Unitree G1 dorosły Robot Model Unitree G1 Wzrost ok. 130 cm Masa ok. 35 kg z baterią Stopnie swobody 23–43, zależnie od wersji Czujniki LiDAR 3D, kamera głębi, 4 mikrofony Bateria wymienna, ok. 2 h pracy Parametry według danych producenta, Unitree Robotics. Czego robot potrzebuje na miejscu Podłoga Równa, sucha, stabilna: parkiet, wykładzina, płytki, deski sceny Przejścia Około 1 m szerokości na trasie robota Scena Wejście po podeście lub łagodnych schodach Zasilanie Jedno gniazdko 230 V na zapleczu Zaplecze Kąt na walizkę transportową i wymianę baterii Plener Tylko sucha, utwardzona nawierzchnia i zadaszenie w zapasie Obsługa Jeden operator. Potrzebuje identyfikatora lub karty wstępu Więcej o robocie Unitree G1 Współpraca Piszesz Podajesz datę, miasto i rodzaj wydarzenia. Wycena Dostajesz jedną kwotę: z operatorem, transportem i logistyką. Program Układamy godziny wejść, trasę robota i oznakowanie. Wydarzenie Operator jest na miejscu przed gośćmi i zostaje do końca. Pytania Ile kosztuje wynajem robota humanoidalnego? Standardowy wynajem zaczyna się od 5 500 zł netto. Na końcową kwotę wpływają miejsce wydarzenia, czas pracy i plan wejść robota. Operator, transport, logistyka i zaprogramowanie robota są w cenie. Małe pakiety, czyli krótszy występ, zaczynają się od 3 500 zł netto. Cenę sprawdzisz od razu w kalkulatorze, bez czekania na wycenę. Czy podane kwoty zawierają VAT? Nie. Wszystkie kwoty na stronie są netto, VAT doliczamy na fakturze. Kto obsługuje robota na miejscu? Nasz operator. Przywozi robota, uruchamia go, prowadzi przez wszystkie zaplanowane wejścia i pilnuje odstępu od gości. Po Twojej stronie nie ma żadnej obsługi technicznej. Na jak długo wystarcza bateria robota? Jedna bateria wystarcza na około dwie godziny ruchu. Operator przywozi zapas i wymienia baterie w przerwach wpisanych w plan dnia, najczęściej podczas prelekcji albo posiłku. Jakiej przestrzeni potrzebuje robot? Niedużej: wystarczy fragment równej, stabilnej podłogi wielkości małego pokoju. Robot chodzi po wykładzinie, parkiecie, płytkach i utwardzonej nawierzchni. Schody, mokra trawa i grząski grunt wymagają wcześniejszego ustalenia trasy. Czy goście mogą podchodzić do robota? Tak, o to chodzi. Mogą się przywitać, przybić piątkę i zrobić zdjęcie. Operator stoi tuż obok, pilnuje odstępu i w każdej chwili może robota zatrzymać. Czy przyjedziecie do mojego miasta? Tak, jeździmy po całej Polsce. Transport jest już w kwocie, którą podajemy, a im dalej mamy do Ciebie, tym ta kwota jest wyższa. Kiedy najlepiej zarezerwować robota? Gdy tylko znasz datę. Wiosną i jesienią, w sezonie targów i konferencji, oraz w grudniu kalendarz zapełnia się najszybciej. Jeśli do wydar"
+ },
+ "podstrony": {
+  "https://robonova.pl/kalkulator/": {
+   "kod": 200,
+   "title": "Kalkulator wynajmu robota humanoidalnego | Robonova",
+   "description": "Policz orientacyjny koszt wynajmu robota humanoidalnego: liczba dni, czas występu i miasto wydarzenia. Ceny od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Kalkulator wynajmu robota humanoidalnego"
+    ],
+    [
+     "h2",
+     "Wycena"
+    ],
+    [
+     "h2",
+     "Co wpływa na wynik"
+    ],
+    [
+     "h2",
+     "Pytania o cenę"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js",
+    "/kalkulator.3f24792c.js"
+   ],
+   "tekst": "Kalkulator wynajmu robota humanoidalnego | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Kalkulator Kalkulator wynajmu robota humanoidalnego Wybierz liczbę dni, czas występu i miasto, a zobaczysz orientacyjny koszt wynajmu. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Wycena Kwota zmienia się z liczbą dni, czasem występu i odległością do Twojego miasta. Liczba dni 1 dzień 2 dni 3 dni 4 dni 5 dni 6 dni 7 dni Czas występu na miejscu (jednego dnia) 2 godziny 4 godziny 8 godzin Małe pakiety, czyli krótszy występ, od 3 500 zł netto. Miasto wydarzenia wybierz Białystok Bielsko-Biała Bydgoszcz Bytom Chełm Chorzów Częstochowa Elbląg Ełk Gdańsk Gdynia Giżycko Gliwice Gorzów Wielkopolski Grudziądz Jelenia Góra Kalisz Karpacz Katowice Kielce Kołobrzeg Konin Koszalin Kraków Legnica Leszno Lublin Łomża Łódź Mikołajki Nowy Sącz Olsztyn Opole Ostrołęka Piła Płock Poznań Przemyśl Radom Rybnik Rzeszów Siedlce Słupsk Sopot Sosnowiec Suwałki Szczecin Świnoujście Tarnów Toruń Tychy Wałbrzych Warszawa Włocławek Wrocław Zabrze Zakopane Zamość Zielona Góra Inne miasto Orientacyjny koszt od 5 500 zł netto, z operatorem Sprawdź wolny termin Kwota orientacyjna, netto. Ostateczną podajemy po zapytaniu. Co wpływa na wynik Czas występu. Krótszy występ jest tańszy: cztery godziny to 75% ceny za osiem godzin, dwie godziny to połowa. Dojazd. Liczymy go od naszej najbliższej bazy. Przy dalszych wydarzeniach dochodzą noclegi ekipy. Kilka dni. Dwa dni dają 10% rabatu, trzy i więcej 15%. To kwota orientacyjna. Dokładną wycenę podajemy po zapytaniu, gdy znamy datę, miejsce i plan wejść robota. Pytania o cenę Ile kosztuje wynajem robota humanoidalnego? Standardowy wynajem zaczyna się od 5 500 zł netto. Na końcową kwotę wpływają miejsce wydarzenia, czas pracy i plan wejść robota. Operator, transport, logistyka i zaprogramowanie robota są w cenie. Małe pakiety, czyli krótszy występ, zaczynają się od 3 500 zł netto. Cenę sprawdzisz od razu w kalkulatorze, bez czekania na wycenę. Czy podane kwoty zawierają VAT? Nie. Wszystkie kwoty na stronie są netto, VAT doliczamy na fakturze. Na jak długo wystarcza bateria robota? Jedna bateria wystarcza na około dwie godziny ruchu. Operator przywozi zapas i wymienia baterie w przerwach wpisanych w plan dnia, najczęściej podczas prelekcji albo posiłku. Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/cennik/": {
+   "kod": 200,
+   "title": "Cennik wynajmu robota humanoidalnego | Robonova",
+   "description": "Cennik wynajmu robota humanoidalnego: od 5 500 zł netto, krótsze wejścia i wydarzenia wielodniowe wyceniane indywidualnie. Zobacz, co jest w cenie.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Cennik wynajmu robota humanoidalnego"
+    ],
+    [
+     "h2",
+     "Stawki"
+    ],
+    [
+     "h2",
+     "Kalkulator"
+    ],
+    [
+     "h2",
+     "Od czego zależy cena"
+    ],
+    [
+     "h2",
+     "Zanim porównasz oferty"
+    ],
+    [
+     "h2",
+     "Pytania o cenę"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js",
+    "/kalkulator.3f24792c.js"
+   ],
+   "tekst": "Cennik wynajmu robota humanoidalnego | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Cennik Cennik wynajmu robota humanoidalnego Ceny zaczynają się od 5 500 zł netto. Dokładną kwotę podajemy, gdy znamy datę, miejsce i plan. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Stawki W każdym wariancie robot przyjeżdża z operatorem. Cena od 5 500 zł netto, robot z operatorem W cenie Operator przez cały czas wydarzenia Transport robota Logistyka na miejscu Zaprogramowanie robota pod wydarzenie Sprawdź wolny termin Małe pakiety Krótki występ: otwarcie konferencji, jedno wejście na scenę albo najruchliwsze godziny na stoisku. od 3 500 zł netto Kilka dni Targi, festiwal albo trasa po kilku miastach. Zostajemy na miejscu przez całe wydarzenie. jedna cena za całość Transport Wliczony w wycenę. Jej wysokość zależy od tego, jak daleko jedziemy. w cenie Wszystkie ceny netto. Kalkulator Orientacyjny koszt dla Twojego wydarzenia. Liczba dni 1 dzień 2 dni 3 dni 4 dni 5 dni 6 dni 7 dni Czas występu na miejscu (jednego dnia) 2 godziny 4 godziny 8 godzin Małe pakiety, czyli krótszy występ, od 3 500 zł netto. Miasto wydarzenia wybierz Białystok Bielsko-Biała Bydgoszcz Bytom Chełm Chorzów Częstochowa Elbląg Ełk Gdańsk Gdynia Giżycko Gliwice Gorzów Wielkopolski Grudziądz Jelenia Góra Kalisz Karpacz Katowice Kielce Kołobrzeg Konin Koszalin Kraków Legnica Leszno Lublin Łomża Łódź Mikołajki Nowy Sącz Olsztyn Opole Ostrołęka Piła Płock Poznań Przemyśl Radom Rybnik Rzeszów Siedlce Słupsk Sopot Sosnowiec Suwałki Szczecin Świnoujście Tarnów Toruń Tychy Wałbrzych Warszawa Włocławek Wrocław Zabrze Zakopane Zamość Zielona Góra Inne miasto Orientacyjny koszt od 5 500 zł netto, z operatorem Sprawdź wolny termin Kwota orientacyjna, netto. Ostateczną podajemy po zapytaniu. Od czego zależy cena Czas Liczba godzin i dni. Przy kilku dniach liczymy jedną cenę za całość. Miejsce Im dalej jedziemy, tym wyższa kwota. Transport jest w nią wliczony. Program Samo witanie gości wymaga mniej przygotowań niż wejście na scenę z próbą. Termin W sezonie targowym i w grudniu warto pisać wcześniej. Zanim porównasz oferty Oferty wynajmu robotów różnią się zakresem. Sprawdź, czy każda obejmuje operatora na cały dzień, zapasowe baterie i transport. Dopiero wtedy kwoty da się zestawić. Ile kosztuje wynajem robota humanoidalnego Pytania o cenę Ile kosztuje wynajem robota humanoidalnego? Standardowy wynajem zaczyna się od 5 500 zł netto. Na końcową kwotę wpływają miejsce wydarzenia, czas pracy i plan wejść robota. Operator, transport, logistyka i zaprogramowanie robota są w cenie. Małe pakiety, czyli krótszy występ, zaczynają się od 3 500 zł netto. Cenę sprawdzisz od razu w kalkulatorze, bez czekania na wycenę. Czy podane kwoty zawierają VAT? Nie. Wszystkie kwoty na stronie są netto, VAT doliczamy na fakturze. Czy przyjedziecie do mojego miasta? Tak, jeździmy po całej Polsce. Transport jest już w kwocie, którą podajemy, a im dalej mamy do Ciebie, tym ta kwota jest wyższa. Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-unitree-g1/": {
+   "kod": 200,
+   "title": "Robot Unitree G1 na wynajem — parametry | Robonova",
+   "description": "Unitree G1 na wynajem z operatorem: ok. 130 cm wzrostu, 35 kg, LiDAR 3D, wymienna bateria. Zobacz parametry i to, co robot robi na wydarzeniu.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Unitree G1: robot humanoidalny na wynajem"
+    ],
+    [
+     "h2",
+     "Karta techniczna"
+    ],
+    [
+     "h2",
+     "Co robi na wydarzeniu"
+    ],
+    [
+     "h3",
+     "Macha na powitanie"
+    ],
+    [
+     "h3",
+     "Pokazuje drogę"
+    ],
+    [
+     "h3",
+     "Wychodzi na scenę"
+    ],
+    [
+     "h3",
+     "Przybija piątkę"
+    ],
+    [
+     "h3",
+     "Tańczy"
+    ],
+    [
+     "h2",
+     "Czego nie robi"
+    ],
+    [
+     "h2",
+     "Pytania o robota"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot Unitree G1 na wynajem — parametry | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Robot Unitree G1 Unitree G1: robot humanoidalny na wynajem Niewielki humanoid, który chodzi, wita gości, staje do zdjęć i wychodzi na scenę. Zawsze przyjeżdża z naszym operatorem. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Karta techniczna Rysunek pokazuje robota obok sylwetki dorosłego o wzroście 175 cm. ok. 130 cm 175 cm Unitree G1 dorosły Robot Model Unitree G1 Wzrost ok. 130 cm Masa ok. 35 kg z baterią Stopnie swobody 23–43, zależnie od wersji Czujniki LiDAR 3D, kamera głębi, 4 mikrofony Bateria wymienna, ok. 2 h pracy Parametry według danych producenta, Unitree Robotics. Czego robot potrzebuje na miejscu Podłoga Równa, sucha, stabilna: parkiet, wykładzina, płytki, deski sceny Przejścia Około 1 m szerokości na trasie robota Scena Wejście po podeście lub łagodnych schodach Zasilanie Jedno gniazdko 230 V na zapleczu Zaplecze Kąt na walizkę transportową i wymianę baterii Plener Tylko sucha, utwardzona nawierzchnia i zadaszenie w zapasie Obsługa Jeden operator. Potrzebuje identyfikatora lub karty wstępu Co robi na wydarzeniu Macha na powitanie Wejście. Staje przy drzwiach i wita każdego, kto wchodzi. Pokazuje drogę Stoisko. Kieruje odwiedzających w stronę Twojego stoiska. Wychodzi na scenę Scena. Wchodzi na scenę razem z prowadzącym i wita publiczność. Przybija piątkę Zdjęcia. Podchodzi do gości i staje z nimi do zdjęcia. Tańczy Parkiet. Gdy gra muzyka, pokazuje przygotowany układ. Czego nie robi Lepiej wiedzieć to przed rezerwacją niż dowiedzieć się na miejscu. Nie pracuje bez operatora. Każdy ruch wśród ludzi jest nadzorowany. Nie roznosi napojów ani ciężkich przedmiotów. Nie wchodzi sam po stromych schodach. W razie potrzeby go wnosimy. Nie pracuje w deszczu ani na grząskim gruncie. Nie działa cały dzień bez przerwy. Baterię wymieniamy mniej więcej co dwie godziny. Co robot robi na wydarzeniu, a czego nie Pytania o robota Na jak długo wystarcza bateria robota? Jedna bateria wystarcza na około dwie godziny ruchu. Operator przywozi zapas i wymienia baterie w przerwach wpisanych w plan dnia, najczęściej podczas prelekcji albo posiłku. Jakiej przestrzeni potrzebuje robot? Niedużej: wystarczy fragment równej, stabilnej podłogi wielkości małego pokoju. Robot chodzi po wykładzinie, parkiecie, płytkach i utwardzonej nawierzchni. Schody, mokra trawa i grząski grunt wymagają wcześniejszego ustalenia trasy. Czy goście mogą podchodzić do robota? Tak, o to chodzi. Mogą się przywitać, przybić piątkę i zrobić zdjęcie. Operator stoi tuż obok, pilnuje odstępu i w każdej chwili może robota zatrzymać. Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/miasta/": {
+   "kod": 200,
+   "title": "Wynajem robota humanoidalnego w Polsce — miasta | Robonova",
+   "description": "Wynajem robota humanoidalnego z operatorem w całej Polsce: Warszawa, Kraków, Wrocław, Poznań, Trójmiasto, Katowice, Łódź, Lublin. Od 5 500 zł netto.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Wynajem robota humanoidalnego w całej Polsce"
+    ],
+    [
+     "h2",
+     "Miasta"
+    ],
+    [
+     "h2",
+     "Wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Wynajem robota humanoidalnego w Polsce — miasta | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Miasta Wynajem robota humanoidalnego w całej Polsce Jeździmy z robotem i operatorem do każdego województwa. Dla największych miast opisaliśmy obiekty i lokalne warunki. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Miasta Nie ma tu Twojego? Przyjedziemy. Transport wliczamy w wycenę. Warszawa Ptak Warsaw Expo, EXPO XXI Warszawa, PGE Narodowy → Kraków EXPO Kraków, ICE Kraków, TAURON Arena Kraków → Wrocław Hala Stulecia, Wrocławskie Centrum Kongresowe, Tarczyński Arena Wrocław → Poznań Międzynarodowe Targi Poznańskie, Poznań Congress Center, Enea Stadion → Gdańsk AMBEREXPO, ERGO ARENA, Europejskie Centrum Solidarności → Katowice Międzynarodowe Centrum Kongresowe, Spodek, Hale i zakłady przemysłowe → Łódź Expo-Łódź, Atlas Arena, EC1 Łódź → Lublin Targi Lublin, Lubelskie Centrum Konferencyjne, Centrum Spotkania Kultur → Wydarzenia Event firmowy Integracje, wigilie firmowe i spotkania roczne z atrakcją, której zespół nie widział. → Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi na parkiet. → Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na parkiecie. → Galeria handlowa Akcje promocyjne i weekendy tematyczne. Robot ożywia pasaż i przyciąga rodziny. → Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zaprasza przechodniów do środka. → Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś dla dzieci i dla rodziców. → Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do Twoich handlowców. → Konferencja Wita uczestników przy rejestracji, otwiera wydarzenie i pracuje w przerwach. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/poradnik/": {
+   "kod": 200,
+   "title": "Poradnik: robot humanoidalny na evencie | Robonova",
+   "description": "Poradnik dla organizatorów: ceny i przygotowanie eventu z robotem, nowe pomysły na wydarzenia, technologia robotów i kulisy pracy operatora.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Poradnik organizatora: robot humanoidalny na evencie"
+    ],
+    [
+     "h2",
+     "Dla organizatorów"
+    ],
+    [
+     "h3",
+     "Wynajem robota na event: 8 pytań, które warto zadać przed rezerwacją"
+    ],
+    [
+     "h3",
+     "Ile kosztuje wynajem robota humanoidalnego na event?"
+    ],
+    [
+     "h3",
+     "Co robot humanoidalny robi na wydarzeniu, a czego nie"
+    ],
+    [
+     "h3",
+     "Jak przygotować event z robotem humanoidalnym?"
+    ],
+    [
+     "h3",
+     "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+    ],
+    [
+     "h3",
+     "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+    ],
+    [
+     "h2",
+     "Wydarzenia"
+    ],
+    [
+     "h3",
+     "Robot na studniówkę. Jak go zaplanować, żeby nie ukradł poloneza"
+    ],
+    [
+     "h3",
+     "Robot na bal sylwestrowy: noc planowana od północy wstecz"
+    ],
+    [
+     "h3",
+     "Robot humanoidalny na wydarzeniu sportowym: przerwy, parkiet, sponsor"
+    ],
+    [
+     "h2",
+     "Za kulisami"
+    ],
+    [
+     "h3",
+     "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie"
+    ],
+    [
+     "h2",
+     "Technologia"
+    ],
+    [
+     "h3",
+     "Dlaczego robot humanoidalny się nie przewraca?"
+    ],
+    [
+     "h2",
+     "Z przymrużeniem oka"
+    ],
+    [
+     "h3",
+     "Robot kontra wujek. Weselny mecz w dziesięciu konkurencjach i dogrywka dla pary młodej"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Poradnik: robot humanoidalny na evencie | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Poradnik Poradnik organizatora: robot humanoidalny na evencie Praktyczne teksty dla organizatorów, pomysły na wydarzenia, technologia i kulisy pracy z robotem. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Dla organizatorów Wynajem robota na event: 8 pytań, które warto zadać przed rezerwacją Zanim zarezerwujesz robota humanoidalnego, zapytaj o cenę całkowitą, zakres usługi, operatora, baterie, wymagania techniczne, plan dnia, nagrania z realizacji i zasady zmiany terminu. Te osiem odpowiedzi pozwala rzetelnie porównać oferty. Ile kosztuje wynajem robota humanoidalnego na event? Wynajem robota humanoidalnego z operatorem kosztuje w Polsce zwykle od około 4 do 8 tys. zł netto. W Robonova ceny zaczynają się od 5 500 zł netto. Co robot humanoidalny robi na wydarzeniu, a czego nie Robot humanoidalny Unitree G1 chodzi między gośćmi, wita ich gestem i uściskiem dłoni, pozuje do zdjęć, wchodzi na scenę i wykonuje układy taneczne. Przez cały czas prowadzi go operator. Jak przygotować event z robotem humanoidalnym? Żeby robot zrobił efekt, ustal trzy rzeczy: gdzie i o której ma pracować, jaką trasą się porusza i kiedy operator wymienia baterie. Resztą zajmuje się firma wynajmująca. Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu Rider robota humanoidalnego mieści się na jednej stronie: równa i sucha podłoga, przejścia około 1 m, podest lub łagodne schody na scenę, gniazdko 230 V na zapleczu, parking blisko wejścia, wolny slot na próbę i wymiany baterii co około 2 godziny wpisane w scenariusz. Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem Wizerunek gości na evencie z robotem chronią jednocześnie art. 81 ustawy o prawie autorskim i RODO, więc organizator potrzebuje podstawy prawnej i dobrze przygotowanej informacji dla gości, najlepiej uzgodnionej z IOD lub prawnikiem. Od dostawcy robota warto uzyskać na piśmie odpowiedź, czy kamera głębi, LiDAR i mikrofony cokolwiek zapisują, gdzie trafiają te dane i jak długo są przechowywane. Wydarzenia Robot na studniówkę. Jak go zaplanować, żeby nie ukradł poloneza Robot najlepiej pracuje przy wejściu gości, przy zdjęciach klasowych i w części tanecznej po kolacji, a polonez zostaje bez niego. Komitetowi z mniejszym budżetem wystarczy krótki występ od 3 500 zł netto. Robot na bal sylwestrowy: noc planowana od północy wstecz Robot najlepiej sprawdza się w trzech blokach: przy powitaniu gości, przy odliczaniu na scenie i na parkiecie po toaście. Plan układa się od północy wstecz, tak żeby na odliczanie wszedł ze świeżą baterią. Robot humanoidalny na wydarzeniu sportowym: przerwy, parkiet, sponsor Na meczu robot dostaje tylko te okna, które zostawia gra, przede wszystkim przerwę w połowie lub przedłużoną przerwę między setami. Wejście trzeba rozpisać co do minuty ze spikerem i DJ-em, wejście na parkiet uzgodnić z gospodarzem hali, a wymiany baterii zaplanować w trakcie gry. Za kulisami Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie Dzień z robotem na gali zaczyna się rano od pakowania skrzyni i baterii, a kończy po północy załadunkiem. Sam robot pracuje wieczorem w blokach po około dwie godziny, a baterie wymienia się w czasie przemówień i kolacji, kiedy nikt na niego nie czeka. Technologia Dlaczego robot humanoidalny się nie przewraca? Robot humanoidalny nie stoi stabilnie jak stół, tylko bez przerwy łapie równowagę: czujnik w miednicy mierzy przechył, a silniki w nogach poprawiają ułożenie ciała dziesiątki razy na sekundę. Wiele współczesnych humanoidów uczy się takiego chodu najpierw w symulacji, gdzie przewraca się tysiące razy. Z przymrużeniem oka Robot kontra wujek. Weselny mecz w dziesięciu konkurencjach i dogrywka dla pary młodej W dziesięciu weselnych konkurencjach wychodzi 4:4 i dwa remisy. Robot wygrywa punktualność, zdjęcie grupowe, rozmowy przy stole i poprawiny, wujek schody, polewanie, kondycję i wyjście do ogrodu, dlatego najlepiej wystawić ich w jednej drużynie, a robota zdjąć z parkietu przed oczepinami. Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-event-firmowy/": {
+   "kod": 200,
+   "title": "Robot na event firmowy — od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na event firmowy, integrację i wigilię firmową. Atrakcja, której Twój zespół jeszcze nie widział. Od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na event firmowy. Integracja, którą zespół będzie wspominał."
+    ],
+    [
+     "h2",
+     "Wspólne przeżycie zamiast kolejnej atrakcji w tle"
+    ],
+    [
+     "h2",
+     "Od spotkania rocznego po wigilię firmową"
+    ],
+    [
+     "h2",
+     "Pracujemy też jako podwykonawca"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Robot na bal sylwestrowy: noc planowana od północy wstecz"
+    ],
+    [
+     "h3",
+     "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+    ],
+    [
+     "h3",
+     "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na event firmowy — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Event firmowy Robot na event firmowy. Integracja, którą zespół będzie wspominał. Integracja, spotkanie roczne albo wigilia firmowa. Robot humanoidalny wita zespół w drzwiach, bierze udział w konkursach i wychodzi na parkiet razem z ludźmi. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Wspólne przeżycie zamiast kolejnej atrakcji w tle Impreza firmowa udaje się wtedy, gdy ludzie z różnych działów mają o czym rozmawiać. Robot daje im temat od pierwszej minuty: kto już się z nim przywitał, kto ma zdjęcie, kto zatańczy z nim pierwszy. Dla działu HR i employer brandingu to także materiał. Zdjęcia z robotem trafiają na LinkedIn pracowników bez proszenia. Od spotkania rocznego po wigilię firmową Spotkanie roczne i kick-off. Robot otwiera część oficjalną z zarządem. Integracja. Wita uczestników, bierze udział w konkursach i tańczy z zespołem. Wigilia firmowa. W grudniu terminy rezerwują się najwcześniej. Robot w świątecznej oprawie wita gości razem z prowadzącym. Dzień rodzinny. Dzieci pracowników ustawiają się w kolejce do zdjęcia. Pracujemy też jako podwykonawca Jeśli jesteś agencją eventową, przygotujemy ofertę do włączenia w Twoją wycenę dla klienta. Dopasowujemy się do scenariusza i harmonogramu produkcji, a na miejscu operator raportuje do Twojego kierownika produkcji. Program dnia Impreza firmowa: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Impreza firmowa Godzina Miejsce Co się dzieje 17:00 Zaplecze Przyjazd, rozruch i sprawdzenie parkietu 18:00 Wejście Wita pracowników przy wejściu na salę 18:30 Ścianka Zdjęcia z zespołem przy ściance 19:15 Scena Wychodzi na scenę z zarządem na otwarcie części oficjalnej 19:45 Zaplecze Wymiana baterii na czas przemówień i kolacji 20:45 Sala Przechodzi między stolikami 21:30 Sala Pierwsze wyjście na parkiet razem z zespołem 22:15 Zaplecze Wymiana baterii 22:45 Sala Drugie wyjście na parkiet 23:30 Wejście Żegna gości Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot nadaje się na imprezę w hotelu lub restauracji? Tak. Potrzebna jest równa podłoga i możliwość wniesienia robota windą lub po kilku schodach. Szczegóły ustalamy z obiektem. Czy robot może wystąpić na wydarzeniu dla dzieci pracowników? Tak. Operator pilnuje odstępu i tempa, a dzieci podchodzą do zdjęcia pojedynczo lub w małych grupach. Czy da się wynająć robota na 2–3 godziny? Tak. Małe pakiety, czyli krótszy występ, zaczynają się od 3 500 zł netto. Dokładną cenę sprawdzisz w kalkulatorze. Warto przeczytać Robot na bal sylwestrowy: noc planowana od północy wstecz Robot najlepiej sprawdza się w trzech blokach: przy powitaniu gości, przy odliczaniu na scenie i na parkiecie po toaście. Plan układa się od północy wstecz, tak żeby na odliczanie wszedł ze świeżą baterią. Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem Wizerunek gości na evencie z robotem chronią jednocześnie art. 81 ustawy o prawie autorskim i RODO, więc organizator potrzebuje podstawy prawnej i dobrze przygotowanej informacji dla gości, najlepiej uzgodnionej z IOD lub prawnikiem. Od dostawcy robota warto uzyskać na piśmie odpowiedź, czy kamera głębi, LiDAR i mikrofony cokolwiek zapisują, gdzie trafiają te dane i jak długo są przechowywane. Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu Rider robota humanoidalnego mieści się na jednej stronie: równa i sucha podłoga, przejścia około 1 m, podest lub łagodne schody na scenę, gniazdko 230 V na zapleczu, parking blisko wejścia, wolny slot na próbę i wymiany baterii co około 2 godziny wpisane w scenariusz. Podobne wydarzenia Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi na parkiet. → Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na parkiecie. → Galeria handlowa Akcje promocyjne i weekendy tematyczne. Robot ożywia pasaż i przyciąga rodziny. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-wesele/": {
+   "kod": 200,
+   "title": "Robot na wesele — atrakcja od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na wesele: wita gości, staje do zdjęć i wychodzi na parkiet. Atrakcja, której goście jeszcze nie widzieli. Od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na wesele. Gość, który przetańczy pół nocy."
+    ],
+    [
+     "h2",
+     "Atrakcja, której nie było na żadnym weselu w rodzinie"
+    ],
+    [
+     "h2",
+     "Kiedy robot pojawia się w czasie przyjęcia"
+    ],
+    [
+     "h2",
+     "Co sprawdzić w domu weselnym"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Robot kontra wujek. Weselny mecz w dziesięciu konkurencjach i dogrywka dla pary młodej"
+    ],
+    [
+     "h3",
+     "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na wesele — atrakcja od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Wesele Robot na wesele. Gość, który przetańczy pół nocy. Robot humanoidalny wita gości przed salą, staje do zdjęć z parą młodą i wychodzi na parkiet, kiedy zespół zaczyna grać. Przyjeżdża z operatorem, więc nikt z rodziny nie musi się nim zajmować. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Atrakcja, której nie było na żadnym weselu w rodzinie Większość weselnych atrakcji goście znają już z poprzednich przyjęć. Robot humanoidalny jest nowością, o której rozmawia się jeszcze przy poprawinach. Najlepiej działa w dwóch albo trzech krótkich wejściach. Nie odciąga wtedy uwagi od pary młodej, a za każdym razem robi wrażenie od nowa. Kiedy robot pojawia się w czasie przyjęcia Powitanie. Stoi przed salą, gdy goście czekają na parę młodą. Czas oczekiwania mija na zdjęciach. Zdjęcia. Osobne ujęcia z parą młodą i z gośćmi. Warto uprzedzić fotografa i kamerzystę. Parkiet. Dwa wyjścia po kilkanaście minut, najlepiej zaraz po przerwie zespołu albo DJ-a. Godziny uzgadniamy z wodzirejem lub DJ-em, żeby robot nie wchodził w oczepiny, tort ani podziękowania dla rodziców. Co sprawdzić w domu weselnym Parkiet. Równy i suchy. Rozlane napoje ścieramy przed wejściem robota. Dojście. Robot wchodzi na salę sam, jeśli nie ma stromych schodów. W innym wypadku go wnosimy. Zaplecze. Mały kąt z gniazdkiem do ładowania baterii. Ogród i namiot. Na zewnątrz robot pracuje tylko na utwardzonej, suchej nawierzchni. Program dnia Wesele: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Wesele Godzina Miejsce Co się dzieje 15:00 Zaplecze Przyjazd na salę, rozruch i sprawdzenie parkietu 16:30 Wejście Wita gości przed salą 17:00 Sala Wejście pary młodej: robot stoi w szpalerze 17:45 Ścianka Zdjęcia z gośćmi 18:30 Zaplecze Wymiana baterii w czasie obiadu 19:30 Sala Pierwsze wyjście na parkiet 20:30 Ścianka Zdjęcia z parą młodą 21:15 Zaplecze Wymiana baterii 22:00 Sala Drugie wyjście na parkiet 23:00 Wejście Pożegnanie z gośćmi Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot może wynająć osoba prywatna? Tak. Ceny na stronie są cenami netto, więc dla osób prywatnych doliczamy VAT. Dokładną kwotę brutto podajemy w wycenie. Czy robot zatańczy z parą młodą? Robot wykonuje przygotowane wcześniej układy taneczne i może to zrobić obok pary młodej. Nie tańczy w parze, trzymając partnera. Ile godzin robot jest na weselu? Najczęściej od powitania gości do pierwszych godzin zabawy, z przerwami na wymianę baterii. Krótsze wejście, na przykład samo powitanie i zdjęcia, wyceniamy osobno. Warto przeczytać Robot kontra wujek. Weselny mecz w dziesięciu konkurencjach i dogrywka dla pary młodej W dziesięciu weselnych konkurencjach wychodzi 4:4 i dwa remisy. Robot wygrywa punktualność, zdjęcie grupowe, rozmowy przy stole i poprawiny, wujek schody, polewanie, kondycję i wyjście do ogrodu, dlatego najlepiej wystawić ich w jednej drużynie, a robota zdjąć z parkietu przed oczepinami. Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie Dzień z robotem na gali zaczyna się rano od pakowania skrzyni i baterii, a kończy po północy załadunkiem. Sam robot pracuje wieczorem w blokach po około dwie godziny, a baterie wymienia się w czasie przemówień i kolacji, kiedy nikt na niego nie czeka. Podobne wydarzenia Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na parkiecie. → Galeria handlowa Akcje promocyjne i weekendy tematyczne. Robot ożywia pasaż i przyciąga rodziny. → Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zaprasza przechodniów do środka. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-gale/": {
+   "kod": 200,
+   "title": "Robot na galę i jubileusz — od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na galę i jubileusz firmy: wita gości przy wejściu, wychodzi na scenę z prowadzącym i tańczy na parkiecie. Od 5 500 zł netto.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na galę. Wejście, na które sala wstaje z telefonami."
+    ],
+    [
+     "h2",
+     "Trzy momenty, w których robot robi galę"
+    ],
+    [
+     "h2",
+     "Zgrany z reżyserem wieczoru"
+    ],
+    [
+     "h2",
+     "Parkiet, scena, stoliki"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie"
+    ],
+    [
+     "h3",
+     "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na galę i jubileusz — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Gala Robot na galę. Wejście, na które sala wstaje z telefonami. Jubileusz firmy, gala branżowa, wręczenie nagród. Robot humanoidalny stoi w drzwiach, gdy przychodzą goście, a potem wychodzi na scenę razem z prowadzącym. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Trzy momenty, w których robot robi galę Wejście gości. Robot stoi przy wejściu albo przy ściance. Pierwsze zdjęcie wieczoru goście robią z nim. Otwarcie wieczoru. Wchodzi na scenę z prowadzącym i wita publiczność. Część nieformalna. Przechodzi między stolikami, a kiedy zaczyna się muzyka, pokazuje układ taneczny na parkiecie. Zgrany z reżyserem wieczoru Gala ma swój rytm i robot musi się w nim zmieścić co do minuty. Dostajemy scenariusz wieczoru, ustalamy z reżyserem lub agencją wejścia robota i przyjeżdżamy na próbę. W dniu wydarzenia operator jest w kontakcie z realizatorem, więc robot wchodzi na znak, a nie „mniej więcej teraz”. Oprawę dobieramy do charakteru wieczoru. Na gali wieczorowej robot wygląda inaczej niż na pikniku firmowym. Parkiet, scena, stoliki Robot potrzebuje przejść o szerokości mniej więcej jednego metra między stolikami oraz wejścia na scenę po podeście lub łagodnych schodach. Trasę przechodzimy z operatorem przed przyjazdem gości. Baterie wymieniamy podczas kolacji i wystąpień, kiedy robot i tak nie jest potrzebny. Program dnia Gala: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Gala Godzina Miejsce Co się dzieje 16:00 Zaplecze Przyjazd i próba wejścia na scenę 18:00 Wejście Wita gości przy wejściu 18:45 Ścianka Zdjęcia przy ściance 19:30 Zaplecze Wymiana baterii 20:00 Scena Otwiera galę razem z prowadzącym 20:45 Sala Przechodzi między stolikami 21:30 Scena Stoi na scenie obok prowadzącego podczas wręczania nagród 22:15 Zaplecze Wymiana baterii 22:45 Sala Parkiet: układ taneczny 23:30 Wejście Żegna gości Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot może wystąpić na scenie podczas wręczania nagród? Tak. Robot może wejść na scenę razem z prowadzącym i stać obok podczas wręczania nagród. Sam nagród nie przekazuje. Wejście ustalamy z reżyserem wieczoru. Czy robot może być ubrany elegancko? Oprawę robota ustalamy przed wydarzeniem i dopasowujemy do dress code’u wieczoru. Jak długo robot jest na gali? Zwykle od wejścia gości do części tanecznej, czyli 5–6 godzin z przerwami na wymianę baterii. Warto przeczytać Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie Dzień z robotem na gali zaczyna się rano od pakowania skrzyni i baterii, a kończy po północy załadunkiem. Sam robot pracuje wieczorem w blokach po około dwie godziny, a baterie wymienia się w czasie przemówień i kolacji, kiedy nikt na niego nie czeka. Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu Rider robota humanoidalnego mieści się na jednej stronie: równa i sucha podłoga, przejścia około 1 m, podest lub łagodne schody na scenę, gniazdko 230 V na zapleczu, parking blisko wejścia, wolny slot na próbę i wymiany baterii co około 2 godziny wpisane w scenariusz. Podobne wydarzenia Galeria handlowa Akcje promocyjne i weekendy tematyczne. Robot ożywia pasaż i przyciąga rodziny. → Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zaprasza przechodniów do środka. → Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś dla dzieci i dla rodziców. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-do-galerii-handlowej/": {
+   "kod": 200,
+   "title": "Robot do galerii handlowej — od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny do galerii handlowej i na akcje promocyjne: przyciąga rodziny, ożywia pasaż, kieruje klientów do najemców. Od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot do galerii handlowej. Powód, żeby przyjść w ten weekend."
+    ],
+    [
+     "h2",
+     "Atrakcja, dla której rodzina wybiera tę galerię"
+    ],
+    [
+     "h2",
+     "Jak układamy dzień w galerii"
+    ],
+    [
+     "h2",
+     "Co ustalamy z zarządcą obiektu"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+    ],
+    [
+     "h3",
+     "Dlaczego robot humanoidalny się nie przewraca?"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot do galerii handlowej — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Galeria handlowa Robot do galerii handlowej. Powód, żeby przyjść w ten weekend. Akcje promocyjne, weekendy tematyczne, urodziny galerii. Robot humanoidalny spaceruje po pasażu, staje do zdjęć z rodzinami i prowadzi klientów tam, gdzie dzieje się akcja. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Atrakcja, dla której rodzina wybiera tę galerię W weekend rodzina wybiera jedną galerię z kilku w okolicy. Zapowiedź, że po pasażu chodzi robot humanoidalny, jest dla dzieci wystarczającym argumentem. Rodzice przychodzą z nimi i zostają na zakupy. Robot sprawdza się też przy akcjach najemców: otwarciu nowego lokalu, premierze kolekcji albo urodzinach marki. Jak układamy dzień w galerii Wejście główne. Rano i po południu, kiedy ruch jest największy. Pasaż. Spacery między lokalami w spokojniejszych godzinach. Strefa zdjęć. Stałe miejsce z oznakowaniem galerii lub sponsora akcji. Scena. Konkursy razem z prowadzącym. Co ustalamy z zarządcą obiektu Trasa. Wyznaczamy ją z dala od schodów ruchomych i fontann. Posadzka. Gładkie płytki są w porządku, o ile są suche. Zaplecze. Pomieszczenie techniczne lub wydzielony kąt z gniazdkiem. Ochrona. Informujemy ochronę obiektu o godzinach wyjść robota. Program dnia Galeria handlowa: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Galeria handlowa Godzina Miejsce Co się dzieje 09:00 Zaplecze Przyjazd przed otwarciem galerii, rozruch 10:00 Wejście Wita klientów przy głównym wejściu 11:30 Stoisko Praca przy lokalu lub stoisku akcji 12:30 Zaplecze Wymiana baterii 13:00 Foyer Spacer po pasażu 15:00 Ścianka Strefa zdjęć dla rodzin 16:00 Zaplecze Wymiana baterii 16:30 Foyer Popołudniowy szczyt: pasaż i strefa restauracyjna 18:00 Scena Finał akcji: konkurs na scenie 19:00 Wejście Koniec dnia Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot może pracować w galerii cały weekend? Tak. Przy dwóch dniach i dłuższych akcjach liczymy jedną cenę za całość. Czy robot może promować konkretnego najemcę? Tak. Robot może nosić oznakowanie najemcy i kierować klientów do jego lokalu, jeśli zgadza się na to zarządca galerii. Warto przeczytać Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem Wizerunek gości na evencie z robotem chronią jednocześnie art. 81 ustawy o prawie autorskim i RODO, więc organizator potrzebuje podstawy prawnej i dobrze przygotowanej informacji dla gości, najlepiej uzgodnionej z IOD lub prawnikiem. Od dostawcy robota warto uzyskać na piśmie odpowiedź, czy kamera głębi, LiDAR i mikrofony cokolwiek zapisują, gdzie trafiają te dane i jak długo są przechowywane. Dlaczego robot humanoidalny się nie przewraca? Robot humanoidalny nie stoi stabilnie jak stół, tylko bez przerwy łapie równowagę: czujnik w miednicy mierzy przechył, a silniki w nogach poprawiają ułożenie ciała dziesiątki razy na sekundę. Wiele współczesnych humanoidów uczy się takiego chodu najpierw w symulacji, gdzie przewraca się tysiące razy. Podobne wydarzenia Otwarcie Sklepy, salony, biura i galerie handlowe. Robot zaprasza przechodniów do środka. → Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś dla dzieci i dla rodziców. → Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do Twoich handlowców. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-otwarcie/": {
+   "kod": 200,
+   "title": "Robot na otwarcie sklepu — od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na otwarcie sklepu, salonu, biura lub galerii handlowej. Zatrzymuje przechodniów i zaprasza do środka. Od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na otwarcie. Przechodnie sami skręcają do Twoich drzwi."
+    ],
+    [
+     "h2",
+     "Ruch w pierwszym dniu, kiedy liczy się najbardziej"
+    ],
+    [
+     "h2",
+     "Przed wejściem, przy wstędze i w środku"
+    ],
+    [
+     "h2",
+     "Galeria handlowa, pasaż, ulica"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+    ],
+    [
+     "h3",
+     "Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na otwarcie sklepu — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Otwarcie Robot na otwarcie. Przechodnie sami skręcają do Twoich drzwi. W dniu otwarcia liczy się jedno: ilu ludzi przejdzie przez próg. Robot humanoidalny staje przed wejściem, zatrzymuje przechodniów i zaprasza ich do środka. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Ruch w pierwszym dniu, kiedy liczy się najbardziej Otwarcie ma jeden cel: żeby pierwszego dnia weszło jak najwięcej osób. Robot stojący przed wejściem działa jak żywa witryna. Ludzie zatrzymują się, nagrywają i z ciekawości wchodzą do środka. Nagrania z telefonów trafiają do lokalnych grup i relacji, więc o otwarciu dowiadują się też ci, którzy tamtędy nie przechodzili. Przed wejściem, przy wstędze i w środku Przed wejściem. Dwa bloki w godzinach największego ruchu pieszego. Przecięcie wstęgi. Robot staje do zdjęcia z gospodarzem i gośćmi przy wstędze. W środku. Oprowadza po lokalu i pozuje do zdjęć przy ekspozycji. Galeria handlowa, pasaż, ulica W galerii handlowej potrzebna jest zgoda zarządcy na atrakcję w pasażu, zwykle załatwiana razem ze zgłoszeniem otwarcia. Na ulicy robot pracuje na utwardzonym, suchym chodniku. Przy deszczu przenosimy go pod zadaszenie lub do środka. Program dnia Otwarcie: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Otwarcie Godzina Miejsce Co się dzieje 09:00 Zaplecze Przyjazd, rozruch, sprawdzenie posadzki 10:00 Wejście Stoi przed wejściem i zaprasza do środka 11:00 Scena Przecięcie wstęgi razem z gospodarzem 11:30 Zaplecze Wymiana baterii 12:00 Sala Oprowadza po salonie, pozuje do zdjęć 14:00 Wejście Drugi blok przed wejściem w godzinach szczytu 15:30 Ścianka Zdjęcia z klientami i pożegnanie Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot może pracować na zewnątrz? Tak, na suchej, utwardzonej nawierzchni. Deszcz i śnieg wykluczają pracę pod gołym niebem, dlatego zawsze ustalamy wariant pod dachem. Czy potrzebna jest zgoda galerii handlowej? Tak, jeśli robot ma wychodzić do pasażu. W obrębie własnego lokalu zgoda zwykle nie jest potrzebna. Warto przeczytać Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem Wizerunek gości na evencie z robotem chronią jednocześnie art. 81 ustawy o prawie autorskim i RODO, więc organizator potrzebuje podstawy prawnej i dobrze przygotowanej informacji dla gości, najlepiej uzgodnionej z IOD lub prawnikiem. Od dostawcy robota warto uzyskać na piśmie odpowiedź, czy kamera głębi, LiDAR i mikrofony cokolwiek zapisują, gdzie trafiają te dane i jak długo są przechowywane. Od skrzyni do skrzyni. Dzień z robotem na gali firmowej, godzina po godzinie Dzień z robotem na gali zaczyna się rano od pakowania skrzyni i baterii, a kończy po północy załadunkiem. Sam robot pracuje wieczorem w blokach po około dwie godziny, a baterie wymienia się w czasie przemówień i kolacji, kiedy nikt na niego nie czeka. Podobne wydarzenia Piknik i plener Pikniki rodzinne, dni miasta i festyny. Coś dla dzieci i dla rodziców. → Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do Twoich handlowców. → Konferencja Wita uczestników przy rejestracji, otwiera wydarzenie i pracuje w przerwach. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-piknik-firmowy/": {
+   "kod": 200,
+   "title": "Robot na piknik firmowy — od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na piknik firmowy, dni miasta i festyn. Wita rodziny, wchodzi na scenę, pozuje do zdjęć. Od 5 500 zł netto, z operatorem.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na piknik firmowy. Kolejka do zdjęcia dłuższa niż do waty cukrowej."
+    ],
+    [
+     "h2",
+     "Atrakcja, która łączy pokolenia"
+    ],
+    [
+     "h2",
+     "Co musi być zapewnione na zewnątrz"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Robot humanoidalny na wydarzeniu sportowym: przerwy, parkiet, sponsor"
+    ],
+    [
+     "h3",
+     "Dlaczego robot humanoidalny się nie przewraca?"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na piknik firmowy — od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Piknik i plener Robot na piknik firmowy. Kolejka do zdjęcia dłuższa niż do waty cukrowej. Dni otwarte, pikniki rodzinne, dni miasta, festyny. W plenerze robot humanoidalny przyciąga całe rodziny i daje organizatorowi atrakcję dla każdego wieku. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Atrakcja, która łączy pokolenia Na pikniku rodzinnym trudno o atrakcję dla każdego wieku. Robot ją daje: dzieci przybijają mu piątkę, rodzice nagrywają, a dziadkowie wypytują operatora, jak to działa. Na piknikach najlepiej sprawdza się stała strefa zdjęć oraz dwa lub trzy wyjścia między namioty i na scenę. Co musi być zapewnione na zewnątrz Nawierzchnia. Kostka, asfalt, deski sceny, krótko przystrzyżona sucha trawa na twardym gruncie. Błoto i piasek odpadają. Zadaszenie. Namiot lub wiata jako baza i schronienie przed deszczem. Prąd. Jedno gniazdko do ładowania baterii. Plan B. Przy złej pogodzie robot pracuje pod dachem. Wariant ustalamy przed wydarzeniem. Program dnia Piknik: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Piknik Godzina Miejsce Co się dzieje 10:00 Zaplecze Przyjazd, wybór utwardzonej trasy 11:00 Wejście Wita rodziny przy bramie 12:00 Scena Wejście na scenę z prowadzącym 12:30 Zaplecze Wymiana baterii 13:00 Ścianka Strefa zdjęć: kolejka dzieci i rodziców 14:30 Sala Spacer między namiotami 15:30 Scena Zdjęcie z laureatami konkursów 16:30 Wejście Pożegnanie gości Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Co się dzieje, gdy zacznie padać? Robot schodzi pod zadaszenie i pracuje tam do końca opadów. Dlatego przed wydarzeniem ustalamy miejsce pod dachem, w którym goście nadal mają do niego dostęp. Czy robot chodzi po trawie? Po suchej, równej i krótko skoszonej trawie na twardym podłożu tak. Na nierównym lub mokrym terenie układamy trasę po alejkach i podestach. Warto przeczytać Robot humanoidalny na wydarzeniu sportowym: przerwy, parkiet, sponsor Na meczu robot dostaje tylko te okna, które zostawia gra, przede wszystkim przerwę w połowie lub przedłużoną przerwę między setami. Wejście trzeba rozpisać co do minuty ze spikerem i DJ-em, wejście na parkiet uzgodnić z gospodarzem hali, a wymiany baterii zaplanować w trakcie gry. Dlaczego robot humanoidalny się nie przewraca? Robot humanoidalny nie stoi stabilnie jak stół, tylko bez przerwy łapie równowagę: czujnik w miednicy mierzy przechył, a silniki w nogach poprawiają ułożenie ciała dziesiątki razy na sekundę. Wiele współczesnych humanoidów uczy się takiego chodu najpierw w symulacji, gdzie przewraca się tysiące razy. Podobne wydarzenia Targi Zatrzymuje odwiedzających w alejce i prowadzi ich do Twoich handlowców. → Konferencja Wita uczestników przy rejestracji, otwiera wydarzenie i pracuje w przerwach. → Event firmowy Integracje, wigilie firmowe i spotkania roczne z atrakcją, której zespół nie widział. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-targi/": {
+   "kod": 200,
+   "title": "Robot na targi — wynajem od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na stoisko targowe: zatrzymuje odwiedzających i prowadzi ich do handlowców. Od 5 500 zł netto, operator w cenie. Cała Polska.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na targi. Więcej ludzi przy Twoim stoisku."
+    ],
+    [
+     "h2",
+     "Odwiedzający mija Twoje stoisko w cztery sekundy"
+    ],
+    [
+     "h2",
+     "Trzy miejsca pracy robota na targach"
+    ],
+    [
+     "h2",
+     "Co trzeba wiedzieć przed rezerwacją"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+    ],
+    [
+     "h3",
+     "Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na targi — wynajem od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Targi Robot na targi. Więcej ludzi przy Twoim stoisku. Odwiedzający targi mają do obejścia kilka hal i mało czasu. Robot humanoidalny staje w alejce przed Twoim stoiskiem, wita ich gestem i pokazuje drogę do handlowców. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Odwiedzający mija Twoje stoisko w cztery sekundy Tyle zwykle trwa przejście wzdłuż jednego stoiska. Baner, ekran i miska cukierków wyglądają tak samo u wszystkich wystawców, więc nikt nie zwalnia. Chodzący robot humanoidalny jest czymś, czego większość ludzi nie widziała z bliska, dlatego zwalniają, wyciągają telefon i podchodzą. To jest moment, na który czeka Twój zespół. Robot nie sprzedaje za handlowców. Sprawia, że mają z kim rozmawiać. Trzy miejsca pracy robota na targach Alejka przed stoiskiem. Robot stoi krok poza linią zabudowy, wita gestem i kieruje do środka. Obchód hali. W spokojniejszych godzinach robi rundę po sąsiednich alejkach. Wraca z grupą ciekawskich. Strefa zdjęć na stoisku. Stałe miejsce na tle Twojego logo. Zdjęcia z targów trafiają do sieci z Twoją marką w kadrze. Godziny pracy układamy pod ruch na hali: najmocniejsze bloki przypadają na otwarcie i wczesne popołudnie, a baterie wymieniamy wtedy, gdy alejki pustoszeją. Co trzeba wiedzieć przed rezerwacją Wjazd i montaż. Przyjeżdżamy przed otwarciem hal. Robot mieści się w samochodzie osobowym, nie potrzebujemy wjazdu technicznego ani wózka widłowego. Miejsce. Na stoisku wystarczy kilka metrów kwadratowych wolnej podłogi i gniazdko do ładowania baterii. Kilka dni targowych. Zostajemy na miejscu przez całe targi. Wycenę wielodniową przygotowujemy pakietowo. Identyfikatory. Operator potrzebuje karty wystawcy. Zgłoś go razem z obsługą stoiska. Program dnia Targi: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Targi Godzina Miejsce Co się dzieje 08:00 Zaplecze Przyjazd przed otwarciem hal, rozruch 09:00 Wejście Otwarcie: wita pierwszych odwiedzających 10:00 Stoisko Pracuje przy stoisku i zatrzymuje przechodzących 11:30 Zaplecze Wymiana baterii 12:00 Foyer Obchód alejek: ściąga ruch w stronę stoiska 13:30 Stoisko Godziny szczytu przy stoisku 15:00 Ścianka Zdjęcia z gośćmi na tle Twojego brandingu 16:00 Zaplecze Wymiana baterii 16:30 Stoisko Ostatnia godzina: zaprasza na rozmowy z handlowcami 17:30 Wejście Zamknięcie dnia targowego Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot zmieści się na małym stoisku? Tak. Na stoiskach szeregowych robot pracuje głównie w alejce przed zabudową, a do środka wchodzi tylko na zdjęcia. Czy organizator targów musi wyrazić zgodę na robota? Regulaminy targów różnią się między obiektami. Zwykle wystarcza zgłoszenie atrakcji na stoisku i praca w obrębie własnej powierzchni oraz przyległej alejki. Pomożemy przygotować zgłoszenie do organizatora. Czy mogę wynająć robota tylko na pierwszy dzień targów? Tak. Pierwszy dzień ma zwykle największy ruch i najwięcej mediów, więc to częsty wybór przy mniejszym budżecie. Warto przeczytać Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu Rider robota humanoidalnego mieści się na jednej stronie: równa i sucha podłoga, przejścia około 1 m, podest lub łagodne schody na scenę, gniazdko 230 V na zapleczu, parking blisko wejścia, wolny slot na próbę i wymiany baterii co około 2 godziny wpisane w scenariusz. Robot na evencie a RODO i wizerunek gości: co ustalić przed wydarzeniem Wizerunek gości na evencie z robotem chronią jednocześnie art. 81 ustawy o prawie autorskim i RODO, więc organizator potrzebuje podstawy prawnej i dobrze przygotowanej informacji dla gości, najlepiej uzgodnionej z IOD lub prawnikiem. Od dostawcy robota warto uzyskać na piśmie odpowiedź, czy kamera głębi, LiDAR i mikrofony cokolwiek zapisują, gdzie trafiają te dane i jak długo są przechowywane. Podobne wydarzenia Konferencja Wita uczestników przy rejestracji, otwiera wydarzenie i pracuje w przerwach. → Event firmowy Integracje, wigilie firmowe i spotkania roczne z atrakcją, której zespół nie widział. → Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi na parkiet. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/robot-na-konferencje/": {
+   "kod": 200,
+   "title": "Robot na konferencję — wynajem od 5 500 zł | Robonova",
+   "description": "Robot humanoidalny na konferencję: wita uczestników przy rejestracji, otwiera wydarzenie na scenie, pracuje w przerwach. Od 5 500 zł netto.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Robot na konferencję. Otwarcie, które pamięta się po ostatniej prelekcji."
+    ],
+    [
+     "h2",
+     "Trzy momenty konferencji, w których robot ma zajęcie"
+    ],
+    [
+     "h2",
+     "Co zyskuje organizator i sponsorzy"
+    ],
+    [
+     "h2",
+     "Scena, sala i realizator"
+    ],
+    [
+     "h2",
+     "Program dnia"
+    ],
+    [
+     "h2",
+     "Ile to kosztuje"
+    ],
+    [
+     "h2",
+     "Pytania"
+    ],
+    [
+     "h2",
+     "Warto przeczytać"
+    ],
+    [
+     "h3",
+     "Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu"
+    ],
+    [
+     "h3",
+     "Dlaczego robot humanoidalny się nie przewraca?"
+    ],
+    [
+     "h2",
+     "Podobne wydarzenia"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Robot na konferencję — wynajem od 5 500 zł | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Wydarzenia / Konferencja Robot na konferencję. Otwarcie, które pamięta się po ostatniej prelekcji. Robot humanoidalny stoi przy rejestracji, wychodzi na scenę podczas otwarcia i spędza przerwy kawowe z uczestnikami. Organizator dostaje mocny początek dnia i zdjęcia do relacji. Policz cenę od razu Sprawdź wolny termin od 5 500 zł netto , z operatorem Trzy momenty konferencji, w których robot ma zajęcie Na konferencji robot ma trzy naturalne momenty. Rano stoi przy rejestracji, gdzie i tak tworzy się kolejka. Na otwarciu wchodzi na scenę z prowadzącym. W przerwach kawowych przenosi się do foyer, bo tam uczestnicy mają czas na zdjęcia. Podczas prelekcji robot schodzi na zaplecze. To czas na wymianę baterii, a sala słucha prelegenta bez rozproszeń. Co zyskuje organizator i sponsorzy Relacja z wydarzenia. Zdjęcie robota z uczestnikami jest najczęściej udostępnianym kadrem dnia. Pakiet sponsorski. Robot w barwach partnera, który wita uczestników, to świadczenie łatwe do wyceny i sprzedania. Otwarcie z pomysłem. Wejście robota na scenę zastępuje film otwierający albo go puentuje. Ruch w strefie expo. Robot prowadzi uczestników do stoisk partnerów w przerwach. Scena, sala i realizator Wejście na scenę ustalamy z realizatorem i konferansjerem: z której strony robot wchodzi, gdzie staje i kiedy schodzi. Scena musi mieć stabilną, równą powierzchnię i wejście bez stromych schodów albo z podestem. Jeśli w programie jest próba generalna, przyjeżdżamy na nią. Program dnia Konferencja: przykładowy rozkład. Ostateczny układamy pod Twój program. Przykładowy program dnia: Konferencja Godzina Miejsce Co się dzieje 08:00 Zaplecze Przyjazd, rozruch i przejście trasy z operatorem 08:30 Rejestracja Wita uczestników przy rejestracji 09:30 Scena Wchodzi na scenę na otwarcie 10:15 Zaplecze Wymiana baterii 10:45 Foyer Przerwa kawowa: zdjęcia i powitania w foyer 12:00 Stoisko Prowadzi gości do strefy partnerów 13:00 Zaplecze Przerwa obiadowa i wymiana baterii 14:00 Scena Wychodzi na scenę na początek popołudniowego bloku 15:30 Ścianka Zdjęcia z uczestnikami przy ściance 17:00 Wejście Żegna gości przy wyjściu Ile to kosztuje Od 3 500 zł netto za krótki występ, od 5 500 zł netto za standardowy wynajem. Cena obejmuje operatora, transport, logistykę i zaprogramowanie robota pod Twoje wydarzenie. Policz cenę w kalkulatorze Zobacz cennik Pytania Czy robot może towarzyszyć prelegentowi na scenie? Tak. Robot może wejść z prelegentem na scenę i stanąć obok w trakcie zapowiedzi. Każde wejście ustalamy wcześniej, żeby zgrało się z prezentacją. Czy robot sprawdzi się na konferencji nietechnologicznej? Tak. Na wydarzeniach medycznych, finansowych czy prawniczych robot jest większym zaskoczeniem niż na konferencji IT, gdzie uczestnicy widzieli już sporo sprzętu. Ile osób obsłuży robot przy rejestracji? Robot nie zastępuje recepcji i nie wydaje identyfikatorów. Wita, kieruje do stanowisk i zajmuje ludzi w kolejce, dzięki czemu oczekiwanie mija szybciej. Warto przeczytać Rider techniczny robota humanoidalnego: wzór dla producenta i obiektu Rider robota humanoidalnego mieści się na jednej stronie: równa i sucha podłoga, przejścia około 1 m, podest lub łagodne schody na scenę, gniazdko 230 V na zapleczu, parking blisko wejścia, wolny slot na próbę i wymiany baterii co około 2 godziny wpisane w scenariusz. Dlaczego robot humanoidalny się nie przewraca? Robot humanoidalny nie stoi stabilnie jak stół, tylko bez przerwy łapie równowagę: czujnik w miednicy mierzy przechył, a silniki w nogach poprawiają ułożenie ciała dziesiątki razy na sekundę. Wiele współczesnych humanoidów uczy się takiego chodu najpierw w symulacji, gdzie przewraca się tysiące razy. Podobne wydarzenia Event firmowy Integracje, wigilie firmowe i spotkania roczne z atrakcją, której zespół nie widział. → Wesele Wita gości przed salą, pozuje z parą młodą i wychodzi na parkiet. → Gala Wita gości, otwiera wieczór z prowadzącym i tańczy na parkiecie. → Napisz, kiedy i gdzie. Odpiszemy, czy termin jest wolny, i podamy cenę. kontakt@robonova.pl +48 735 053 659 Pracujemy w całej Polsce. Rodzaj wydarzenia Event firmowy Wesele Gala Galeria handlowa Targi Inne Data wydarzenia Miasto lub obiekt Twoje imię E-mail Telefon Liczba gości wybierz do 50 50–150 150–400 400–1000 ponad 1000 Co jeszcze warto wiedzieć Wyślij zapytanie Danych z formularza użyjemy tylko do odpowiedzi na tę wiadomość i przygotowania wyceny. Szczegóły: polityka prywatności . Robonova Wynajem robotów humanoidalnych z operatorem. Imprezy firmowe, wesela, gale i akcje promocyjne w całej Polsce. kontakt@robonova.pl +48 735 053 659 Wydarzenia Robot na: event firmowy Robot na: wesele Robot na: gala Robot na: galeria handlowa Robot na: otwarcie Robot na: piknik i plener Robot na: targi Robot na: konferencja Miasta Warszawa Kraków Wrocław Poznań Gdańsk Katowice Łódź Lublin Oferta O nas Cennik Kalkulator wyceny Robot Unitree G1 Wynajem robota w Polsce Poradnik Jak robot humanoidalny utrzymuje równowagę? Dzień z robotem na evencie, godzina po godzinie Rider techniczny robota humanoidalnego: wzór RODO i wizerunek gości na evencie z robotem Robot na studniówkę: poradnik dla komitetu Wszystkie artykuły © 2026 Robonova · NIP 7142069608 Polityka prywatności · Ceny netto."
+  },
+  "https://robonova.pl/poradnik/dlaczego-robot-humanoidalny-sie-nie-przewraca/": {
+   "kod": 200,
+   "title": "Jak robot humanoidalny utrzymuje równowagę? | Robonova",
+   "description": "Środek ciężkości, IMU, silniki w stawach i trening w symulacji. Prosto o tym, jak robot humanoidalny łapie równowagę i co wciąż może go przewrócić.",
+   "lang": "pl",
+   "naglowki": [
+    [
+     "h1",
+     "Dlaczego robot humanoidalny się nie przewraca?"
+    ],
+    [
+     "h2",
+     "Środek ciężkości i wielobok podparcia"
+    ],
+    [
+     "h2",
+     "Chód to kontrolowane upadanie"
+    ],
+    [
+     "h2",
+     "IMU, czyli błędnik robota"
+    ],
+    [
+     "h2",
+     "Silniki, które poprawiają postawę dziesiątki razy na sekundę"
+    ],
+    [
+     "h2",
+     "Po co LiDAR i kamera głębi, skoro równowaga to czucie"
+    ],
+    [
+     "h2",
+     "Szkoła chodzenia w symulacji"
+    ],
+    [
+     "h2",
+     "Co robi lekkie pchnięcie"
+    ],
+    [
+     "h2",
+     "Mokra podłoga i luźny kabel"
+    ],
+    [
+     "h2",
+     "Dlaczego operator stoi blisko"
+    ],
+    [
+     "h2",
+     "Jeśli przygotowujesz lekcję o robotach"
+    ],
+    [
+     "h2",
+     "Pytania i odpowiedzi"
+    ],
+    [
+     "h2",
+     "Czytaj dalej"
+    ],
+    [
+     "h3",
+     "Wynajem robota na event: 8 pytań, które warto zadać przed rezerwacją"
+    ],
+    [
+     "h3",
+     "Ile kosztuje wynajem robota humanoidalnego na event?"
+    ],
+    [
+     "h3",
+     "Co robot humanoidalny robi na wydarzeniu, a czego nie"
+    ],
+    [
+     "h2",
+     "Napisz, kiedy i gdzie."
+    ]
+   ],
+   "kolory": [
+    "#ff4a1c"
+   ],
+   "fonty": [],
+   "skrypty": [
+    "/app.04a2b2e8.js"
+   ],
+   "tekst": "Jak robot humanoidalny utrzymuje równowagę? | Robonova Przejdź do treści Nie musisz czekać na wycenę. Sprawdź cenę od razu w kalkulatorze. Małe pakiety od 3 500 zł netto. Policz cenę od razu → Robonova Zadzwoń Menu Wydarzenia Realizacje Cennik Kalkulator Robot Miasta Poradnik Sprawdź wolny termin Robonova / Poradnik / Technologia Dlaczego robot humanoidalny się nie przewraca? Technologia · 9 min czytania · 24.11.2026 Robot humanoidalny nie stoi stabilnie jak stół, tylko bez przerwy łapie równowagę: czujnik w miednicy mierzy przechył, a silniki w nogach poprawiają ułożenie ciała dziesiątki razy na sekundę. Wiele współczesnych humanoidów uczy się takiego chodu najpierw w symulacji, gdzie przewraca się tysiące razy. Robot humanoidalny w firmowej koszulce wykonuje układ taneczny w holu Kiedy robot humanoidalny przechodzi między stolikami, prędzej czy później ktoś zapyta, jak to możliwe, że się nie przewraca. Krótka odpowiedź brzmi: w pewnym sensie przewraca się cały czas, tylko za każdym razem w porę się łapie. Poniżej rozkładamy to na pojęcia i przy każdym podajemy proste doświadczenie, które możesz zrobić sam albo z klasą, bo ludzkie ciało rozwiązuje ten sam problem co Unitree G1. Środek ciężkości i wielobok podparcia Doświadczenie: stań ze złączonymi stopami i powoli pochylaj się do przodu, nie odrywając pięt od podłogi. W pewnym momencie musisz zrobić krok. To chwila, w której środek ciężkości, czyli punkt skupiający w uproszczeniu całą masę ciała, wyszedł poza stopy. Teraz wyobraź sobie gumkę recepturkę naciągniętą wokół obu stóp. Obszar wewnątrz gumki robotycy nazywają wielobokiem podparcia. Dopóki pion poprowadzony ze środka ciężkości w dół mieści się w obszarze wewnątrz gumki, stoisz. Gdy wyjdzie poza nią, zaczynasz się przewracać. Stół ma cztery szeroko rozstawione nogi i duży wielobok podparcia. Robot ma dwie stopy blisko siebie, a w trakcie kroku stoi tylko na jednej, więc jego „gumka” obejmuje wtedy jedną podeszwę. G1 nie stoi przy tym na sztywno wyprostowanych nogach, tylko na lekko ugiętych kolanach (w przykładowej konfiguracji producenta to ok. 17 stopni). Wyprostowana noga nie ma zapasu ruchu, a z ugiętej łatwiej szybko skorygować postawę. Chód to kontrolowane upadanie Doświadczenie: postaw szczotkę na otwartej dłoni, końcem kija w dół, i spróbuj ją utrzymać. Ręka nie może stać w miejscu. Musisz ją cały czas podsuwać tam, gdzie szczotka zaczyna lecieć. Tak właśnie robotycy modelują chodzenie: jako odwrócone wahadło, czyli ciężar na szczycie pręta, który sam z siebie chce upaść. Każdy krok to podsunięcie stopy pod lecące ciało, tak jak dłoni pod szczotkę. W dynamicznym chodzie środek ciężkości przez dużą część kroku znajduje się poza stopą, na której robot akurat stoi. Robot w tym czasie po prostu spada do przodu, a następny krok go łapie. Stąd określenie „kontrolowane upadanie”, które pasuje także do człowieka. Stojący humanoid też nie odpoczywa: nawet gdy macha do gości, silniki w nogach bez przerwy drobnymi ruchami trzymają go w pionie. IMU, czyli błędnik robota Doświadczenie: stań na jednej nodze i zamknij oczy. Chwiejesz się mocniej niż z otwartymi oczami, ale nadal wiesz, gdzie jest dół i w którą stronę zaczynasz lecieć. Tę wiedzę daje ci błędnik w uchu wewnętrznym. Robot ma jego odpowiednik: IMU, czyli inercyjną jednostkę pomiarową. To mały układ elektroniczny z żyroskopem, który mierzy, jak szybko ciało się obraca, i akcelerometrem, który wyczuwa przyspieszenia, w tym stałe przyciąganie ziemskie. Z tych pomiarów robot wylicza, jak bardzo i w którą stronę jest przechylony. W G1 jednostka IMU znajduje się w miednicy, co widać w konfiguracji udostępnianej przez Unitree programistom. Drugi zmysł to czucie własnych stawów. Każdy silnik G1 na bieżąco raportuje kąt, prędkość obrotu, szacowany moment obrotowy (czyli to, jak mocno pracuje) i temperaturę. Z danych IMU i stawów robot składa obraz własnego ciała, zanim cokolwiek zobaczy kamerą. Silniki, które poprawiają postawę dziesiątki razy na sekundę Doświadczenie: stań boso na jednej nodze i popatrz na stopę, na której stoisz. Ścięgna i palce bez przerwy drobno pracują, choć nie robisz tego świadomie. Robot robi to samo, tylko silnikami w stawach. Każda noga G1 ma sześć napędzanych stawów: trzy w biodrze, jeden w kolanie i dwa w kostce. Cały robot, zależnie od wersji, ma od 23 do 43 stopni swobody. W przykładowym programie sterującym, który Unitree publikuje dla G1 na GitHubie, „mózg” chodu wydaje nowe polecenia co 20 milisekund, czyli 50 razy na sekundę. Każde polecenie podaje silnikom kąt, do którego mają dążyć, a z góry ustawione parametry określają, jak sztywno mają trzymać pozycję. Same napędy pilnują jej jeszcze częściej. Staw zachowuje się wtedy jak zawieszenie samochodu: sprężyna ciągnie go w zadane położenie, a amortyzator tłumi bujanie. Dzięki temu korekty są płynne, a nie szarpane. Po co LiDAR i kamera głębi, skoro równowaga to czucie Doświadczenie: przejdź wieczorem przez znany pokój bez zapalania światła. Nie przewrócisz się, ale możesz zahaczyć o krzesło, którego wcześniej tam nie było. Do samego utrzymania równowagi wzrok nie jest robotowi niezbędny. W przykładowym kontrolerze chodu od Unitree sieć sterująca dostaje tylko dane z wnętrza ciała: obrót i przechył z IMU, położenie i prędkość stawów oraz polecenie, dokąd i jak szybko iść. Obrazu z kamery tam nie ma. Na podobnych danych opierał się humanoid opisany w 2024 roku w czasopiśmie Science Robotics, który chodził po różnych rodzajach terenu na zewnątrz. LiDAR 3D i kamera głębi w głowie G1 służą do czegoś innego: dają robotowi wiedzę, gdzie co stoi. LiDAR wysyła impulsy światła laserowego i mierzy, po jakim czasie wracają, więc buduje trójwymiarowy obraz ścian, kolumn, stołów i ludzi. Kamera głębi dla każdego punktu obrazu podaje odległość. Równowaga to czucie, a wzrok to orientacja w przestrzeni. Człowiek w ciemnym pokoju ma to pierwsze bez drugiego. Szkoła chodzenia w symulacji Porównanie: pilot ćwiczy awarię silnika na symulatorze lotów, bo w prawdziwym samolocie byłoby to zbyt niebezpieczne i zbyt kosztowne. Wiele współczesnych humanoidów uczy się chodzić podobnie, metodą uczenia ze wzmocnieniem (reinforcement learning). Nikt nie programuje ręcznie każdego ruchu nogi: wirtualny robot dostaje punkty za to, że utrzymuje się w pionie i idzie tam, dokąd mu kazano, a traci je za przechylanie się, szarpane ruchy i dziwne ułożenie nóg. Kiedy robot za mocno się przechyli albo miednica dotknie podłogi, próba się kończy i wszystko zaczyna się od nowa. Po tysiącach upadków sieć sterująca „wie”, które ruchy się opłacają. Unitree pokazuje to na otwartym przykładzie dla G1. Domyślnie trenuje się w nim jednocześnie 4096 wirtualnych robotów. Każdy dostaje trochę inną podłogę, od bardzo śliskiej po bardzo przyczepną, i trochę inną masę tułowia (od kilograma mniej do trzech kilogramów więcej), a co pięć sekund zostaje popchnięty w losowym kierunku. Robot po takim treningu nie jest przyzwyczajony do jednej, idealnej sali. Gotowy program sprawdza się potem w drugim symulatorze, żeby wykluczyć, że nauczył się sztuczek działających tylko w pierwszym, i dopiero na końcu trafia do prawdziwego robota. To materiał dla programistów, a nie oprogramowanie, z którym G1 przyjeżdża na wydarzenie. Unitree zaznacza w instrukcji, że przykładowe wdrożenie służy do demonstracji i nie jest stabilnym programem sterującym. Jak dokładnie trenowano fabryczny kontroler chodu, producent szczegółowo nie opisuje. Metoda ma solidne podstawy naukowe. Badacze z ETH Zurich i firmy NVIDIA pokazali w 2021 roku, że tysiące robotów symulowanych naraz na jednej karcie graficznej uczą się chodu po płaskim terenie w niecałe cztery minuty (dotyczyło to robota czworonożnego). W 2024 roku w Science Robotics opisano humanoida wytrenowanego w wielu losowo zmienianych symulowanych środowiskach, który bez douczania chodził po prawdziwym terenie i radził sobie z zakłóceniami z zewnątrz. Sam Unitree przedstawia G1 jako robota opartego na uczeniu przez naśladowanie i uczeniu ze wzmocnieniem. Co robi lekkie pchnięcie Z życia: przypomnij sobie jazdę tramwajem na stojąco, bez trzymania się poręczy. Przy łagodnym hamowaniu kołyszesz się tylko w kostkach. Przy mocniejszym zginasz się w biodrach i rozkładasz ręce. Przy gwałtownym robisz krok, bo inaczej upadniesz. Badacze równowagi opisują dokładnie te trzy reakcje: strategię kostkową, biodrową i krok ratunkowy. W robotyce często cytowana praca z 2006 roku wprowadziła pojęcie capture point, czyli punktu na podłodze, w którym robot powinien postawić stopę, żeby po pchnięciu całkowicie się zatrzymać. Humanoid z kontrolerem wytrenowanym w ten sposób po lekkim pchnięciu zachowuje się podobnie jak pasażer tramwaju: przesuwa ciężar, czasem dostawia stopę i wraca do pozycji. W przykładowym treningu Unitree pchnięcie zdarza się co pięć sekund, więc taki kontroler ma w tym wprawę. Nie sprawdzaj tego jednak na własną rękę. G1 waży około 35 kg, a mocne pchnięcie, zwłaszcza w chwili, gdy robot stoi na jednej nodze, może skończyć "
+  }
+ },
+ "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://robonova.pl/sitemap.xml\nSitemap: https://robonova.pl/poradnik/feed.xml\n",
+ "sitemap.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:video=\"http://www.google.com/schemas/sitemap-video/1.1\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\">\n  <url><loc>https://robonova.pl/</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://robonova.pl/media/robot-tanczy-z-goscmi.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-na-parkiecie-gala.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-na-scenie.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-zdjecia-z-goscmi.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-scena-dj.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-zdjecie-grupowe.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-uklad-na-scenie.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-taniec-wsrod-gosci.jpg</image:loc></image:image><image:image><image:loc>https://robonova.pl/media/robot-taniec-w-holu.jpg</image:loc></image:image><video:video><video:thumbnail_loc>https://robonova.pl/media/robot-tanczy-z-goscmi.jpg</video:thumbnail_loc><video:title>Robot humanoidalny tańczy z gośćmi na parkiecie</video:title><video:description>Robot humanoidalny tańczy z gośćmi na parkiecie</video:description><video:content_loc>https://robonova.pl/media/robot-tanczy-z-goscmi.mp4</video:content_loc></video:video><video:video><video:thumbnail_loc>https://robonova.pl/media/robot-na-parkiecie-gala.jpg</video:thumbnail_loc><video:title>Robot humanoidalny na parkiecie wśród tańczących gości</video:title><video:description>Robot humanoidalny na parkiecie wśród tańczących gości</video:description><video:content_loc>https://robonova.pl/media/robot-na-parkiecie-gala.mp4</video:content_loc></video:video><video:video><video:thumbnail_loc>https://robonova.pl/media/robot-zdjecia-z-goscmi.jpg</video:thumbnail_loc><video:title>Goście robią sobie zdjęcie z robotem humanoidalnym w foyer</video:title><video:description>Goście robią sobie zdjęcie z robotem humanoidalnym w foyer</video:description><video:content_loc>https://robonova.pl/media/robot-zdjecia-z-goscmi.mp4</video:content_loc></video:video><video:video><video:thumbnail_loc>https://robonova.pl/media/robot-scena-dj.jpg</video:thumbnail_loc><video:title>Robot humanoidalny na scenie podczas występu DJ-a</video:title><video:description>Robot humanoidalny na scenie podczas występu DJ-a</video:description><video:content_loc>https://robonova.pl/media/robot-scena-dj.mp4</video:content_loc></video:video><video:video><video:thumbnail_loc>https://robonova.pl/media/robot-zdjecie-grupowe.jpg</video:thumbnail_loc><video:title>Grupa gości pozuje do pamiątkowego zdjęcia z robotem humanoidalnym</video:title><video:description>Grupa gości pozuje do pamiątkowego zdjęcia z robotem humanoidalnym</video:",
+ "de": {
+  "kod": 200,
+  "koncowy": "https://fdtvo.com/?di=4b5e27b3-523e-4494-a32a-a107c69bf76f",
+  "title": ""
+ }
+}
