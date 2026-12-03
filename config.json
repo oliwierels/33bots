@@ -1,0 +1,27 @@
+{
+  "domain": "https://robonova.de",
+  "brand": "Robonova",
+  "email": "kontakt@robonova.de",
+  "form_endpoint": "https://formspree.io/f/mnjwvray",
+  "gtm_id": "",
+  "lang": "de-DE",
+  "pl_partner": "https://robonova.pl",
+  "firma": {
+    "name": "[FIRMENNAME LAUT REGISTER – vor Livegang ergänzen]",
+    "marke": "Robonova",
+    "rechtsform": "[RECHTSFORM – vor Livegang ergänzen]",
+    "strasse": "[STRASSE UND HAUSNUMMER – vor Livegang ergänzen]",
+    "ort": "[PLZ ORT – vor Livegang ergänzen]",
+    "land": "Polen",
+    "vertreten": "[VERTRETUNGSBERECHTIGTE PERSON – vor Livegang ergänzen]",
+    "nip": "7142069608",
+    "ust_id": "[USt-IdNr. (VAT-EU) – vor Livegang prüfen und ergänzen]",
+    "register": "[REGISTER (CEIDG oder KRS) UND NUMMER – vor Livegang ergänzen]",
+    "hoster": "[NAME UND ANSCHRIFT DES HOSTERS – vor Livegang ergänzen]"
+  },
+  "preise": {
+    "tag": 2500,
+    "rabatt_mehrtage": 0.15,
+    "roboterhund": 850
+  }
+}
