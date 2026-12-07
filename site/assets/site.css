@@ -1,0 +1,142 @@
+/* NovaRobots: the page's own CSS (references/system.md: only what the kit lacks).
+   1. the two faces, self-hosted (no request to Google: DSGVO), latin first, latin-ext only when a page needs it
+   2. the :root block exactly as start.mjs printed it (palette putty-black-teal, pairing newsreader)
+   3. page CSS inside visuals: the developing photograph, the form panel, the breadcrumb line */
+
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("/assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("/assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
+  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
+  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.018em; --display-tracking-xl: -0.025em; --ly-scale: 1.06;
+}
+
+/* picture-develops: the section's one photograph on the split's right column, as tall as the text beside it */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(620px, var(--ly-fit, 620px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
+
+/* the enquiry form on the surface colour, 48px in (sections-library.md, booking-form) */
+.form-panel.panel { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); min-height: 0; overflow: visible; flex: none; }
+@media (max-width: 639px) { .form-panel.panel { padding: var(--s-5); } }
+
+/* a photograph beside a list or a text block, as tall as its column allows */
+.side-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); height: min(620px, var(--ly-fit, 620px)); }
+.side-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+@media (max-width: 1023px) { .side-photo { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
+
+/* the breadcrumb line in the hero's kicker slot on inner pages */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.crumbs a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ink); }
+
+/* a clip of a real job: the client's own footage at its own ratio, played on a click */
+.clip { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); }
+.clip { aspect-ratio: 4 / 5; }
+.clip > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 640px) and (max-width: 1023px) { #videos .grid > .clip { grid-column: auto / span 4; } }
+
+/* a list row's second line under its name, in the muted colour at the small size (price rows) */
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+
+/* the photograph under the enquiry text, at 4:3 on the left column */
+.form-photo { margin: 0; position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 4 / 3; }
+.form-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.mail { overflow-wrap: anywhere; }
+
+/* a reference tile's name: a link label, set as the kit's card title */
+.tile__name { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+
+/* the legal row on a phone: one item a line on the left edge */
+@media (max-width: 639px) { .footer__legal { flex-direction: column; align-items: flex-start; gap: 0; } }
+/* the reference tiles on a phone: one under another, square, so the three fill the section's two screens */
+@media (max-width: 639px) {
+  #referenzen { --hm: 2; }
+  #referenzen .grid > .tile { grid-column: 1 / -1; }
+  #referenzen .tile__media { aspect-ratio: 12 / 13; }
+}
+
+/* a linked row name: the drawn underline runs under the word, not across the column */
+.rows > li > a.rows__name { justify-self: start; }
+
+/* the booking steps on a phone: the moment rests as rows, set to its two screens so the next section never peeks in */
+@media (max-width: 639px) {
+  main > #ablauf[data-moment="pinned-chapters"] { min-height: 200svh; }
+  #ablauf .mo-pc__visual > img { aspect-ratio: 16 / 15; max-height: none; }
+}
+/* a phone: a two-screen section ends in its photograph, which takes what the words leave of the two screens,
+   so the section is never a short stack over an empty ground */
+/* a tablet held upright (640 to 1023): the splits stay two columns of six, the photograph as tall as the words
+   beside it, so every section keeps its one screen instead of a stack that runs into the next */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section.section:not(.hero) > .wrap.grid > .span-5 { grid-column: 1 / span 6; }
+  main > section.section:not(.hero) > .wrap.grid > .span-6.start-7 { grid-column: 7 / span 6; align-self: stretch; }
+  main > section.section > .wrap.grid > :is(.side-photo, .develop).start-7 { height: auto; aspect-ratio: auto; margin-top: 0; min-height: 360px; position: relative; }
+  main > section.section > .wrap.grid > .develop.start-7 > img { position: absolute; inset: 0; }
+  #referenzen .grid > .tile:is(.span-4) { grid-column: auto / span 4; }
+  #referenzen .tile__media { aspect-ratio: 1 / 2; }
+  main > #ablauf[data-moment="pinned-chapters"] { min-height: 200svh; }
+  #ablauf .mo-pc__visual > img { aspect-ratio: auto; width: 100%; max-height: none; object-fit: cover; height: calc((200svh - 760px) / 3); }
+}
+@media (max-width: 639px) {
+  main > section.section:not([data-moment]) > .wrap.grid:has(> :is(.side-photo, .develop):last-child) { display: flex; flex-direction: column; gap: 0; }
+  main > section.section:not([data-moment]) > .wrap.grid > :is(.side-photo, .develop):last-child { flex: 1 0 auto; aspect-ratio: auto; min-height: 300px; position: relative; }
+  .develop > img { position: absolute; inset: 0; }
+}
+.form .field textarea { min-height: 96px; }
+
+/* many questions: two columns of open answers under the heading (one screen at 1440, the section's two on a phone) */
+.faq--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; margin-top: var(--s-7); }
+.faq.faq--grid > .faq__item:nth-child(2) { padding-top: 0; }
+@media (max-width: 639px) { .faq--grid { grid-template-columns: minmax(0, 1fr); } .faq.faq--grid > .faq__item:nth-child(2) { padding-top: var(--s-4); } }
+
+/* Impressum and Datenschutz: one readable column of running text on the page's left line */
+.legal { min-height: auto; }
+.legal__text { max-width: 72ch; padding-top: var(--s-6); }
+.legal__text h1 { font: var(--display-weight) clamp(40px, 5vw, 64px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+.legal__text h2 { font: 500 var(--t-lead)/1.35 var(--font-text); margin-top: var(--s-6); }
+
+/* a linked tile lifts 2px while its photograph grows inside the mask (house rule 5) */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) a.tile { transition: transform 180ms var(--m-ease, ease); }
+  html:not([data-motion="off"]) a.tile:hover { transform: translateY(-2px); }
+}
+
+/* a photograph that only a phone shows: it ends a section that runs past one phone screen (the questions) */
+@media (min-width: 640px) { .phone-only { display: none; } main > section[style*="--hm: 2"]:has(> .wrap > .phone-only) { --hm: 1; } }
+
+/* a spec value in a narrow column wraps under itself instead of running over its name */
+@media (max-width: 1023px) { .rows--spec .rows__value { white-space: normal; max-width: 20ch; text-wrap: balance; } }
+@media (max-width: 479px) { .rows--spec .rows__value { max-width: 15ch; overflow-wrap: anywhere; } }
+
+/* the legal row's links: one a line on a phone, on the left edge */
+@media (max-width: 639px) { .footer .footer__legal a:not(.btn) { display: flex; } }
+
+/* a tablet: the close takes a screen (its photograph fills it), the links the next, as on a phone */
+@media (min-width: 640px) and (max-width: 1023px) {
+  footer.closing { --h: 2; }
+  footer.closing > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  footer.closing .closing__links { align-self: start; }
+}
+
+/* a phone: a section whose last child is a phone-only photograph (the long question lists) ends in it */
+@media (max-width: 639px) {
+  main > section.section > .wrap:not(.grid):has(> .phone-only:last-child) { display: flex; flex-direction: column; }
+  main > section.section > .wrap:not(.grid) > .phone-only:last-child { flex: 1 0 auto; min-height: 120px; position: relative; margin-top: var(--s-5); }
+  .faq.faq--grid > .faq__item, .faq.faq--grid > .faq__item:nth-child(2) { padding-block: var(--s-3); }
+}

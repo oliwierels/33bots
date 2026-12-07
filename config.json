@@ -1,0 +1,24 @@
+{
+  "domain": "https://novarobots.de",
+  "brand": "NovaRobots",
+  "email": "kontakt@novarobots.de",
+  "form_endpoint": "https://formspree.io/f/mnjwvray",
+  "antwort": "meist innerhalb von 30 Minuten",
+  "firma": {
+    "name": "33Bots Bartosz Wysocki",
+    "rechtsform": "Einzelunternehmen nach polnischem Recht (jednoosobowa działalność gospodarcza)",
+    "strasse": "Plac Jana Henryka Dąbrowskiego 12",
+    "ort": "00-055 Warszawa",
+    "land": "Polen",
+    "vertreten": "Bartosz Wysocki",
+    "register": "Zentralregister für Wirtschaftstätigkeit der Republik Polen (CEIDG), REGON 544792095",
+    "ust_id": "PL5253090645",
+    "nip": "5253090645",
+    "hoster": "cyber_Folks S.A., Poznań, Polen"
+  },
+  "preise": {
+    "tag": 2500,
+    "rabatt_mehrtage": 0.15,
+    "roboterhund": 850
+  }
+}

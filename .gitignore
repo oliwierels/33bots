@@ -1,0 +1,7 @@
+# local kit copy (only kit/ is needed to build), checker state, screenshots, working notes with market data
+/assets/
+/.taste-skill/
+/shots/
+/docs/
+site/.taste-skill/
+__pycache__/

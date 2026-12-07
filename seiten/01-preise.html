@@ -1,0 +1,102 @@
+<!--meta
+{"slug": "preise", "nav": "preise", "index": true,
+ "title": "Roboter mieten: Preise und Kosten pro Tag | NovaRobots",
+ "description": "Was kostet es, einen Roboter zu mieten? Ab 2.500 € netto pro Tag, ab dem zweiten Tag 15 % weniger. Operator, Anfahrt und Branding inklusive, keine Anzahlung.",
+ "crumbs": [["Preise", "/preise/"]],
+ "share": "roboter-terrasse-firmenevent",
+ "momente": ["picture-develops"],
+ "service": {"name": "Roboter mieten mit Operator", "typ": "Vermietung eines humanoiden Roboters mit Operator für Veranstaltungen"},
+ "faq_titel": "Fragen zu den Kosten",
+ "faq_bild": {"name": "roboter-fotos-mit-gaesten", "alt": "Gäste machen Fotos mit dem Roboter in einem hellen Foyer", "pos": "50% 50%"},
+ "faq_zeile": "Was Veranstalter vor dem Angebot am häufigsten wissen wollen.",
+ "faq": [
+  ["Wie viel kostet es, einen Roboter zu mieten?", "Ein Veranstaltungstag mit dem Unitree G1 kostet ab 2.500 € netto. Operator, Anfahrt, Branding und Haftpflichtversicherung sind enthalten."],
+  ["Was kostet ein Roboter für drei Messetage?", "Ab 6.375 € netto. Ab dem zweiten Tag kostet jeder Tag 15 % weniger, also 3 × 2.125 €."],
+  ["Kann ich den Roboter nur für ein paar Stunden mieten?", "Ja, als Kurzauftritt, etwa für einen Empfang. Der Preis liegt unter dem Tagespreis."],
+  ["Ist die Anfahrt wirklich im Preis enthalten?", "Ja, in ganz Deutschland. Die Entfernung bestimmt aber mit, wie hoch das Angebot ausfällt."],
+  ["Wann bezahle ich den Roboter?", "Nach der Veranstaltung. Eine Anzahlung verlangen wir nicht."],
+  ["Warum kostet ein Roboter mit Operator mehr?", "Ohne Personal übernehmen Sie Transport, Aufbau und Steuerung selbst. Bei uns führt ein zertifizierter Operator den Roboter."]
+ ],
+
+ "schluss": {"h2": "Ein Angebot mit Gesamtpreis", "zeile": "Datum und Stadt genügen, die Antwort kommt meist innerhalb von 30 Minuten.",
+             "bild": "roboter-auf-der-buehne", "alt": "Der Roboter im Branding-T-Shirt hebt auf einer rot beleuchteten Bühne die Hand", "pos": "50% 30%"}}
+-->
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text grid hero__grid">
+    <div class="hero__text span-5">
+      <!--brotkrumen-->
+      <h1 id="hero-h">Roboter mieten: Preise und Kosten</h1>
+      <p class="hero__lead">Ein Veranstaltungstag mit dem Unitree G1 kostet ab 2.500 € netto. Operator, Anfahrt, Branding und Haftpflichtversicherung sind enthalten. Ab dem zweiten Tag kostet jeder Tag 15 % weniger.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#beispiele">Rechenbeispiele ansehen</a></div>
+    </div>
+    <div class="hero__media span-6 start-7">
+      <img data-img="roboter-terrasse-firmenevent" alt="Der Roboter im schwarzen T-Shirt steht auf einer Holzterrasse vor einem Bürogebäude mit Glasfront" data-subject="der Roboter bei einem Firmenevent auf einer Terrasse" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" style="--ly-pos: 50% 40%">
+      <div class="ly-float">
+        <div class="ly-float__row"><span>Anzahlung</span><span>keine</span></div>
+        <div class="ly-float__title">Die Rechnung kommt nach der Veranstaltung</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="tage" style="--hm: 2" aria-labelledby="tage-h">
+  <div class="wrap grid grid--top">
+    <div class="span-5 stack-5">
+      <div class="section-head">
+        <h2 id="tage-h">Kosten nach Anzahl der Tage</h2>
+        <p>Der erste Tag kostet ab 2.500 €, jeder Tag ab dem zweiten 15 % weniger. Alle Beträge netto zuzüglich Umsatzsteuer.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">1 Veranstaltungstag</span><span class="rows__value">ab {{preis.tag}}</span></li>
+        <li><span class="rows__name">2 Tage<small>2 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.2}}</span></li>
+        <li><span class="rows__name">3 Tage<small>3 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.3}}</span></li>
+        <li><span class="rows__name">4 Tage<small>4 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.4}}</span></li>
+        <li><span class="rows__name">Kurzauftritt<small>einige Stunden, etwa Empfang oder Bühnenblock</small></span><span class="rows__value">unter dem Tagespreis</span></li>
+        <li><span class="rows__name">Roboterhund<small>nur zusätzlich zum humanoiden Roboter, mit eigenem Operator</small></span><span class="rows__value">{{preis.hund}} pro Tag</span></li>
+      </ul>
+    </div>
+    <figure class="develop span-6 start-7" data-moment="picture-develops"><img data-img="messe-immobilien-stand" alt="Der Roboter im T-Shirt eines Bauträgers steht an einem Messestand mit Sitzecke" data-subject="der Roboter an einem Messestand" style="--pos: 50% 40%"></figure>
+  </div>
+</section>
+
+<section class="section" id="enthalten" style="--hm: 2" aria-labelledby="enthalten-h">
+  <div class="wrap grid grid--top">
+    <div class="span-5 stack-5">
+      <div class="section-head">
+        <h2 id="enthalten-h">Operator, Anfahrt und Branding inklusive</h2>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Operator</span><p>Ein zertifizierter Operator aus unserem Team, den ganzen Einsatz beim Roboter.</p></li>
+        <li><span class="rows__name">Anfahrt</span><p>Überallhin in Deutschland, Transport des Roboters eingeschlossen.</p></li>
+        <li><span class="rows__name">Branding</span><p>Der Roboter tritt in den Farben und mit dem Logo Ihrer Marke auf.</p></li>
+        <li><span class="rows__name">Ansagen</span><p>Begrüßungen und Texte bereiten wir vor der Veranstaltung mit Ihnen vor.</p></li>
+        <li><span class="rows__name">Haftpflichtversicherung</span><p>Für den Einsatz des Roboters auf Ihrer Veranstaltung.</p></li>
+        <li><span class="rows__name">Von Ihnen</span><p>Eine 230-V-Steckdose und etwa 2 × 2 m ebene Fläche.</p></li>
+      </ul>
+    </div>
+    <figure class="side-photo span-6 start-7"><img data-img="yeah-gym-branding" alt="Der Roboter im T-Shirt eines Fitnessclubs winkt vor dem Logo des Clubs" data-subject="der Roboter im Branding eines Kunden" style="--pos: 50% 40%"></figure>
+  </div>
+</section>
+
+<section class="section" id="beispiele" style="--hm: 2" aria-labelledby="beispiele-h">
+  <div class="wrap grid grid--top">
+    <div class="span-5 stack-5">
+      <div class="section-head">
+        <h2 id="beispiele-h">Vier Rechenbeispiele</h2>
+        <p>Vor jedem Betrag steht ein ab, weil die Anfahrt im Preis steckt: Je weiter der Veranstaltungsort, desto höher das Angebot.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Firmenfeier am Abend<small>ein Veranstaltungstag</small></span><span class="rows__value">ab {{preis.tag}}</span></li>
+        <li><span class="rows__name">Sommerfest mit Roboterhund<small>{{preis.tag}} + {{preis.hund}}</small></span><span class="rows__value">ab 3.350 €</span></li>
+        <li><span class="rows__name">Messe von Dienstag bis Donnerstag<small>3 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.3}}</span></li>
+        <li><span class="rows__name">Messe über vier Tage<small>4 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.4}}</span></li>
+      </ul>
+      <p><a class="link" href="/messeroboter-mieten/">Roboter für die Messe mieten</a></p>
+    </div>
+    <figure class="side-photo span-6 start-7"><img data-img="messe-warsaw-medical-expo" alt="Der Roboter geht über einen blauen Teppich durch eine Messehalle" data-subject="der Roboter auf einer Fachmesse" style="--pos: 50% 50%"></figure>
+  </div>
+</section>
+
+<!--faq-->
+
+<!--anfrage-->
