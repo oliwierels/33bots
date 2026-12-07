@@ -1,0 +1,214 @@
+{
+ "Aachen": {
+  "km": 709.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Augsburg": {
+  "km": 546.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Berlin": {
+  "km": 105.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Bielefeld": {
+  "km": 462.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Bochum": {
+  "km": 589.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Bonn": {
+  "km": 663.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Braunschweig": {
+  "km": 305.6,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Bremen": {
+  "km": 468.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Chemnitz": {
+  "km": 178.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Cottbus": {
+  "km": 44.9,
+  "uebergang": "A15 Forst/Bademeusel"
+ },
+ "Darmstadt": {
+  "km": 590.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Dortmund": {
+  "km": 567.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Dresden": {
+  "km": 111.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Duisburg": {
+  "km": 620.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Düsseldorf": {
+  "km": 645.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Erfurt": {
+  "km": 319.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Essen": {
+  "km": 605.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Frankfurt am Main": {
+  "km": 563.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Frankfurt (Oder)": {
+  "km": 4.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Freiburg im Breisgau": {
+  "km": 783.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Görlitz": {
+  "km": 7.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Halle (Saale)": {
+  "km": 243.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Hamburg": {
+  "km": 389.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Hannover": {
+  "km": 363.6,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Heidelberg": {
+  "km": 627.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Ingolstadt": {
+  "km": 487.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Jena": {
+  "km": 276.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Karlsruhe": {
+  "km": 651.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Kassel": {
+  "km": 454.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Kiel": {
+  "km": 421.3,
+  "uebergang": "A11 Pomellen/Kołbaskowo"
+ },
+ "Koblenz": {
+  "km": 616.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Köln": {
+  "km": 647.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Leipzig": {
+  "km": 215.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Lübeck": {
+  "km": 337.5,
+  "uebergang": "A11 Pomellen/Kołbaskowo"
+ },
+ "Magdeburg": {
+  "km": 230.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Mainz": {
+  "km": 592.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Mannheim": {
+  "km": 640.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "München": {
+  "km": 563.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Münster": {
+  "km": 548.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Nürnberg": {
+  "km": 415.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Oldenburg": {
+  "km": 509.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Osnabrück": {
+  "km": 494.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Potsdam": {
+  "km": 119.4,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Regensburg": {
+  "km": 448.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Rostock": {
+  "km": 245.0,
+  "uebergang": "A11 Pomellen/Kołbaskowo"
+ },
+ "Saarbrücken": {
+  "km": 737.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Schwerin": {
+  "km": 311.9,
+  "uebergang": "A11 Pomellen/Kołbaskowo"
+ },
+ "Stuttgart": {
+  "km": 611.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Ulm": {
+  "km": 596.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Wiesbaden": {
+  "km": 588.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Wolfsburg": {
+  "km": 300.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ },
+ "Würzburg": {
+  "km": 470.6,
+  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ },
+ "Wuppertal": {
+  "km": 601.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ }
+}
