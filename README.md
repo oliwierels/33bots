@@ -70,6 +70,7 @@ Wzór jest taki sam jak w kalkulatorze robonova.pl, tylko w euro i z dojazdem li
 | Limit | dojazd najwyżej 30% kwoty, inaczej kwota rośnie | Tak samo jak robonova |
 
 - Odległości: trasa drogowa (OSRM) z najbliższego przejścia na autostradzie (A4 Görlitz, A15 Forst, A12 Frankfurt/Oder, A11 Pomellen) do 53 miast, zaokrąglona do 10 km. Dane są w `entfernungen.json`, a skrypt w gałęzi `diagnoza-domen` (`badania/de_entfernungen.py`).
+- Kalkulator ma listę 53 miast i „Schnellwahl” z 8 dużymi miastami (lista `SCHNELLWAHL` w `build.py`). Przycisk „Preis in die Anfrage übernehmen” wpisuje wynik do formularza zapytania.
 - `build.py` przy każdej budowie liczy 777 kombinacji naraz w `rechner.js` (przeglądarka) i w Pythonie (teksty na stronie). Jeśli wyniki się różnią, wypisuje ostrzeżenie.
 - **Do potwierdzenia:** stawka za km i nocleg w Niemczech (przeliczone z polskich), a także czy „od 1 500 €” ma oznaczać występ 2-godzinny (tak przyjąłem) czy cały dzień.
 

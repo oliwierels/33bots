@@ -137,6 +137,9 @@ def beispiele(text):
     return re.sub(r"\{\{(beispiel|reise|km):([^}]+)\}\}", f, text)
 
 
+SCHNELLWAHL = ['Berlin', 'Hamburg', 'München', 'Köln', 'Frankfurt am Main', 'Leipzig', 'Stuttgart', 'Dresden']
+
+
 def rechner_html():
     opt_tage = "".join(f'<option value="{n}">{n} {"Tag" if n == 1 else "Tage"}</option>' for n in range(1, 8))
     opt_stadt = "".join(f'<option value="{km}">{html.escape(st)}</option>' for st, km in STAEDTE)
@@ -144,6 +147,8 @@ def rechner_html():
                         "rabatt": P["rabatt_mehrtage"], "satzKm": A["satz_km"], "uebernachtung": A["uebernachtung"],
                         "schwelle": A["schwelle_km"], "limit": A["limit"]})
     start = preis(8, 1)
+    knoepfe = "".join(f'<button type="button" class="rechner__stadt" data-stadt="{html.escape(st)}" aria-pressed="false">{html.escape(st)}</button>'
+                      for st in SCHNELLWAHL if st in KM)
     return f'''<section class="section" id="rechner" style="--hm: 2" aria-labelledby="rechner-h">
     <div class="wrap grid grid--top">
       <div class="span-5 stack-5">
@@ -156,15 +161,18 @@ def rechner_html():
           <div class="field"><label for="r-dauer">Dauer pro Tag</label><select id="r-dauer"><option value="2">2 Stunden</option><option value="4">4 Stunden</option><option value="8" selected>8 Stunden</option></select></div>
           <div class="field field--full"><label for="r-stadt">Stadt der Veranstaltung</label><select id="r-stadt"><option value="">Stadt wählen</option>{opt_stadt}<option value="andere">Andere Stadt</option></select></div>
         </div>
-        <p class="t-small">Die Anfahrt rechnen wir ab der deutsch-polnischen Grenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück. Über {ERSATZ["{{anfahrt.schwelle}}"]} fährt das Team einmal und übernachtet vor Ort, {ERSATZ["{{anfahrt.nacht}}"]} pro Tag.</p>
+        <div class="rechner__schnell" role="group" aria-labelledby="r-schnell-h"><p class="t-label" id="r-schnell-h">Schnellwahl</p>{knoepfe}</div>
+        <p class="t-small rechner__klein">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt zählt ab der deutsch-polnischen Grenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück, über {ERSATZ["{{anfahrt.schwelle}}"]} eine Fahrt und {ERSATZ["{{anfahrt.nacht}}"]} Übernachtung pro Tag.</p>
       </div>
-      <div class="panel rechner__ergebnis span-6 start-7" aria-live="polite">
+      <div class="rechner__rechts span-6 start-7">
+      <div class="panel rechner__ergebnis" aria-live="polite">
         <p class="t-label">Richtpreis</p>
         <p class="rechner__summe" id="r-summe">ab {euro(start["summe"])}</p>
         <ul class="rows rows--spec" id="r-zeilen"><li><span class="rows__name">Auftritt, 8 Stunden</span><span class="rows__value">{euro(start["auftritt"])}</span></li></ul>
         <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, damit die Anfahrt dazukommt.</p>
         <p><a class="btn btn--secondary" href="#anfrage" id="r-uebernehmen">Preis in die Anfrage übernehmen</a></p>
-        <p class="t-small">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Das verbindliche Angebot schicken wir {CFG["antwort"]}.</p>
+      </div>
+      <figure class="rechner-photo"><img data-img="messe-mspo-rekord-gruppe" alt="Nahaufnahme des Unitree G1 mit Brustplatte in einer abgedunkelten Messehalle" data-subject="der Unitree G1 aus der Nähe" sizes="(min-width: 1024px) 640px, (max-width: 639px) 600px, 100vw" style="--pos: 50% 22%"></figure>
       </div>
     </div>
     <script type="application/json" id="rechner-daten">{daten}</script>

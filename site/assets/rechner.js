@@ -49,6 +49,18 @@
     text = 'Richtpreis aus dem Preisrechner: ' + n + (n === 1 ? ' Tag' : ' Tage') + ', ' + h + ' Stunden pro Tag, ' + (bekannt ? name : 'Stadt noch offen') + ', ab ' + eur(r.summe) + ' netto.';
   }
   [tage, dauer, stadt].forEach(function (el) { el.addEventListener('change', rechne); });
+  var schnell = document.querySelectorAll('[data-stadt]');
+  function markiere() {
+    var name = stadt.options[stadt.selectedIndex].text;
+    schnell.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-stadt') === name)); });
+  }
+  schnell.forEach(function (b) {
+    b.addEventListener('click', function () {
+      for (var i = 0; i < stadt.options.length; i++) if (stadt.options[i].text === b.getAttribute('data-stadt')) stadt.selectedIndex = i;
+      rechne(); markiere();
+    });
+  });
+  stadt.addEventListener('change', markiere);
   rechne();
   knopf.addEventListener('click', function () {
     var f = $('f-nachricht'), o = $('f-ort');
