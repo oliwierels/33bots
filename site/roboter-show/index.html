@@ -110,17 +110,12 @@
     "name": "Deutschland"
    },
    "offers": {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     "priceCurrency": "EUR",
-    "price": "2500",
     "url": "https://novarobots.de/roboter-show/",
-    "priceSpecification": {
-     "@type": "UnitPriceSpecification",
-     "price": "2500",
-     "priceCurrency": "EUR",
-     "unitText": "Veranstaltungstag",
-     "valueAddedTaxIncluded": false
-    }
+    "lowPrice": "1500",
+    "highPrice": "2500",
+    "description": "Netto ohne Anfahrt: Auftritt von 2 Stunden bis zu einem ganzen Veranstaltungstag"
    }
   },
   {
@@ -172,7 +167,7 @@
      "name": "Was kostet eine Roboter-Show?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ein Auftritt von einigen Stunden wird als Kurzauftritt unter dem Tagespreis berechnet. Ein ganzer Abend kostet ab 2.500 € netto."
+      "text": "Eine Show mit zwei Stunden vor Ort kostet ab 1.500 € netto, ein ganzer Abend ab 2.500 €. Dazu kommt die Anfahrt."
      }
     }
    ]
@@ -203,12 +198,12 @@
       <nav class="crumbs hero__kicker" aria-label="Brotkrumen"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Roboter-Show</span></nav>
       <h1 id="hero-h">Roboter-Show mit humanoidem Roboter</h1>
       <p class="hero__lead">Der Unitree G1 tanzt auf der Bühne zur Musik Ihres DJs und geht danach auf die Tanzfläche. Ein Operator führt ihn.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#videos">Videos ansehen</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#videos">Video ansehen</a></div>
     </div>
     <div class="hero__media span-6 start-7">
       <img src="/assets/img/roboter-choreografie-buehne.webp" srcset="/assets/img/roboter-choreografie-buehne-480.webp 480w, /assets/img/roboter-choreografie-buehne.webp 960w" sizes="(min-width: 1024px) 640px, 100vw" width="960" height="1280" alt="Der Roboter im schwarzen T-Shirt tanzt neben einem DJ auf einer rot beleuchteten Bühne" data-source="client" data-subject="der Roboter tanzt auf einer Bühne" fetchpriority="high" style="--ly-pos: 60% 40%">
       <div class="ly-float">
-        <div class="ly-float__row"><span>Kurzauftritt</span><span>unter dem Tagespreis</span></div>
+        <div class="ly-float__row"><span>Zwei Stunden</span><span>vor Ort</span></div>
         <div class="ly-float__title">Show auf der Bühne, danach unter den Gästen</div>
       </div>
     </div>
@@ -216,15 +211,20 @@
 </section>
 
 <section class="section" id="videos" style="--hm: 2" aria-labelledby="videos-h">
-  <div class="wrap">
-    <div class="section-head--row">
-      <div><h2 id="videos-h">Drei Auftritte im Video</h2><p>Aufgenommen auf unseren Einsätzen. Sie starten erst, wenn Sie sie anklicken.</p></div>
+  <div class="wrap grid grid--top">
+    <div class="span-5 stack-5">
+      <div class="section-head">
+        <h2 id="videos-h">So läuft eine Roboter-Show</h2>
+        <p>Das Video stammt von einem unserer Einsätze. Es startet erst, wenn Sie es anklicken.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Auftakt</span><p>Der Roboter kommt auf die Bühne, während der DJ das Stück startet.</p></li>
+        <li><span class="rows__name">Tanz auf der Bühne</span><p>Tanzbewegungen, Gesten und Posen im Scheinwerferlicht.</p></li>
+        <li><span class="rows__name">Auf der Tanzfläche</span><p>Danach geht er unter die Gäste und tanzt mit ihnen weiter.</p></li>
+        <li><span class="rows__name">Fotos</span><p>Zum Schluss steht er für Fotos mit den Gästen bereit.</p></li>
+      </ul>
     </div>
-    <div class="grid">
-      <div class="clip span-4"><video src="/assets/video/roboter-buehne-dj.mp4" poster="/assets/video/roboter-buehne-dj.webp" width="540" height="960" controls playsinline preload="none" aria-label="Video: Der Roboter tanzt neben einem DJ auf der Bühne"></video></div>
-      <div class="clip span-4"><video src="/assets/video/roboter-tanzflaeche-abend.mp4" poster="/assets/video/roboter-tanzflaeche-abend.webp" width="540" height="960" controls playsinline preload="none" aria-label="Video: Der Roboter tanzt abends auf der Tanzfläche"></video></div>
-      <div class="clip span-4"><video src="/assets/video/roboter-tanzt-mit-gaesten.mp4" poster="/assets/video/roboter-tanzt-mit-gaesten.webp" width="540" height="960" controls playsinline preload="none" aria-label="Video: Der Roboter tanzt mit Gästen"></video></div>
-    </div>
+    <div class="clip side-video span-6 start-7"><video src="/assets/video/roboter-tanzt-mit-gaesten.mp4" poster="/assets/video/roboter-tanzt-mit-gaesten.webp" width="540" height="960" controls playsinline preload="none" aria-label="Video: Der Roboter tanzt mit Gästen auf einer Feier"></video></div>
   </div>
 </section>
 
@@ -249,7 +249,7 @@
 <section class="section" id="faq" style="--hm: 2" aria-labelledby="fragen-h">
     <div class="wrap">
       <div class="section-head"><h2 id="fragen-h">Fragen zur Roboter-Show</h2><p>Was Veranstalter vor einem Showauftritt klären.</p></div>
-      <div class="faq faq--grid"><div class="faq__item"><h3>Was zeigt der Roboter in einer Show?</h3><p>Tanzbewegungen, Gesten und Posen auf der Bühne. Danach geht er unter die Gäste und tanzt dort weiter.</p></div><div class="faq__item"><h3>Zu welcher Musik tanzt der Roboter?</h3><p>Auf unseren Einsätzen meist zur Musik des DJs. Welche Stücke zu seinen Bewegungen passen, besprechen wir vor der Veranstaltung.</p></div><div class="faq__item"><h3>Kann der Roboter mit Gästen zusammen tanzen?</h3><p>Ja. Nach dem Auftritt auf der Bühne tanzt er auf der Tanzfläche mit, der Operator achtet auf den Abstand.</p></div><div class="faq__item"><h3>Ist die Show auch für Kinder geeignet?</h3><p>Ja. Beim Finale von Eco Studio in Warschau bestand das Publikum vor allem aus Grundschülern.</p></div><div class="faq__item"><h3>Kann die Show draußen stattfinden?</h3><p>Nur im Trockenen und auf festem, ebenem Boden wie Pflaster oder einem Podest.</p></div><div class="faq__item"><h3>Was kostet eine Roboter-Show?</h3><p>Ein Auftritt von einigen Stunden wird als Kurzauftritt unter dem Tagespreis berechnet. Ein ganzer Abend kostet ab 2.500 € netto.</p></div></div>
+      <div class="faq faq--grid"><div class="faq__item"><h3>Was zeigt der Roboter in einer Show?</h3><p>Tanzbewegungen, Gesten und Posen auf der Bühne. Danach geht er unter die Gäste und tanzt dort weiter.</p></div><div class="faq__item"><h3>Zu welcher Musik tanzt der Roboter?</h3><p>Auf unseren Einsätzen meist zur Musik des DJs. Welche Stücke zu seinen Bewegungen passen, besprechen wir vor der Veranstaltung.</p></div><div class="faq__item"><h3>Kann der Roboter mit Gästen zusammen tanzen?</h3><p>Ja. Nach dem Auftritt auf der Bühne tanzt er auf der Tanzfläche mit, der Operator achtet auf den Abstand.</p></div><div class="faq__item"><h3>Ist die Show auch für Kinder geeignet?</h3><p>Ja. Beim Finale von Eco Studio in Warschau bestand das Publikum vor allem aus Grundschülern.</p></div><div class="faq__item"><h3>Kann die Show draußen stattfinden?</h3><p>Nur im Trockenen und auf festem, ebenem Boden wie Pflaster oder einem Podest.</p></div><div class="faq__item"><h3>Was kostet eine Roboter-Show?</h3><p>Eine Show mit zwei Stunden vor Ort kostet ab 1.500 € netto, ein ganzer Abend ab 2.500 €. Dazu kommt die Anfahrt.</p></div></div>
       <figure class="side-photo phone-only"><img src="/assets/img/roboter-tanz-foyer.webp" srcset="/assets/img/roboter-tanz-foyer-480.webp 480w, /assets/img/roboter-tanz-foyer.webp 720w" sizes="600px" width="720" height="1280" alt="Der Roboter tanzt in einem Foyer mit Glasfront" data-source="client" data-subject="Der Roboter tanzt in einem Foyer mit Glasfront" loading="lazy" decoding="async" style="--pos: 50% 55%"></figure>
     </div>
   </section>
@@ -291,7 +291,7 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Eine Roboter-Show für Ihren Abend</h2><p class="t-lead">Ein Kurzauftritt kostet weniger als ein ganzer Tag.</p></div>
+        <div><h2 id="close-h">Eine Roboter-Show für Ihren Abend</h2><p class="t-lead">Zwei Stunden vor Ort ab 1.500 € netto.</p></div>
         <a class="btn btn--primary" href="#anfrage">Termin anfragen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img src="/assets/img/roboter-tanzflaeche-gala.webp" srcset="/assets/img/roboter-tanzflaeche-gala-480.webp 480w, /assets/img/roboter-tanzflaeche-gala.webp 720w" sizes="1000px" width="720" height="1280" alt="Der Roboter im weißen Branding tanzt auf einem gemusterten Boden vor Gästen" data-source="client" data-subject="Der Roboter im weißen Branding tanzt auf einem gemusterten Boden vor Gästen" loading="lazy" decoding="async" style="--pos: 55% 45%"></div>

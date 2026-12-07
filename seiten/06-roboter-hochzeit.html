@@ -11,14 +11,14 @@
  "faq_titel": "Fragen zur Hochzeit",
  "faq_zeile": "Was Brautpaare und Hochzeitsplaner vor der Buchung fragen.",
  "faq": [
-  ["Was kostet ein Roboter für die Hochzeit?", "Ein ganzer Tag kostet ab 2.975 € inklusive 19 % Umsatzsteuer, das sind 2.500 € netto. Ein Kurzauftritt von einigen Stunden kostet weniger."],
+  ["Was kostet ein Roboter für die Hochzeit?", "Zwei Stunden kosten ab {{brutto.ab}} inklusive 19 % Umsatzsteuer, ein ganzer Tag ab {{brutto.tag}}. Dazu kommt die Anfahrt."],
   ["Kann der Roboter bei der freien Trauung im Garten dabei sein?", "Nicht auf dem Rasen. Er braucht festen, ebenen Boden. Während der Trauung kann er auf der Terrasse oder einem befestigten Weg stehen."],
   ["Kann der Roboter das Brautpaar ankündigen?", "Ja. Er spricht den Text, den wir vorher mit Ihnen oder Ihrer Hochzeitsplanung abstimmen, etwa zum Einzug in den Saal."],
   ["Kann der Roboter eine Rede halten?", "Er spricht vorbereitete Texte, etwa eine Begrüßung der Gäste. Die Rede des Trauzeugen ersetzt er nicht."],
   ["Tanzt der Roboter mit dem Brautpaar?", "Er tanzt nach dem Eröffnungstanz auf der Tanzfläche, neben dem Brautpaar und den Gästen. Der Operator ist die ganze Zeit dabei."],
   ["Was passiert, wenn es am Hochzeitstag regnet?", "Der Roboter arbeitet nur im Trockenen. Bei Regen bleibt er drinnen oder unter einem Dach mit festem Boden."]
  ],
- "schluss": {"h2": "Ein Roboter für Ihre Hochzeit", "zeile": "Ein Kurzauftritt kostet weniger als ein ganzer Tag.",
+ "schluss": {"h2": "Ein Roboter für Ihre Hochzeit", "zeile": "Zwei Stunden ab {{brutto.ab}} inklusive Umsatzsteuer.",
              "bild": "dresdner-schloessernacht-ballsaal", "alt": "Der Roboter im Paillettensakko steht in einem Festsaal mit Stuck und Kronleuchtern", "pos": "50% 40%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -62,16 +62,16 @@
     <div class="span-5 stack-5">
       <div class="section-head">
         <h2 id="kosten-h">Preis für die Hochzeit</h2>
-        <p>Inklusive 19 % Umsatzsteuer, mit Operator, Anfahrt und Haftpflichtversicherung. Keine Anzahlung, die Rechnung kommt nach der Hochzeit.</p>
+        <p>Inklusive 19 % Umsatzsteuer, mit Operator und Haftpflichtversicherung. Keine Anzahlung, die Rechnung kommt nach der Hochzeit.</p>
       </div>
       <ul class="rows">
-        <li><span class="rows__name">Kurzauftritt<small>einige Stunden, etwa Sektempfang bis Eröffnungstanz</small></span><span class="rows__value">unter dem Tagespreis</span></li>
-        <li><span class="rows__name">Ganzer Hochzeitstag<small>2.500 € netto</small></span><span class="rows__value">ab 2.975 €</span></li>
-        <li><span class="rows__name">Mit Roboterhund<small>3.350 € netto</small></span><span class="rows__value">ab 3.986,50 €</span></li>
-        <li><span class="rows__name">Anfahrt</span><span class="rows__value">im Preis enthalten</span></li>
+        <li><span class="rows__name">Zwei Stunden<small>etwa Sektempfang bis Eröffnungstanz, {{preis.ab}} netto</small></span><span class="rows__value">ab {{brutto.ab}}</span></li>
+        <li><span class="rows__name">Vier Stunden<small>{{preis.4h}} netto</small></span><span class="rows__value">ab {{brutto.4h}}</span></li>
+        <li><span class="rows__name">Ganzer Hochzeitstag<small>{{preis.tag}} netto</small></span><span class="rows__value">ab {{brutto.tag}}</span></li>
+        <li><span class="rows__name">Anfahrt</span><span class="rows__value">nach Entfernung</span></li>
         <li><span class="rows__name">Anzahlung</span><span class="rows__value">keine</span></li>
       </ul>
-      <p>Vor jedem Betrag steht ein ab, weil die Anfahrt im Preis steckt: Je weiter die Location, desto höher das Angebot.</p>
+      <p>Die Anfahrt rechnen wir ab der deutsch-polnischen Grenze. Den Betrag für Ihre Stadt zeigt der <a class="link" href="/preise/#rechner">Preisrechner</a>, netto.</p>
     </div>
     <figure class="develop span-6 start-7" data-moment="picture-develops"><img data-img="roboter-tanz-foyer" alt="Der Roboter tanzt in einem Foyer mit Glasfront" data-subject="der Roboter tanzt in einem Foyer" style="--pos: 50% 55%"></figure>
   </div>

@@ -1,7 +1,7 @@
 <!--meta
 {"slug": "roboter-firmenfeier", "nav": "anlaesse", "index": true,
  "title": "Roboter für die Firmenfeier mieten | NovaRobots",
- "description": "Ein humanoider Roboter für Firmenfeier, Sommerfest oder Jubiläum: Er empfängt das Team, kündigt die Geschäftsführung an und tanzt. Mit Operator, ab 2.500 €.",
+ "description": "Ein humanoider Roboter für Firmenfeier, Sommerfest oder Jubiläum: Er empfängt das Team, kündigt die Geschäftsführung an und tanzt. Ab {{preis.ab}} netto.",
  "crumbs": [["Firmenfeier", "/roboter-firmenfeier/"]],
  "share": "roboter-tanzflaeche-gala",
  "momente": ["pinned-chapters"],
@@ -11,14 +11,14 @@
  "faq_titel": "Fragen zur Firmenfeier",
  "faq_zeile": "Was Personalabteilungen und Eventteams vor der Buchung fragen.",
  "faq": [
-  ["Eignet sich der Roboter auch für eine kleine Firmenfeier?", "Ja. Für kleinere Feiern reicht oft ein Kurzauftritt von einigen Stunden, etwa zum Empfang und für einen Tanz. Der Preis liegt unter dem Tagespreis."],
+  ["Eignet sich der Roboter auch für eine kleine Firmenfeier?", "Ja. Für kleinere Feiern reichen oft zwei Stunden, etwa für Empfang und einen Tanz. Das kostet ab {{preis.ab}} netto plus Anfahrt."],
   ["Kann der Roboter die Geschäftsführung ankündigen?", "Ja. Den Text schreiben wir vorher mit Ihnen. Der Roboter spricht ihn auf der Bühne zum vereinbarten Zeitpunkt."],
   ["Kann er Kolleginnen und Kollegen persönlich begrüßen?", "Mit vorbereiteten Sätzen, ja, auch mit Namen, die Sie uns vorher nennen."],
   ["Was passiert beim Sommerfest, wenn es regnet?", "Der Roboter arbeitet nur im Trockenen. Wir planen mit Ihnen vorab eine überdachte Fläche ein, etwa ein Zelt mit festem Boden oder das Foyer."],
   ["Kommt der Roboter auch zum Familientag mit Kindern?", "Ja. Der Operator ist die ganze Zeit dabei und achtet auf den Abstand zwischen Roboter und Gästen, gerade wenn Kinder in der Nähe sind."],
   ["Kann der Roboter in unseren Firmenfarben auftreten?", "Ja. Branding ist im Preis enthalten: Der Roboter trägt Ihr Logo und Ihre Farben."]
  ],
- "schluss": {"h2": "Ein Roboter für Ihre Firmenfeier", "zeile": "Ein ganzer Abend ab 2.500 € netto, ein Kurzauftritt darunter.",
+ "schluss": {"h2": "Ein Roboter für Ihre Firmenfeier", "zeile": "Zwei Stunden ab {{preis.ab}} netto, ein ganzer Abend ab {{preis.tag}}.",
              "bild": "roboter-branding-rot", "alt": "Der Roboter im roten T-Shirt steht auf einem Parkplatz neben einem roten Sportwagen", "pos": "50% 50%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -26,14 +26,14 @@
     <div class="hero__text span-5">
       <!--brotkrumen-->
       <h1 id="hero-h">Roboter für die Firmenfeier</h1>
-      <p class="hero__lead">Der Unitree G1 empfängt Ihr Team am Eingang, kündigt die Geschäftsführung auf der Bühne an und ist später auf der Tanzfläche. Für Sommerfest, Jubiläum oder Teamtag, ab 2.500 € netto.</p>
+      <p class="hero__lead">Der Unitree G1 empfängt Ihr Team am Eingang, kündigt die Geschäftsführung auf der Bühne an und ist später auf der Tanzfläche. Für Sommerfest, Jubiläum oder Teamtag, ab {{preis.ab}} netto.</p>
       <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#abend">Ablauf des Abends ansehen</a></div>
     </div>
     <div class="hero__media span-6 start-7">
       <img data-img="roboter-tanzflaeche-gala" alt="Der Roboter im weißen Branding tanzt auf einem gemusterten Boden, Gäste in Abendgarderobe schauen zu" data-subject="der Roboter auf einer Firmenfeier" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" style="--ly-pos: 55% 50%">
       <div class="ly-float">
-        <div class="ly-float__row"><span>Kurzauftritt</span><span>möglich</span></div>
-        <div class="ly-float__title">Empfang und ein Tanz, unter dem Tagespreis</div>
+        <div class="ly-float__row"><span>Zwei Stunden</span><span>möglich</span></div>
+        <div class="ly-float__title">Empfang und ein Tanz, ohne ganzen Tag</div>
       </div>
     </div>
   </div></div>
@@ -89,15 +89,15 @@
     <div class="span-5 stack-5">
       <div class="section-head">
         <h2 id="kosten-h">Preis für die Firmenfeier</h2>
-        <p>Netto, mit Operator, Anfahrt, Branding und Haftpflichtversicherung. Die Rechnung kommt nach der Feier.</p>
+        <p>Netto, mit Operator, Branding und Haftpflichtversicherung, zuzüglich Anfahrt. Die Rechnung kommt nach der Feier.</p>
       </div>
       <ul class="rows">
         <li><span class="rows__name">Ganzer Abend<small>Empfang, Bühne und Tanzfläche</small></span><span class="rows__value">ab {{preis.tag}}</span></li>
-        <li><span class="rows__name">Kurzauftritt<small>einige Stunden, etwa Empfang und ein Tanz</small></span><span class="rows__value">unter dem Tagespreis</span></li>
-        <li><span class="rows__name">Mit Roboterhund<small>{{preis.tag}} + {{preis.hund}}</small></span><span class="rows__value">ab {{preis.tag+hund}}</span></li>
+        <li><span class="rows__name">Zwei Stunden<small>etwa Empfang und ein Tanz</small></span><span class="rows__value">ab {{preis.ab}}</span></li>
+        <li><span class="rows__name">Vier Stunden</span><span class="rows__value">ab {{preis.4h}}</span></li>
         <li><span class="rows__name">Zwei Tage<small>etwa Teamtag und Abendfeier</small></span><span class="rows__value">ab {{preis.2}}</span></li>
       </ul>
-      <p><a class="link" href="/preise/">Alle Preise ansehen</a></p>
+      <p><a class="link" href="/preise/#rechner">Preis mit Anfahrt berechnen</a></p>
     </div>
     <figure class="side-photo span-6 start-7"><img data-img="dresdner-schloessernacht-gaeste" alt="Gäste in Abendgarderobe stehen in einem Festsaal um den Roboter im Paillettensakko" data-subject="der Roboter zwischen Gästen auf einer Abendveranstaltung" style="--pos: 55% 50%"></figure>
   </div>

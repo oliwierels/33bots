@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roboter mieten: Preise und Kosten pro Tag | NovaRobots</title>
-<meta name="description" content="Was kostet es, einen Roboter zu mieten? Ab 2.500 € netto pro Tag, ab dem zweiten Tag 15 % weniger. Operator, Anfahrt und Branding inklusive, keine Anzahlung.">
+<meta name="description" content="Was kostet es, einen Roboter zu mieten? Ab 1.500 € netto für zwei Stunden, ab 2.500 € pro Tag. Mit Preisrechner inklusive Anfahrt für 53 Städte.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://novarobots.de/preise/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="NovaRobots">
 <meta property="og:title" content="Roboter mieten: Preise und Kosten pro Tag | NovaRobots">
-<meta property="og:description" content="Was kostet es, einen Roboter zu mieten? Ab 2.500 € netto pro Tag, ab dem zweiten Tag 15 % weniger. Operator, Anfahrt und Branding inklusive, keine Anzahlung.">
+<meta property="og:description" content="Was kostet es, einen Roboter zu mieten? Ab 1.500 € netto für zwei Stunden, ab 2.500 € pro Tag. Mit Preisrechner inklusive Anfahrt für 53 Städte.">
 <meta property="og:url" content="https://novarobots.de/preise/">
 <meta property="og:image" content="https://novarobots.de/assets/share/preise.jpg">
 <meta property="og:image:width" content="1200">
@@ -85,7 +85,7 @@
    "@id": "https://novarobots.de/preise/#webseite",
    "url": "https://novarobots.de/preise/",
    "name": "Roboter mieten: Preise und Kosten pro Tag | NovaRobots",
-   "description": "Was kostet es, einen Roboter zu mieten? Ab 2.500 € netto pro Tag, ab dem zweiten Tag 15 % weniger. Operator, Anfahrt und Branding inklusive, keine Anzahlung.",
+   "description": "Was kostet es, einen Roboter zu mieten? Ab 1.500 € netto für zwei Stunden, ab 2.500 € pro Tag. Mit Preisrechner inklusive Anfahrt für 53 Städte.",
    "inLanguage": "de-DE",
    "isPartOf": {
     "@id": "https://novarobots.de/#website"
@@ -101,7 +101,7 @@
    "@id": "https://novarobots.de/preise/#leistung",
    "name": "Roboter mieten mit Operator",
    "serviceType": "Vermietung eines humanoiden Roboters mit Operator für Veranstaltungen",
-   "description": "Was kostet es, einen Roboter zu mieten? Ab 2.500 € netto pro Tag, ab dem zweiten Tag 15 % weniger. Operator, Anfahrt und Branding inklusive, keine Anzahlung.",
+   "description": "Was kostet es, einen Roboter zu mieten? Ab 1.500 € netto für zwei Stunden, ab 2.500 € pro Tag. Mit Preisrechner inklusive Anfahrt für 53 Städte.",
    "provider": {
     "@id": "https://novarobots.de/#organisation"
    },
@@ -110,17 +110,12 @@
     "name": "Deutschland"
    },
    "offers": {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     "priceCurrency": "EUR",
-    "price": "2500",
     "url": "https://novarobots.de/preise/",
-    "priceSpecification": {
-     "@type": "UnitPriceSpecification",
-     "price": "2500",
-     "priceCurrency": "EUR",
-     "unitText": "Veranstaltungstag",
-     "valueAddedTaxIncluded": false
-    }
+    "lowPrice": "1500",
+    "highPrice": "2500",
+    "description": "Netto ohne Anfahrt: Auftritt von 2 Stunden bis zu einem ganzen Veranstaltungstag"
    }
   },
   {
@@ -132,7 +127,7 @@
      "name": "Wie viel kostet es, einen Roboter zu mieten?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ein Veranstaltungstag mit dem Unitree G1 kostet ab 2.500 € netto. Operator, Anfahrt, Branding und Haftpflichtversicherung sind enthalten."
+      "text": "Ab 1.500 € netto für zwei Stunden, ab 1.900 € für vier und ab 2.500 € für einen ganzen Tag. Dazu kommt die Anfahrt ab der Grenze."
      }
     },
     {
@@ -140,7 +135,7 @@
      "name": "Was kostet ein Roboter für drei Messetage?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ab 6.375 € netto. Ab dem zweiten Tag kostet jeder Tag 15 % weniger, also 3 × 2.125 €."
+      "text": "Ab 6.380 € netto für den Auftritt, weil ab dem zweiten Tag 15 % weniger gelten. In München kommen wir mit Anfahrt auf 6.990 €."
      }
     },
     {
@@ -148,15 +143,15 @@
      "name": "Kann ich den Roboter nur für ein paar Stunden mieten?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja, als Kurzauftritt, etwa für einen Empfang. Der Preis liegt unter dem Tagespreis."
+      "text": "Ja, für zwei Stunden ab 1.500 € oder für vier Stunden ab 1.900 € netto."
      }
     },
     {
      "@type": "Question",
-     "name": "Ist die Anfahrt wirklich im Preis enthalten?",
+     "name": "Wie berechnen Sie die Anfahrt?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja, in ganz Deutschland. Die Entfernung bestimmt aber mit, wie hoch das Angebot ausfällt."
+      "text": "Ab der deutsch-polnischen Grenze, 0,35 € pro Kilometer hin und zurück. Über 300 km fährt das Team einmal und übernachtet, 70 € pro Tag."
      }
     },
     {
@@ -202,8 +197,8 @@
     <div class="hero__text span-5">
       <nav class="crumbs hero__kicker" aria-label="Brotkrumen"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Preise</span></nav>
       <h1 id="hero-h">Roboter mieten: Preise und Kosten</h1>
-      <p class="hero__lead">Ein Veranstaltungstag mit dem Unitree G1 kostet ab 2.500 € netto. Operator, Anfahrt, Branding und Haftpflichtversicherung sind enthalten. Ab dem zweiten Tag kostet jeder Tag 15 % weniger.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#beispiele">Rechenbeispiele ansehen</a></div>
+      <p class="hero__lead">Ein Auftritt des Unitree G1 kostet ab 1.500 € netto für zwei Stunden, ein ganzer Tag ab 2.500 €. Den Preis mit Anfahrt für Ihre Stadt zeigt der Rechner sofort.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#rechner">Preis berechnen</a></div>
     </div>
     <div class="hero__media span-6 start-7">
       <img src="/assets/img/roboter-terrasse-firmenevent.webp" srcset="/assets/img/roboter-terrasse-firmenevent-480.webp 480w, /assets/img/roboter-terrasse-firmenevent.webp 900w" sizes="(min-width: 1024px) 640px, 100vw" width="900" height="1200" alt="Der Roboter im schwarzen T-Shirt steht auf einer Holzterrasse vor einem Bürogebäude mit Glasfront" data-source="client" data-subject="der Roboter bei einem Firmenevent auf einer Terrasse" fetchpriority="high" style="--ly-pos: 50% 40%">
@@ -215,19 +210,45 @@
   </div></div>
 </section>
 
+<section class="section" id="rechner" style="--hm: 2" aria-labelledby="rechner-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-5">
+        <div class="section-head">
+          <h2 id="rechner-h">Preisrechner mit Anfahrt</h2>
+          <p>Wählen Sie Tage, Dauer und Stadt. Der Rechner zeigt sofort einen Richtpreis, netto.</p>
+        </div>
+        <div class="form rechner" role="group" aria-label="Angaben für den Richtpreis">
+          <div class="field"><label for="r-tage">Tage</label><select id="r-tage"><option value="1">1 Tag</option><option value="2">2 Tage</option><option value="3">3 Tage</option><option value="4">4 Tage</option><option value="5">5 Tage</option><option value="6">6 Tage</option><option value="7">7 Tage</option></select></div>
+          <div class="field"><label for="r-dauer">Dauer pro Tag</label><select id="r-dauer"><option value="2">2 Stunden</option><option value="4">4 Stunden</option><option value="8" selected>8 Stunden</option></select></div>
+          <div class="field field--full"><label for="r-stadt">Stadt der Veranstaltung</label><select id="r-stadt"><option value="">Stadt wählen</option><option value="710">Aachen</option><option value="550">Augsburg</option><option value="110">Berlin</option><option value="460">Bielefeld</option><option value="590">Bochum</option><option value="660">Bonn</option><option value="310">Braunschweig</option><option value="470">Bremen</option><option value="180">Chemnitz</option><option value="40">Cottbus</option><option value="590">Darmstadt</option><option value="570">Dortmund</option><option value="110">Dresden</option><option value="620">Duisburg</option><option value="650">Düsseldorf</option><option value="320">Erfurt</option><option value="610">Essen</option><option value="0">Frankfurt (Oder)</option><option value="560">Frankfurt am Main</option><option value="780">Freiburg im Breisgau</option><option value="10">Görlitz</option><option value="240">Halle (Saale)</option><option value="390">Hamburg</option><option value="360">Hannover</option><option value="630">Heidelberg</option><option value="490">Ingolstadt</option><option value="280">Jena</option><option value="650">Karlsruhe</option><option value="450">Kassel</option><option value="420">Kiel</option><option value="620">Koblenz</option><option value="650">Köln</option><option value="220">Leipzig</option><option value="340">Lübeck</option><option value="230">Magdeburg</option><option value="590">Mainz</option><option value="640">Mannheim</option><option value="560">München</option><option value="550">Münster</option><option value="420">Nürnberg</option><option value="510">Oldenburg</option><option value="490">Osnabrück</option><option value="120">Potsdam</option><option value="450">Regensburg</option><option value="240">Rostock</option><option value="740">Saarbrücken</option><option value="310">Schwerin</option><option value="610">Stuttgart</option><option value="600">Ulm</option><option value="590">Wiesbaden</option><option value="300">Wolfsburg</option><option value="600">Wuppertal</option><option value="470">Würzburg</option><option value="andere">Andere Stadt</option></select></div>
+        </div>
+        <p class="t-small">Die Anfahrt rechnen wir ab der deutsch-polnischen Grenze: 0,35 € pro Kilometer hin und zurück. Über 300 km fährt das Team einmal und übernachtet vor Ort, 70 € pro Tag.</p>
+      </div>
+      <div class="panel rechner__ergebnis span-6 start-7" aria-live="polite">
+        <p class="t-label">Richtpreis</p>
+        <p class="rechner__summe" id="r-summe">ab 2.500 €</p>
+        <ul class="rows rows--spec" id="r-zeilen"><li><span class="rows__name">Auftritt, 8 Stunden</span><span class="rows__value">2.500 €</span></li></ul>
+        <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, damit die Anfahrt dazukommt.</p>
+        <p><a class="btn btn--secondary" href="#anfrage" id="r-uebernehmen">Preis in die Anfrage übernehmen</a></p>
+        <p class="t-small">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Das verbindliche Angebot schicken wir meist innerhalb von 30 Minuten.</p>
+      </div>
+    </div>
+    <script type="application/json" id="rechner-daten">{"tag": 2500, "minimum": 1500, "anteil": {"2": 0.5, "4": 0.75, "8": 1}, "rabatt": 0.15, "satzKm": 0.35, "uebernachtung": 70, "schwelle": 300, "limit": 0.3}</script>
+  </section>
+
 <section class="section" id="tage" style="--hm: 2" aria-labelledby="tage-h">
   <div class="wrap grid grid--top">
     <div class="span-5 stack-5">
       <div class="section-head">
-        <h2 id="tage-h">Kosten nach Anzahl der Tage</h2>
-        <p>Der erste Tag kostet ab 2.500 €, jeder Tag ab dem zweiten 15 % weniger. Alle Beträge netto zuzüglich Umsatzsteuer.</p>
+        <h2 id="tage-h">Kosten nach Dauer und Tagen</h2>
+        <p>Alle Beträge netto zuzüglich Umsatzsteuer und Anfahrt. Ab dem zweiten Tag kostet der Auftritt 15 % weniger.</p>
       </div>
       <ul class="rows">
-        <li><span class="rows__name">1 Veranstaltungstag</span><span class="rows__value">ab 2.500 €</span></li>
-        <li><span class="rows__name">2 Tage<small>2 × 2.125 €</small></span><span class="rows__value">ab 4.250 €</span></li>
-        <li><span class="rows__name">3 Tage<small>3 × 2.125 €</small></span><span class="rows__value">ab 6.375 €</span></li>
-        <li><span class="rows__name">4 Tage<small>4 × 2.125 €</small></span><span class="rows__value">ab 8.500 €</span></li>
-        <li><span class="rows__name">Kurzauftritt<small>einige Stunden, etwa Empfang oder Bühnenblock</small></span><span class="rows__value">unter dem Tagespreis</span></li>
+        <li><span class="rows__name">2 Stunden<small>etwa Empfang oder ein Bühnenblock</small></span><span class="rows__value">ab 1.500 €</span></li>
+        <li><span class="rows__name">4 Stunden</span><span class="rows__value">ab 1.900 €</span></li>
+        <li><span class="rows__name">Ganzer Tag, 8 Stunden</span><span class="rows__value">ab 2.500 €</span></li>
+        <li><span class="rows__name">2 Tage, je 8 Stunden<small>2 × 2.125 €</small></span><span class="rows__value">ab 4.250 €</span></li>
+        <li><span class="rows__name">3 Tage, je 8 Stunden<small>3 × 2.125 €</small></span><span class="rows__value">ab 6.380 €</span></li>
         <li><span class="rows__name">Roboterhund<small>nur zusätzlich zum humanoiden Roboter, mit eigenem Operator</small></span><span class="rows__value">850 € pro Tag</span></li>
       </ul>
     </div>
@@ -239,11 +260,11 @@
   <div class="wrap grid grid--top">
     <div class="span-5 stack-5">
       <div class="section-head">
-        <h2 id="enthalten-h">Operator, Anfahrt und Branding inklusive</h2>
+        <h2 id="enthalten-h">Operator, Branding und Versicherung inklusive</h2>
       </div>
       <ul class="rows">
         <li><span class="rows__name">Operator</span><p>Ein zertifizierter Operator aus unserem Team, den ganzen Einsatz beim Roboter.</p></li>
-        <li><span class="rows__name">Anfahrt</span><p>Überallhin in Deutschland, Transport des Roboters eingeschlossen.</p></li>
+        <li><span class="rows__name">Transport</span><p>Der Roboter reist mit dem Team. Die Anfahrt steht als eigene Zeile im Angebot.</p></li>
         <li><span class="rows__name">Branding</span><p>Der Roboter tritt in den Farben und mit dem Logo Ihrer Marke auf.</p></li>
         <li><span class="rows__name">Ansagen</span><p>Begrüßungen und Texte bereiten wir vor der Veranstaltung mit Ihnen vor.</p></li>
         <li><span class="rows__name">Haftpflichtversicherung</span><p>Für den Einsatz des Roboters auf Ihrer Veranstaltung.</p></li>
@@ -258,14 +279,14 @@
   <div class="wrap grid grid--top">
     <div class="span-5 stack-5">
       <div class="section-head">
-        <h2 id="beispiele-h">Vier Rechenbeispiele</h2>
-        <p>Vor jedem Betrag steht ein ab, weil die Anfahrt im Preis steckt: Je weiter der Veranstaltungsort, desto höher das Angebot.</p>
+        <h2 id="beispiele-h">Vier Rechenbeispiele mit Anfahrt</h2>
+        <p>Gerechnet mit dem Preisrechner oben, netto. Die Entfernung zählt ab dem nächsten Grenzübergang.</p>
       </div>
       <ul class="rows">
-        <li><span class="rows__name">Firmenfeier am Abend<small>ein Veranstaltungstag</small></span><span class="rows__value">ab 2.500 €</span></li>
-        <li><span class="rows__name">Sommerfest mit Roboterhund<small>2.500 € + 850 €</small></span><span class="rows__value">ab 3.350 €</span></li>
-        <li><span class="rows__name">Messe von Dienstag bis Donnerstag<small>3 × 2.125 €</small></span><span class="rows__value">ab 6.375 €</span></li>
-        <li><span class="rows__name">Messe über vier Tage<small>4 × 2.125 €</small></span><span class="rows__value">ab 8.500 €</span></li>
+        <li><span class="rows__name">Empfang in Berlin<small>2 Stunden, 110 km ab der Grenze</small></span><span class="rows__value">ab 1.580 €</span></li>
+        <li><span class="rows__name">Firmenfeier in Leipzig<small>4 Stunden, 220 km</small></span><span class="rows__value">ab 2.060 €</span></li>
+        <li><span class="rows__name">Gala in Hamburg<small>8 Stunden, 390 km</small></span><span class="rows__value">ab 2.850 €</span></li>
+        <li><span class="rows__name">Messe in München<small>3 Tage, 560 km</small></span><span class="rows__value">ab 6.990 €</span></li>
       </ul>
       <p><a class="link" href="/messeroboter-mieten/">Roboter für die Messe mieten</a></p>
     </div>
@@ -276,7 +297,7 @@
 <section class="section" id="faq" style="--hm: 2" aria-labelledby="fragen-h">
     <div class="wrap">
       <div class="section-head"><h2 id="fragen-h">Fragen zu den Kosten</h2><p>Was Veranstalter vor dem Angebot am häufigsten wissen wollen.</p></div>
-      <div class="faq faq--grid"><div class="faq__item"><h3>Wie viel kostet es, einen Roboter zu mieten?</h3><p>Ein Veranstaltungstag mit dem Unitree G1 kostet ab 2.500 € netto. Operator, Anfahrt, Branding und Haftpflichtversicherung sind enthalten.</p></div><div class="faq__item"><h3>Was kostet ein Roboter für drei Messetage?</h3><p>Ab 6.375 € netto. Ab dem zweiten Tag kostet jeder Tag 15 % weniger, also 3 × 2.125 €.</p></div><div class="faq__item"><h3>Kann ich den Roboter nur für ein paar Stunden mieten?</h3><p>Ja, als Kurzauftritt, etwa für einen Empfang. Der Preis liegt unter dem Tagespreis.</p></div><div class="faq__item"><h3>Ist die Anfahrt wirklich im Preis enthalten?</h3><p>Ja, in ganz Deutschland. Die Entfernung bestimmt aber mit, wie hoch das Angebot ausfällt.</p></div><div class="faq__item"><h3>Wann bezahle ich den Roboter?</h3><p>Nach der Veranstaltung. Eine Anzahlung verlangen wir nicht.</p></div><div class="faq__item"><h3>Warum kostet ein Roboter mit Operator mehr?</h3><p>Ohne Personal übernehmen Sie Transport, Aufbau und Steuerung selbst. Bei uns führt ein zertifizierter Operator den Roboter.</p></div></div>
+      <div class="faq faq--grid"><div class="faq__item"><h3>Wie viel kostet es, einen Roboter zu mieten?</h3><p>Ab 1.500 € netto für zwei Stunden, ab 1.900 € für vier und ab 2.500 € für einen ganzen Tag. Dazu kommt die Anfahrt ab der Grenze.</p></div><div class="faq__item"><h3>Was kostet ein Roboter für drei Messetage?</h3><p>Ab 6.380 € netto für den Auftritt, weil ab dem zweiten Tag 15 % weniger gelten. In München kommen wir mit Anfahrt auf 6.990 €.</p></div><div class="faq__item"><h3>Kann ich den Roboter nur für ein paar Stunden mieten?</h3><p>Ja, für zwei Stunden ab 1.500 € oder für vier Stunden ab 1.900 € netto.</p></div><div class="faq__item"><h3>Wie berechnen Sie die Anfahrt?</h3><p>Ab der deutsch-polnischen Grenze, 0,35 € pro Kilometer hin und zurück. Über 300 km fährt das Team einmal und übernachtet, 70 € pro Tag.</p></div><div class="faq__item"><h3>Wann bezahle ich den Roboter?</h3><p>Nach der Veranstaltung. Eine Anzahlung verlangen wir nicht.</p></div><div class="faq__item"><h3>Warum kostet ein Roboter mit Operator mehr?</h3><p>Ohne Personal übernehmen Sie Transport, Aufbau und Steuerung selbst. Bei uns führt ein zertifizierter Operator den Roboter.</p></div></div>
       <figure class="side-photo phone-only"><img src="/assets/img/roboter-fotos-mit-gaesten.webp" srcset="/assets/img/roboter-fotos-mit-gaesten-480.webp 480w, /assets/img/roboter-fotos-mit-gaesten.webp 720w" sizes="600px" width="720" height="1280" alt="Gäste machen Fotos mit dem Roboter in einem hellen Foyer" data-source="client" data-subject="Gäste machen Fotos mit dem Roboter in einem hellen Foyer" loading="lazy" decoding="async" style="--pos: 50% 50%"></figure>
     </div>
   </section>
@@ -339,6 +360,7 @@
   </div>
 </footer>
 
+<script src="/assets/rechner.js" defer></script>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>

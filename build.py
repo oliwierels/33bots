@@ -62,21 +62,136 @@ def euro(n):
 
 
 P = CFG["preise"]
+A = CFG["anfahrt"]
 TAG = P["tag"]
-TAG_RABATT = round(TAG * (1 - P["rabatt_mehrtage"]))
+ANTEIL = {int(k): v for k, v in P["anteil_stunden"].items()}
+ENTFERNUNGEN = json.loads((ROOT / "entfernungen.json").read_text(encoding="utf-8"))
+STAEDTE = sorted(((st, int(round(v["km"] / 10.0) * 10)) for st, v in ENTFERNUNGEN.items() if v["km"] is not None),
+                 key=lambda x: x[0].replace("Ü", "U").replace("ü", "u").replace("Ö", "O").replace("ö", "o"))
+KM = dict(STAEDTE)
+
+
+def preis(stunden, tage, km=None):
+    """Zwilling von rechner.js (preis). build.py prüft beide gegeneinander (pruefe_rechner)."""
+    import math
+    pro_tag = TAG * ANTEIL[stunden]
+    if pro_tag < P["minimum"]:
+        pro_tag = P["minimum"]
+    pro_tag = math.ceil(pro_tag / 100) * 100
+    auftritt = pro_tag * tage
+    rabatt = round(auftritt * P["rabatt_mehrtage"] + 1e-9) if tage >= 2 else 0
+    anfahrt = nacht = 0
+    if km is not None:
+        strecke = km * 2 * A["satz_km"]
+        if km > A["schwelle_km"]:
+            anfahrt, nacht = strecke, A["uebernachtung"] * tage
+        else:
+            anfahrt = strecke * tage
+    reise = anfahrt + nacht
+    vorher = auftritt - rabatt + reise
+    if reise > A["limit"] * vorher:
+        reise = round(reise / A["limit"]) - (auftritt - rabatt)
+    reise = math.ceil(reise / 10 - 1e-9) * 10 if reise > 0 else 0
+    summe = math.ceil((auftritt - rabatt + reise) / 10 - 1e-9) * 10
+    return {"proTag": pro_tag, "auftritt": auftritt, "rabatt": rabatt, "reise": reise, "summe": summe}
+
+
+def euro(n):
+    if abs(n - round(n)) > 1e-9:
+        return f"{n:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+    return f"{n:,.0f}".replace(",", ".") + " €"
+
+
+UST = 1 + P["ust"]
 ERSATZ = {
-    "{{preis.tag}}": euro(TAG),
-    "{{preis.tag2}}": euro(TAG_RABATT),
-    "{{preis.2}}": euro(TAG_RABATT * 2),
-    "{{preis.3}}": euro(TAG_RABATT * 3),
-    "{{preis.4}}": euro(TAG_RABATT * 4),
-    "{{preis.5}}": euro(TAG_RABATT * 5),
-    "{{preis.tag+hund}}": euro(TAG + P["roboterhund"]),
+    "{{preis.ab}}": euro(preis(2, 1)["summe"]),
+    "{{preis.4h}}": euro(preis(4, 1)["summe"]),
+    "{{preis.tag}}": euro(preis(8, 1)["summe"]),
+    "{{preis.tag2}}": euro(preis(8, 2)["summe"] / 2),
+    "{{preis.2}}": euro(preis(8, 2)["summe"]),
+    "{{preis.3}}": euro(preis(8, 3)["summe"]),
+    "{{preis.4}}": euro(preis(8, 4)["summe"]),
+    "{{preis.5}}": euro(preis(8, 5)["summe"]),
     "{{preis.hund}}": euro(P["roboterhund"]),
+    "{{brutto.ab}}": euro(preis(2, 1)["summe"] * UST),
+    "{{brutto.4h}}": euro(preis(4, 1)["summe"] * UST),
+    "{{brutto.tag}}": euro(preis(8, 1)["summe"] * UST),
+    "{{anfahrt.satz}}": f'{A["satz_km"]:.2f}'.replace(".", ",") + " €",
+    "{{anfahrt.nacht}}": euro(A["uebernachtung"]),
+    "{{anfahrt.schwelle}}": f'{A["schwelle_km"]} km',
+    "{{staedte.anzahl}}": str(len(STAEDTE)),
     "{{email}}": CFG["email"],
     "{{antwort}}": CFG["antwort"],
     "{{brand}}": BRAND,
 }
+
+
+def beispiele(text):
+    """{{beispiel:Stadt:Stunden:Tage}} -> Gesamtpreis, {{reise:Stadt:Stunden:Tage}} -> Anfahrt, {{km:Stadt}} -> km."""
+    def f(m):
+        art, teile = m.group(1), m.group(2).split(":")
+        if art == "km":
+            return f"{KM[teile[0]]} km"
+        r = preis(int(teile[1]), int(teile[2]), KM[teile[0]])
+        return euro(r["summe"] if art == "beispiel" else r["reise"])
+    return re.sub(r"\{\{(beispiel|reise|km):([^}]+)\}\}", f, text)
+
+
+def rechner_html():
+    opt_tage = "".join(f'<option value="{n}">{n} {"Tag" if n == 1 else "Tage"}</option>' for n in range(1, 8))
+    opt_stadt = "".join(f'<option value="{km}">{html.escape(st)}</option>' for st, km in STAEDTE)
+    daten = json.dumps({"tag": TAG, "minimum": P["minimum"], "anteil": {str(k): v for k, v in ANTEIL.items()},
+                        "rabatt": P["rabatt_mehrtage"], "satzKm": A["satz_km"], "uebernachtung": A["uebernachtung"],
+                        "schwelle": A["schwelle_km"], "limit": A["limit"]})
+    start = preis(8, 1)
+    return f'''<section class="section" id="rechner" style="--hm: 2" aria-labelledby="rechner-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-5">
+        <div class="section-head">
+          <h2 id="rechner-h">Preisrechner mit Anfahrt</h2>
+          <p>Wählen Sie Tage, Dauer und Stadt. Der Rechner zeigt sofort einen Richtpreis, netto.</p>
+        </div>
+        <div class="form rechner" role="group" aria-label="Angaben für den Richtpreis">
+          <div class="field"><label for="r-tage">Tage</label><select id="r-tage">{opt_tage}</select></div>
+          <div class="field"><label for="r-dauer">Dauer pro Tag</label><select id="r-dauer"><option value="2">2 Stunden</option><option value="4">4 Stunden</option><option value="8" selected>8 Stunden</option></select></div>
+          <div class="field field--full"><label for="r-stadt">Stadt der Veranstaltung</label><select id="r-stadt"><option value="">Stadt wählen</option>{opt_stadt}<option value="andere">Andere Stadt</option></select></div>
+        </div>
+        <p class="t-small">Die Anfahrt rechnen wir ab der deutsch-polnischen Grenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück. Über {ERSATZ["{{anfahrt.schwelle}}"]} fährt das Team einmal und übernachtet vor Ort, {ERSATZ["{{anfahrt.nacht}}"]} pro Tag.</p>
+      </div>
+      <div class="panel rechner__ergebnis span-6 start-7" aria-live="polite">
+        <p class="t-label">Richtpreis</p>
+        <p class="rechner__summe" id="r-summe">ab {euro(start["summe"])}</p>
+        <ul class="rows rows--spec" id="r-zeilen"><li><span class="rows__name">Auftritt, 8 Stunden</span><span class="rows__value">{euro(start["auftritt"])}</span></li></ul>
+        <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, damit die Anfahrt dazukommt.</p>
+        <p><a class="btn btn--secondary" href="#anfrage" id="r-uebernehmen">Preis in die Anfrage übernehmen</a></p>
+        <p class="t-small">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Das verbindliche Angebot schicken wir {CFG["antwort"]}.</p>
+      </div>
+    </div>
+    <script type="application/json" id="rechner-daten">{daten}</script>
+  </section>'''
+
+
+def pruefe_rechner():
+    """Rechnet alle Städte, Dauern und Tage mit rechner.js (Node) und vergleicht mit preis()."""
+    faelle = [(h, t, km) for h in (2, 4, 8) for t in range(1, 8) for km in [None] + sorted(set(KM.values()))]
+    js = ("const {preis}=require(%s);const D=%s;const F=%s;console.log(JSON.stringify(F.map(([h,t,km])=>preis(Object.assign({stunden:h,tage:t,km:km},D)).summe)))"
+          % (json.dumps(str(ROOT / "rechner.js")),
+             json.dumps({"tag": TAG, "minimum": P["minimum"], "anteil": {str(k): v for k, v in ANTEIL.items()},
+                         "rabatt": P["rabatt_mehrtage"], "satzKm": A["satz_km"], "uebernachtung": A["uebernachtung"],
+                         "schwelle": A["schwelle_km"], "limit": A["limit"]}),
+             json.dumps(faelle)))
+    try:
+        out = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    except Exception as e:
+        warn(f"Rechner-Prüfung nicht gelaufen: {e}")
+        return
+    falsch = [(f, o, preis(*f)["summe"]) for f, o in zip(faelle, out) if o != preis(*f)["summe"]]
+    if falsch:
+        warn(f"rechner.js und build.py rechnen verschieden: {falsch[:5]}")
+    else:
+        print(f"Rechner geprüft: {len(faelle)} Fälle, JS und Python gleich.")
+
+
 for k, v in CFG["firma"].items():
     ERSATZ["{{firma.%s}}" % k] = v
 
@@ -380,10 +495,9 @@ def jsonld(meta, url, lastmod):
             "@type": "Service", "@id": f"{url}#leistung", "name": sv["name"], "serviceType": sv.get("typ", sv["name"]),
             "description": sv.get("beschreibung", meta["description"]),
             "provider": {"@id": f"{DOMAIN}/#organisation"}, "areaServed": {"@type": "Country", "name": "Deutschland"},
-            "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": str(TAG), "url": url,
-                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(TAG),
-                                              "priceCurrency": "EUR", "unitText": "Veranstaltungstag",
-                                              "valueAddedTaxIncluded": False}}})
+            "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "url": url,
+                       "lowPrice": str(preis(2, 1)["summe"]), "highPrice": str(preis(8, 1)["summe"]),
+                       "description": "Netto ohne Anfahrt: Auftritt von 2 Stunden bis zu einem ganzen Veranstaltungstag"}})
     if meta.get("artikel"):
         ar = meta["artikel"]
         graph.append({"@type": "Article", "@id": f"{url}#artikel", "headline": reiner_text(meta["h1"]),
@@ -470,6 +584,12 @@ def brotkrumen(meta):
     return '<nav class="crumbs hero__kicker" aria-label="Brotkrumen">' + '<span aria-hidden="true">/</span>'.join(teile) + "</nav>"
 
 
+def _ersetze(t):
+    for k, v in ERSATZ.items():
+        t = t.replace(k, v)
+    return t
+
+
 def lies_seite(pfad):
     roh = pfad.read_text(encoding="utf-8")
     m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*(.*)", roh, re.S)
@@ -495,6 +615,7 @@ def baue():
     shutil.copytree(ROOT / "fonts", OUT / "assets" / "fonts")
     shutil.copy2(MEDIEN / "logo.png", OUT / "assets" / "logo.png")
     shutil.copy2(ROOT / "site.css", OUT / "assets" / "site.css")
+    shutil.copy2(ROOT / "rechner.js", OUT / "assets" / "rechner.js")
     for f in STATISCH.iterdir():
         if f.is_file():
             shutil.copy2(f, OUT / f.name)
@@ -508,6 +629,16 @@ def baue():
         url = f"{DOMAIN}/{slug + '/' if slug else ''}" if slug != "404" else f"{DOMAIN}/404.html"
         for k, v in ERSATZ.items():
             inhalt = inhalt.replace(k, v)
+        inhalt = beispiele(inhalt)
+        inhalt = inhalt.replace("<!--rechner-->", rechner_html())
+        if meta.get("faq"):
+            meta["faq"] = [[beispiele(_ersetze(q)), beispiele(_ersetze(a))] for q, a in meta["faq"]]
+        for _k in ("description", "title"):
+            meta[_k] = beispiele(_ersetze(meta[_k]))
+        if meta.get("schluss"):
+            meta["schluss"]["zeile"] = beispiele(_ersetze(meta["schluss"]["zeile"]))
+        if meta.get("service", {}).get("beschreibung"):
+            meta["service"]["beschreibung"] = _ersetze(meta["service"]["beschreibung"])
         verwendet = set()
         inhalt = ersetze_bilder(inhalt, verwendet)
         inhalt = ersetze_videos(inhalt)
@@ -538,6 +669,7 @@ def baue():
             # Seiten ohne Formular (Impressum, Datenschutz, 404): die Hauptaktion führt zum Formular auf /kontakt/
             koerper = koerper.replace('href="#anfrage"', 'href="/kontakt/#anfrage"')
         seite_html = (kopf(meta, url, lastmod) + "\n<body>\n" + kommentar + "\n" + koerper +
+                      ('\n<script src="/assets/rechner.js" defer></script>' if 'id="rechner"' in koerper else '') +
                       '\n<script type="module" src="/assets/system.js"></script>\n'
                       '<script type="module" src="/assets/motion/motion.js"></script>\n'
                       '<script type="module" src="/assets/layout/layout.js"></script>\n</body>\n</html>\n')
@@ -598,6 +730,7 @@ def baue():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + eintraege + "</urlset>\n", encoding="utf-8")
 
+    pruefe_rechner()
     print(f"{len(seiten)} Seiten gebaut.")
     for w in WARNUNGEN:
         print("WARNUNG:", w)

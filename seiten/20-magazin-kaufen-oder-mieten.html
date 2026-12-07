@@ -12,12 +12,12 @@
  "faq": [
   ["Was kostet ein humanoider Roboter?", "Der Unitree G1 ist ab 16.000 US-Dollar angekündigt. Je nach Ausführung und Händler zahlen Sie in Deutschland deutlich mehr, bis weit über 60.000 €."],
   ["Kann man in Deutschland humanoide Roboter kaufen?", "Ja. Den Unitree G1 bieten mehrere Händler in Deutschland an, in verschiedenen Ausführungen."],
-  ["Was kostet es, einen humanoiden Roboter zu mieten?", "Bei uns ab 2.500 € netto pro Veranstaltungstag, mit Operator, Anfahrt, Branding und Haftpflichtversicherung."],
+  ["Was kostet es, einen humanoiden Roboter zu mieten?", "Bei uns ab {{preis.ab}} netto für zwei Stunden und ab {{preis.tag}} für einen ganzen Tag, mit Operator, Branding und Haftpflichtversicherung, zuzüglich Anfahrt."],
   ["Wann lohnt sich der Kauf?", "Wenn Sie den Roboter oft und über lange Zeit einsetzen und eigene Leute für Bedienung, Transport und Wartung haben, etwa in Forschung, Lehre oder einer Dauerausstellung."],
   ["Wann lohnt sich die Miete?", "Für einzelne Veranstaltungen, Messen und Kampagnen. Sie zahlen nur die Tage, an denen der Roboter arbeitet, und brauchen keine eigenen Bediener."],
   ["Wer bedient einen gekauften Roboter?", "Ihr eigenes Team. Gehen, Gesten und Sprache wollen eingerichtet und geübt werden, bevor der Roboter vor Gästen auftritt."]
  ],
- "schluss": {"h2": "Erst mieten, dann entscheiden", "zeile": "Ab 2.500 € netto pro Veranstaltungstag, mit Operator.",
+ "schluss": {"h2": "Erst mieten, dann entscheiden", "zeile": "Ab {{preis.ab}} netto für zwei Stunden, mit Operator und Branding.",
              "bild": "roboter-auf-der-buehne", "alt": "Der Roboter im Branding-T-Shirt hebt auf einer rot beleuchteten Bühne die Hand", "pos": "50% 30%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -47,6 +47,7 @@
       <p>Unitree Robotics hat den G1 im Mai 2024 vorgestellt und ab 16.000 US-Dollar angekündigt, wie <a class="link" href="https://heise.de/-9720187" rel="noopener">heise online</a> berichtete. Auf der <a class="link" href="https://www.unitree.com/g1/" rel="noopener">Produktseite von Unitree</a> steht bis heute „from $16K“.</p>
       <p>Das ist die Basisversion. Ausführungen für Forschung und Entwicklung kosten deutlich mehr: Laut <a class="link" href="https://www.drohnen.de/?p=97666" rel="noopener">drohnen.de</a> reichen die Preise je nach Variante bis weit über 60.000 €. Dazu kommen Steuern, Versand und Zoll.</p>
       <p>In Deutschland bieten mehrere Händler den G1 an. Die Angebote unterscheiden sich in Ausstattung, Garantie und Support. Vergleichen Sie vor dem Kauf, ob die Software für Sprache und Steuerung enthalten ist und wer im Schadensfall repariert.</p>
+      <p>Für Veranstaltungen zählt außerdem, wer den Roboter am Tag selbst bedient: Ohne geübten Bediener bleibt auch ein gekaufter Roboter im Koffer.</p>
     </div>
     <figure class="side-photo span-6 start-7"><img data-img="kopernikus-wissenschaftszentrum" alt="Der Unitree G1 geht durch eine abendlich beleuchtete Ausstellungshalle" data-subject="der Unitree G1 in einer Ausstellungshalle" style="--pos: 50% 45%"></figure>
   </div>
@@ -77,12 +78,13 @@
       <div class="section-head">
         <h2 id="rechnung-h">Die Rechnung für Veranstalter</h2>
       </div>
-      <p>Die Miete bei uns kostet ab 2.500 € netto pro Veranstaltungstag, mit Operator, Anfahrt, Branding und Haftpflichtversicherung. Für den angekündigten Preis der Basisversion bekommen Sie bei uns also rund sechs Veranstaltungstage, ohne Bedienung, Transport und Versicherung selbst zu organisieren.</p>
+      <p>Die Miete bei uns kostet ab {{preis.tag}} netto für einen ganzen Veranstaltungstag, mit Operator, Branding und Haftpflichtversicherung. Für den angekündigten Preis der Basisversion bekommen Sie also rund sechs Veranstaltungstage, ohne Bedienung, Transport und Versicherung selbst zu organisieren. Die Anfahrt kommt dazu, in Berlin etwa {{reise:Berlin:8:1}}.</p>
       <p>Wer den Roboter nur zu einigen Messen und Feiern im Jahr braucht, fährt mit der Miete meist günstiger. Wer ihn jeden Tag zeigen will, in einer Ausstellung, an einer Hochschule oder in der Entwicklung, sollte den Kauf durchrechnen.</p>
       <ul class="rows rows--spec">
         <li><span class="rows__name">Kauf, Basisversion</span><span class="rows__value">ab 16.000 US-Dollar</span></li>
-        <li><span class="rows__name">Miete, ein Tag</span><span class="rows__value">ab 2.500 € netto</span></li>
-        <li><span class="rows__name">Miete, drei Messetage</span><span class="rows__value">ab 6.375 € netto</span></li>
+        <li><span class="rows__name">Miete, zwei Stunden</span><span class="rows__value">ab {{preis.ab}} netto</span></li>
+        <li><span class="rows__name">Miete, ein Tag</span><span class="rows__value">ab {{preis.tag}} netto</span></li>
+        <li><span class="rows__name">Miete, drei Messetage</span><span class="rows__value">ab {{preis.3}} netto</span></li>
       </ul>
       <p><a class="link" href="/preise/">Mietpreise im Detail ansehen</a></p>
     </div>

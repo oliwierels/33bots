@@ -18,7 +18,21 @@
   },
   "preise": {
     "tag": 2500,
+    "minimum": 1500,
+    "anteil_stunden": {
+      "2": 0.5,
+      "4": 0.75,
+      "8": 1
+    },
     "rabatt_mehrtage": 0.15,
-    "roboterhund": 850
+    "roboterhund": 850,
+    "ust": 0.19
+  },
+  "anfahrt": {
+    "satz_km": 0.35,
+    "uebernachtung": 70,
+    "schwelle_km": 300,
+    "limit": 0.3,
+    "quelle": "Straßenentfernung (OSRM) vom nächsten Autobahn-Grenzübergang PL-DE, auf 10 km gerundet; Formel wie robonova.pl/kalkulator, Sätze aus Złoty umgerechnet (1,5 zł/km, 300 zł Übernachtung, Kurs etwa 4,25)"
   }
 }

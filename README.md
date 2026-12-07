@@ -55,12 +55,35 @@ Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). O
 - Artykuł „Weihnachtsfeier Ideen Firma” (1.000 wyszukiwań/mies.): publikacja najpóźniej w lipcu i sierpniu 2027.
 - Artykuł „Messestand Ideen” przed sezonem targowym (listopad–grudzień i czerwiec–lipiec).
 
+## Ceny i kalkulator (`/preise/#rechner`)
+
+Wzór jest taki sam jak w kalkulatorze robonova.pl, tylko w euro i z dojazdem liczonym od polskiej granicy. Wszystkie liczby są w `config.json`, więc zmiana jednej wartości i przebudowa aktualizuje całą stronę: teksty, przykłady, FAQ i JSON-LD.
+
+| Pozycja | Wartość | Skąd |
+|---|---|---|
+| Występ 2 godz. | od 1 500 € netto | Twoja decyzja („pricing od 1500 €”), minimum jak „małe pakiety” na robonova.pl |
+| Występ 4 godz. | od 1 900 € | 75% ceny dnia, zaokrąglone w górę do pełnych setek (jak robonova) |
+| Cały dzień (8 godz.) | od 2 500 € | Dotychczasowa cena dnia w DE |
+| Od 2 dni | −15% na występ | Dotychczasowa zasada w DE |
+| Dojazd | 0,35 €/km w obie strony od granicy | 1,5 zł/km z robonova.pl przy kursie około 4,25 zł/€ |
+| Powyżej 300 km | jeden przejazd plus nocleg ekipy 70 € za dzień | Tak samo jak robonova (300 zł) |
+| Limit | dojazd najwyżej 30% kwoty, inaczej kwota rośnie | Tak samo jak robonova |
+
+- Odległości: trasa drogowa (OSRM) z najbliższego przejścia na autostradzie (A4 Görlitz, A15 Forst, A12 Frankfurt/Oder, A11 Pomellen) do 53 miast, zaokrąglona do 10 km. Dane są w `entfernungen.json`, a skrypt w gałęzi `diagnoza-domen` (`badania/de_entfernungen.py`).
+- `build.py` przy każdej budowie liczy 777 kombinacji naraz w `rechner.js` (przeglądarka) i w Pythonie (teksty na stronie). Jeśli wyniki się różnią, wypisuje ostrzeżenie.
+- **Do potwierdzenia:** stawka za km i nocleg w Niemczech (przeliczone z polskich), a także czy „od 1 500 €” ma oznaczać występ 2-godzinny (tak przyjąłem) czy cały dzień.
+
 ## Czego strona świadomie nie robi
 
 - Brak ciasteczek, trackingu i zasobów z cudzych serwerów (fonty, wideo i zdjęcia są lokalne), więc nie potrzebuje bannera cookies.
 - Brak hreflang do 33bots i robonova, bo nie ma linków zwrotnych.
 - Brak numeru telefonu, bo nie podałeś numeru dla DE.
+- Na stronie wesel ceny są brutto (PAngV, klienci prywatni). Wszędzie indziej netto.
 - Brak opinii, ocen i liczb, których nie da się potwierdzić. Każda liczba na stronie pochodzi z naszych realizacji albo ze źródła podanego w tekście.
+
+## Gałąź
+
+Kod i gotowa strona leżą na gałęzi `claude/novarobots-de` w repo `oliwierels/33bots`. To osobna gałąź bez wspólnej historii z polską stroną, więc nie trafia na 33bots.pl.
 
 ## Testy
 

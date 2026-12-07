@@ -48,8 +48,10 @@
 /* a clip of a real job: the client's own footage at its own ratio, played on a click */
 .clip { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); }
 .clip { aspect-ratio: 4 / 5; }
+.clip.side-video { aspect-ratio: auto; height: min(620px, var(--ly-fit, 620px)); }
+@media (max-width: 1023px) { .clip.side-video { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
 .clip > video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 640px) and (max-width: 1023px) { #videos .grid > .clip { grid-column: auto / span 4; } }
+
 
 /* a list row's second line under its name, in the muted colour at the small size (price rows) */
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -94,8 +96,8 @@
   #ablauf .mo-pc__visual > img { aspect-ratio: auto; width: 100%; max-height: none; object-fit: cover; height: calc((200svh - 760px) / 3); }
 }
 @media (max-width: 639px) {
-  main > section.section:not([data-moment]) > .wrap.grid:has(> :is(.side-photo, .develop):last-child) { display: flex; flex-direction: column; gap: 0; }
-  main > section.section:not([data-moment]) > .wrap.grid > :is(.side-photo, .develop):last-child { flex: 1 0 auto; aspect-ratio: auto; min-height: 300px; position: relative; }
+  main > section.section:not([data-moment]) > .wrap.grid:has(> :is(.side-photo, .develop, .side-video, .rechner__ergebnis):last-child) { display: flex; flex-direction: column; gap: 0; }
+  main > section.section:not([data-moment]) > .wrap.grid > :is(.side-photo, .develop, .side-video):last-child { flex: 1 0 auto; aspect-ratio: auto; min-height: 300px; position: relative; }
   .develop > img { position: absolute; inset: 0; }
 }
 .form .field textarea { min-height: 96px; }
@@ -138,5 +140,14 @@
 @media (max-width: 639px) {
   main > section.section > .wrap:not(.grid):has(> .phone-only:last-child) { display: flex; flex-direction: column; }
   main > section.section > .wrap:not(.grid) > .phone-only:last-child { flex: 1 0 auto; min-height: 120px; position: relative; margin-top: var(--s-5); }
-  .faq.faq--grid > .faq__item, .faq.faq--grid > .faq__item:nth-child(2) { padding-block: var(--s-3); }
+  .faq.faq--grid > .faq__item, .faq.faq--grid > .faq__item:nth-child(2) { padding-block: var(--s-2); }
+  .faq--grid { margin-top: var(--s-5); }
 }
+
+/* the price calculator: its result on the surface panel, the total set large in the display face */
+.panel.rechner__ergebnis { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); min-height: 0; overflow: visible; display: grid; gap: var(--s-4); align-content: start; }
+.rechner__summe { font: var(--display-weight) clamp(44px, 5vw, 72px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); font-variant-numeric: tabular-nums; }
+.rechner .field select { appearance: auto; }
+@media (max-width: 639px) { .panel.rechner__ergebnis { padding: var(--s-5); margin-top: var(--s-6); } }
+@media (max-width: 1023px) { main > section.section > .wrap.grid > .rechner__ergebnis:last-child { flex: 1 0 auto; } .rechner__ergebnis > p:last-child { margin-top: auto; } }
+#r-hinweis:empty { display: none; }

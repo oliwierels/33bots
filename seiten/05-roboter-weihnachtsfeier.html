@@ -1,7 +1,7 @@
 <!--meta
 {"slug": "roboter-weihnachtsfeier", "nav": "anlaesse", "index": true,
  "title": "Roboter für die Weihnachtsfeier mieten | NovaRobots",
- "description": "Ein humanoider Roboter für die Weihnachtsfeier der Firma: Empfang, Jahresrückblick, Verkündung der Tombola-Gewinner und Tanz. Mit Operator, ab 2.500 € netto.",
+ "description": "Ein humanoider Roboter für die Weihnachtsfeier der Firma: Empfang, Jahresrückblick, Verkündung der Tombola-Gewinner und Tanz. Mit Operator, ab {{preis.ab}} netto.",
  "crumbs": [["Weihnachtsfeier", "/roboter-weihnachtsfeier/"]],
  "share": "roboter-tanzt-mit-gaesten",
  "momente": ["picture-develops"],
@@ -11,14 +11,14 @@
  "faq_titel": "Fragen zur Weihnachtsfeier",
  "faq_zeile": "Was Firmen vor einem Abend im Dezember wissen wollen.",
  "faq": [
-  ["Was kostet ein Roboter für die Weihnachtsfeier?", "Ein ganzer Abend kostet ab 2.500 € netto, mit Operator, Anfahrt, Branding und Haftpflichtversicherung. Ein Kurzauftritt von einigen Stunden kostet weniger."],
+  ["Was kostet ein Roboter für die Weihnachtsfeier?", "Zwei Stunden kosten ab {{preis.ab}} netto, ein ganzer Abend ab {{preis.tag}}, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt kommt dazu."],
   ["Kann der Roboter die Gewinner der Tombola verkünden?", "Ja, er verkündet die Gewinner. Die Preise überreichen Sie oder Ihre Moderation."],
   ["Kann der Roboter weihnachtlich auftreten?", "Ja, mit festlichem Branding, abgestimmt auf Ihren Abend und Ihre Firmenfarben."],
   ["Wann sollten wir für einen Termin im Dezember anfragen?", "Sobald das Datum feststeht. Laut Google Trends suchen Firmen vor allem im Oktober und November nach Ideen für die Weihnachtsfeier."],
   ["Kann der Roboter beim Jahresrückblick mitmachen?", "Ja. Er spricht vorbereitete Texte, etwa die Begrüßung oder die Überleitung zu den Reden der Geschäftsführung."],
   ["Geht das auch draußen, etwa auf einem Weihnachtsmarkt?", "Nur im Trockenen und auf festem, ebenem Boden, etwa unter einem Pavillon mit festem Untergrund."]
  ],
- "schluss": {"h2": "Ein Roboter für Ihre Weihnachtsfeier", "zeile": "Ein ganzer Abend ab 2.500 € netto, die Rechnung kommt nach der Feier.",
+ "schluss": {"h2": "Ein Roboter für Ihre Weihnachtsfeier", "zeile": "Ab {{preis.ab}} netto, die Rechnung kommt nach der Feier.",
              "bild": "roboter-tanzt-neben-dj", "alt": "Der Roboter tanzt im Branding-T-Shirt neben einem DJ auf einer rot beleuchteten Bühne", "pos": "50% 30%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -26,7 +26,7 @@
     <div class="hero__text span-5">
       <!--brotkrumen-->
       <h1 id="hero-h">Roboter für die Weihnachtsfeier</h1>
-      <p class="hero__lead">Ein Abend im Dezember: Der Unitree G1 empfängt Ihr Team, spricht beim Jahresrückblick, verkündet die Gewinner der Tombola und tanzt. Ab 2.500 € netto, mit Operator.</p>
+      <p class="hero__lead">Ein Abend im Dezember: Der Unitree G1 empfängt Ihr Team, spricht beim Jahresrückblick, verkündet die Gewinner der Tombola und tanzt. Ab {{preis.ab}} netto, mit Operator.</p>
       <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#programm">Programmpunkte ansehen</a></div>
     </div>
     <div class="hero__media span-6 start-7">
@@ -66,13 +66,13 @@
         <p>Laut Google Trends suchen Firmen in Deutschland ab August nach Ideen für die Weihnachtsfeier, am meisten im Oktober und November. Für ein Angebot genügen Datum und Stadt.</p>
       </div>
       <ul class="rows">
+        <li><span class="rows__name">Zwei Stunden<small>etwa Empfang und Tombola</small></span><span class="rows__value">ab {{preis.ab}}</span></li>
+        <li><span class="rows__name">Vier Stunden</span><span class="rows__value">ab {{preis.4h}}</span></li>
         <li><span class="rows__name">Ganzer Abend</span><span class="rows__value">ab {{preis.tag}}</span></li>
-        <li><span class="rows__name">Kurzauftritt<small>einige Stunden, etwa Empfang und Tombola</small></span><span class="rows__value">unter dem Tagespreis</span></li>
         <li><span class="rows__name">Zwei Abende in Folge<small>zwei Standorte oder zwei Schichten, 2 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.2}}</span></li>
-        <li><span class="rows__name">Mit Roboterhund<small>{{preis.tag}} + {{preis.hund}}</small></span><span class="rows__value">ab {{preis.tag+hund}}</span></li>
       </ul>
-      <p class="t-small">Alle Preise netto, mit Operator, Anfahrt, festlichem Branding und Haftpflichtversicherung.</p>
-      <p><a class="link" href="/preise/">Alle Preise ansehen</a></p>
+      <p class="t-small">Alle Preise netto, mit Operator, festlichem Branding und Haftpflichtversicherung, zuzüglich Anfahrt.</p>
+      <p><a class="link" href="/preise/#rechner">Preis mit Anfahrt berechnen</a></p>
     </div>
     <figure class="develop span-6 start-7" data-moment="picture-develops"><img data-img="dresdner-schloessernacht-ballsaal" alt="Der Roboter im Paillettensakko steht in einem Festsaal mit Stuck und Kronleuchtern zwischen den Gästen" data-subject="der Roboter in einem Festsaal" style="--pos: 50% 45%"></figure>
   </div>

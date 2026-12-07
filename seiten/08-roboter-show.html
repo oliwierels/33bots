@@ -16,9 +16,9 @@
   ["Kann der Roboter mit Gästen zusammen tanzen?", "Ja. Nach dem Auftritt auf der Bühne tanzt er auf der Tanzfläche mit, der Operator achtet auf den Abstand."],
   ["Ist die Show auch für Kinder geeignet?", "Ja. Beim Finale von Eco Studio in Warschau bestand das Publikum vor allem aus Grundschülern."],
   ["Kann die Show draußen stattfinden?", "Nur im Trockenen und auf festem, ebenem Boden wie Pflaster oder einem Podest."],
-  ["Was kostet eine Roboter-Show?", "Ein Auftritt von einigen Stunden wird als Kurzauftritt unter dem Tagespreis berechnet. Ein ganzer Abend kostet ab 2.500 € netto."]
+  ["Was kostet eine Roboter-Show?", "Eine Show mit zwei Stunden vor Ort kostet ab {{preis.ab}} netto, ein ganzer Abend ab {{preis.tag}}. Dazu kommt die Anfahrt."]
  ],
- "schluss": {"h2": "Eine Roboter-Show für Ihren Abend", "zeile": "Ein Kurzauftritt kostet weniger als ein ganzer Tag.",
+ "schluss": {"h2": "Eine Roboter-Show für Ihren Abend", "zeile": "Zwei Stunden vor Ort ab {{preis.ab}} netto.",
              "bild": "roboter-tanzflaeche-gala", "alt": "Der Roboter im weißen Branding tanzt auf einem gemusterten Boden vor Gästen", "pos": "55% 45%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -27,12 +27,12 @@
       <!--brotkrumen-->
       <h1 id="hero-h">Roboter-Show mit humanoidem Roboter</h1>
       <p class="hero__lead">Der Unitree G1 tanzt auf der Bühne zur Musik Ihres DJs und geht danach auf die Tanzfläche. Ein Operator führt ihn.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#videos">Videos ansehen</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#anfrage">Termin anfragen</a><a class="btn btn--secondary" href="#videos">Video ansehen</a></div>
     </div>
     <div class="hero__media span-6 start-7">
       <img data-img="roboter-choreografie-buehne" alt="Der Roboter im schwarzen T-Shirt tanzt neben einem DJ auf einer rot beleuchteten Bühne" data-subject="der Roboter tanzt auf einer Bühne" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" style="--ly-pos: 60% 40%">
       <div class="ly-float">
-        <div class="ly-float__row"><span>Kurzauftritt</span><span>unter dem Tagespreis</span></div>
+        <div class="ly-float__row"><span>Zwei Stunden</span><span>vor Ort</span></div>
         <div class="ly-float__title">Show auf der Bühne, danach unter den Gästen</div>
       </div>
     </div>
@@ -40,15 +40,20 @@
 </section>
 
 <section class="section" id="videos" style="--hm: 2" aria-labelledby="videos-h">
-  <div class="wrap">
-    <div class="section-head--row">
-      <div><h2 id="videos-h">Drei Auftritte im Video</h2><p>Aufgenommen auf unseren Einsätzen. Sie starten erst, wenn Sie sie anklicken.</p></div>
+  <div class="wrap grid grid--top">
+    <div class="span-5 stack-5">
+      <div class="section-head">
+        <h2 id="videos-h">So läuft eine Roboter-Show</h2>
+        <p>Das Video stammt von einem unserer Einsätze. Es startet erst, wenn Sie es anklicken.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Auftakt</span><p>Der Roboter kommt auf die Bühne, während der DJ das Stück startet.</p></li>
+        <li><span class="rows__name">Tanz auf der Bühne</span><p>Tanzbewegungen, Gesten und Posen im Scheinwerferlicht.</p></li>
+        <li><span class="rows__name">Auf der Tanzfläche</span><p>Danach geht er unter die Gäste und tanzt mit ihnen weiter.</p></li>
+        <li><span class="rows__name">Fotos</span><p>Zum Schluss steht er für Fotos mit den Gästen bereit.</p></li>
+      </ul>
     </div>
-    <div class="grid">
-      <div class="clip span-4"><video data-video="roboter-buehne-dj" aria-label="Video: Der Roboter tanzt neben einem DJ auf der Bühne"></video></div>
-      <div class="clip span-4"><video data-video="roboter-tanzflaeche-abend" aria-label="Video: Der Roboter tanzt abends auf der Tanzfläche"></video></div>
-      <div class="clip span-4"><video data-video="roboter-tanzt-mit-gaesten" aria-label="Video: Der Roboter tanzt mit Gästen"></video></div>
-    </div>
+    <div class="clip side-video span-6 start-7"><video data-video="roboter-tanzt-mit-gaesten" aria-label="Video: Der Roboter tanzt mit Gästen auf einer Feier"></video></div>
   </div>
 </section>
 
