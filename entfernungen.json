@@ -1,214 +1,817 @@
 {
- "Aachen": {
-  "km": 709.1,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Augsburg": {
-  "km": 546.8,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Berlin": {
-  "km": 105.8,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Bielefeld": {
-  "km": 462.7,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Bochum": {
-  "km": 589.8,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Bonn": {
-  "km": 663.2,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Braunschweig": {
-  "km": 305.6,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Bremen": {
-  "km": 468.3,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Chemnitz": {
-  "km": 178.5,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Cottbus": {
-  "km": 44.9,
-  "uebergang": "A15 Forst/Bademeusel"
- },
- "Darmstadt": {
-  "km": 590.4,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Dortmund": {
-  "km": 567.2,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Dresden": {
-  "km": 111.2,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Duisburg": {
-  "km": 620.7,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Düsseldorf": {
-  "km": 645.1,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Erfurt": {
-  "km": 319.5,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Essen": {
-  "km": 605.7,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Frankfurt am Main": {
-  "km": 563.7,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Frankfurt (Oder)": {
-  "km": 4.8,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Freiburg im Breisgau": {
-  "km": 783.8,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Görlitz": {
-  "km": 7.7,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Halle (Saale)": {
-  "km": 243.5,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Hamburg": {
-  "km": 389.3,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Hannover": {
-  "km": 363.6,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Heidelberg": {
-  "km": 627.1,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Ingolstadt": {
-  "km": 487.9,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Jena": {
-  "km": 276.4,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Karlsruhe": {
-  "km": 651.2,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Kassel": {
-  "km": 454.1,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
  "Kiel": {
   "km": 421.3,
-  "uebergang": "A11 Pomellen/Kołbaskowo"
- },
- "Koblenz": {
-  "km": 616.0,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Köln": {
-  "km": 647.7,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Leipzig": {
-  "km": 215.8,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
  "Lübeck": {
   "km": 337.5,
-  "uebergang": "A11 Pomellen/Kołbaskowo"
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "Magdeburg": {
-  "km": 230.2,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ "Flensburg": {
+  "km": 502.0,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "Mainz": {
-  "km": 592.7,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Neumünster": {
+  "km": 401.0,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "Mannheim": {
-  "km": 640.8,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Husum": {
+  "km": 499.2,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "München": {
-  "km": 563.4,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "St. Peter-Ording": {
+  "km": 512.8,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "Münster": {
-  "km": 548.2,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+ "Timmendorfer Strand": {
+  "km": 366.7,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Schleswig-Holstein"
  },
- "Nürnberg": {
-  "km": 415.9,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
- },
- "Oldenburg": {
-  "km": 509.8,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Osnabrück": {
-  "km": 494.1,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Potsdam": {
-  "km": 119.4,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
- },
- "Regensburg": {
-  "km": 448.1,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Hamburg": {
+  "km": 389.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Hamburg"
  },
  "Rostock": {
   "km": 245.0,
-  "uebergang": "A11 Pomellen/Kołbaskowo"
- },
- "Saarbrücken": {
-  "km": 737.0,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
  },
  "Schwerin": {
   "km": 311.9,
-  "uebergang": "A11 Pomellen/Kołbaskowo"
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
  },
- "Stuttgart": {
-  "km": 611.9,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Stralsund": {
+  "km": 187.1,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
  },
- "Ulm": {
-  "km": 596.8,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Greifswald": {
+  "km": 152.2,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
  },
- "Wiesbaden": {
-  "km": 588.4,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Neubrandenburg": {
+  "km": 102.4,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Wismar": {
+  "km": 282.1,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Güstrow": {
+  "km": 186.3,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Waren (Müritz)": {
+  "km": 144.6,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Binz (Rügen)": {
+  "km": 229.1,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Heringsdorf (Usedom)": {
+  "km": 128.6,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Warnemünde": {
+  "km": 247.4,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Mecklenburg-Vorpommern"
+ },
+ "Potsdam": {
+  "km": 119.4,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Cottbus": {
+  "km": 44.9,
+  "uebergang": "A15 Forst/Bademeusel",
+  "land": "Brandenburg"
+ },
+ "Frankfurt (Oder)": {
+  "km": 4.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Brandenburg an der Havel": {
+  "km": 158.4,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Eberswalde": {
+  "km": 83.3,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Brandenburg"
+ },
+ "Schwedt/Oder": {
+  "km": 40.1,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Brandenburg"
+ },
+ "Neuruppin": {
+  "km": 181.4,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Oranienburg": {
+  "km": 122.2,
+  "uebergang": "A11 Pomellen/Kołbaskowo",
+  "land": "Brandenburg"
+ },
+ "Senftenberg": {
+  "km": 76.8,
+  "uebergang": "A15 Forst/Bademeusel",
+  "land": "Brandenburg"
+ },
+ "Eisenhüttenstadt": {
+  "km": 32.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Lübben (Spreewald)": {
+  "km": 75.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Brandenburg"
+ },
+ "Berlin": {
+  "km": 105.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Berlin"
+ },
+ "Dresden": {
+  "km": 111.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Leipzig": {
+  "km": 215.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Chemnitz": {
+  "km": 178.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Görlitz": {
+  "km": 7.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Zwickau": {
+  "km": 217.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Plauen": {
+  "km": 250.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Bautzen": {
+  "km": 51.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Freiberg": {
+  "km": 153.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Meißen": {
+  "km": 123.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Hoyerswerda": {
+  "km": 79.3,
+  "uebergang": "A15 Forst/Bademeusel",
+  "land": "Sachsen"
+ },
+ "Zittau": {
+  "km": 43.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen"
+ },
+ "Magdeburg": {
+  "km": 230.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Halle (Saale)": {
+  "km": 243.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Dessau-Roßlau": {
+  "km": 199.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Lutherstadt Wittenberg": {
+  "km": 178.0,
+  "uebergang": "A15 Forst/Bademeusel",
+  "land": "Sachsen-Anhalt"
+ },
+ "Halberstadt": {
+  "km": 284.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Wernigerode": {
+  "km": 313.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Stendal": {
+  "km": 238.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Sachsen-Anhalt"
+ },
+ "Naumburg (Saale)": {
+  "km": 269.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Sachsen-Anhalt"
+ },
+ "Erfurt": {
+  "km": 319.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Jena": {
+  "km": 276.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Weimar": {
+  "km": 301.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Gera": {
+  "km": 235.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Gotha": {
+  "km": 345.6,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Eisenach": {
+  "km": 375.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Suhl": {
+  "km": 377.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Thüringen"
+ },
+ "Nordhausen": {
+  "km": 341.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Thüringen"
+ },
+ "Hannover": {
+  "km": 363.6,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Braunschweig": {
+  "km": 305.6,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Oldenburg": {
+  "km": 509.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Osnabrück": {
+  "km": 494.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
  },
  "Wolfsburg": {
   "km": 300.8,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
  },
- "Würzburg": {
-  "km": 470.6,
-  "uebergang": "A4 Görlitz/Ludwigsdorf"
+ "Göttingen": {
+  "km": 409.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Hildesheim": {
+  "km": 354.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Salzgitter": {
+  "km": 322.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Lüneburg": {
+  "km": 385.0,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Celle": {
+  "km": 348.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Goslar": {
+  "km": 347.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Wilhelmshaven": {
+  "km": 560.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Emden": {
+  "km": 591.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Cuxhaven": {
+  "km": 557.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Lingen (Ems)": {
+  "km": 575.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Stade": {
+  "km": 459.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Niedersachsen"
+ },
+ "Bremen": {
+  "km": 468.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Bremen"
+ },
+ "Bremerhaven": {
+  "km": 520.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Bremen"
+ },
+ "Köln": {
+  "km": 647.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Düsseldorf": {
+  "km": 645.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Dortmund": {
+  "km": 567.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Essen": {
+  "km": 605.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Duisburg": {
+  "km": 620.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Bochum": {
+  "km": 589.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
  },
  "Wuppertal": {
   "km": 601.5,
-  "uebergang": "A12 Frankfurt (Oder)/Świecko"
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Bielefeld": {
+  "km": 462.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Bonn": {
+  "km": 663.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Münster": {
+  "km": 548.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Aachen": {
+  "km": 709.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Gelsenkirchen": {
+  "km": 591.6,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Mönchengladbach": {
+  "km": 675.3,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Krefeld": {
+  "km": 649.2,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Leverkusen": {
+  "km": 634.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Hagen": {
+  "km": 579.9,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Hamm": {
+  "km": 537.8,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Paderborn": {
+  "km": 502.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Siegen": {
+  "km": 587.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Detmold": {
+  "km": 470.5,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Winterberg": {
+  "km": 541.7,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Nordrhein-Westfalen"
+ },
+ "Frankfurt am Main": {
+  "km": 563.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Wiesbaden": {
+  "km": 588.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Darmstadt": {
+  "km": 590.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Kassel": {
+  "km": 454.1,
+  "uebergang": "A12 Frankfurt (Oder)/Świecko",
+  "land": "Hessen"
+ },
+ "Gießen": {
+  "km": 516.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Marburg": {
+  "km": 513.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Fulda": {
+  "km": 476.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Hanau": {
+  "km": 559.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Bad Homburg": {
+  "km": 553.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Hessen"
+ },
+ "Mainz": {
+  "km": 592.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Koblenz": {
+  "km": 616.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Trier": {
+  "km": 737.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Kaiserslautern": {
+  "km": 672.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Ludwigshafen": {
+  "km": 642.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Worms": {
+  "km": 628.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Speyer": {
+  "km": 630.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Landau in der Pfalz": {
+  "km": 663.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Rheinland-Pfalz"
+ },
+ "Saarbrücken": {
+  "km": 737.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Saarland"
+ },
+ "Saarlouis": {
+  "km": 759.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Saarland"
+ },
+ "Stuttgart": {
+  "km": 611.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Karlsruhe": {
+  "km": 651.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Mannheim": {
+  "km": 640.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Heidelberg": {
+  "km": 627.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Ulm": {
+  "km": 596.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Freiburg im Breisgau": {
+  "km": 783.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Pforzheim": {
+  "km": 638.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Heilbronn": {
+  "km": 570.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Reutlingen": {
+  "km": 655.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Tübingen": {
+  "km": 659.5,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Ludwigsburg": {
+  "km": 594.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Konstanz": {
+  "km": 780.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Friedrichshafen": {
+  "km": 718.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Ravensburg": {
+  "km": 700.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Baden-Baden": {
+  "km": 691.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Offenburg": {
+  "km": 726.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Villingen-Schwenningen": {
+  "km": 716.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Aalen": {
+  "km": 536.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Schwäbisch Hall": {
+  "km": 530.6,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "Lörrach": {
+  "km": 841.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Baden-Württemberg"
+ },
+ "München": {
+  "km": 563.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Nürnberg": {
+  "km": 415.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Augsburg": {
+  "km": 546.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Regensburg": {
+  "km": 448.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Würzburg": {
+  "km": 470.6,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Ingolstadt": {
+  "km": 487.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Erlangen": {
+  "km": 421.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Fürth": {
+  "km": 433.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Bamberg": {
+  "km": 381.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Bayreuth": {
+  "km": 334.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Hof": {
+  "km": 279.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Coburg": {
+  "km": 358.0,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Schweinfurt": {
+  "km": 433.2,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Aschaffenburg": {
+  "km": 550.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Passau": {
+  "km": 387.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Landshut": {
+  "km": 505.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Straubing": {
+  "km": 493.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Weiden in der Oberpfalz": {
+  "km": 365.4,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Amberg": {
+  "km": 414.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Ansbach": {
+  "km": 459.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Rosenheim": {
+  "km": 634.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Kempten (Allgäu)": {
+  "km": 672.8,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Memmingen": {
+  "km": 639.9,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Lindau (Bodensee)": {
+  "km": 704.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Garmisch-Partenkirchen": {
+  "km": 660.3,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Berchtesgaden": {
+  "km": 560.7,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
+ },
+ "Oberstdorf": {
+  "km": 714.1,
+  "uebergang": "A4 Görlitz/Ludwigsdorf",
+  "land": "Bayern"
  }
 }

@@ -66,9 +66,13 @@ A = CFG["anfahrt"]
 TAG = P["tag"]
 ANTEIL = {int(k): v for k, v in P["anteil_stunden"].items()}
 ENTFERNUNGEN = json.loads((ROOT / "entfernungen.json").read_text(encoding="utf-8"))
-STAEDTE = sorted(((st, int(round(v["km"] / 10.0) * 10)) for st, v in ENTFERNUNGEN.items() if v["km"] is not None),
-                 key=lambda x: x[0].replace("Ü", "U").replace("ü", "u").replace("Ö", "O").replace("ö", "o"))
+STAEDTE = sorted(((st, max(10, int(round(v["km"] / 10.0) * 10))) for st, v in ENTFERNUNGEN.items() if v["km"] is not None),
+                 key=lambda x: x[0].replace("Ü", "U").replace("ü", "u").replace("Ö", "O").replace("ö", "o").replace("ß", "ss"))
 KM = dict(STAEDTE)
+LAENDER = {}
+for _st, _km in STAEDTE:
+    LAENDER.setdefault(ENTFERNUNGEN[_st].get("land", "Weitere Städte"), []).append((_st, _km))
+LAENDER = dict(sorted(LAENDER.items(), key=lambda x: x[0].replace("Ü", "U")))
 
 
 def preis(stunden, tage, km=None):
@@ -142,7 +146,8 @@ SCHNELLWAHL = ['Berlin', 'Hamburg', 'München', 'Köln', 'Frankfurt am Main', 'L
 
 def rechner_html():
     opt_tage = "".join(f'<option value="{n}">{n} {"Tag" if n == 1 else "Tage"}</option>' for n in range(1, 8))
-    opt_stadt = "".join(f'<option value="{km}">{html.escape(st)}</option>' for st, km in STAEDTE)
+    opt_stadt = "".join(f'<optgroup label="{html.escape(land)}">' + "".join(f'<option value="{km}">{html.escape(st)}</option>' for st, km in liste) + '</optgroup>'
+                        for land, liste in LAENDER.items())
     daten = json.dumps({"tag": TAG, "minimum": P["minimum"], "anteil": {str(k): v for k, v in ANTEIL.items()},
                         "rabatt": P["rabatt_mehrtage"], "satzKm": A["satz_km"], "uebernachtung": A["uebernachtung"],
                         "schwelle": A["schwelle_km"], "limit": A["limit"]})
