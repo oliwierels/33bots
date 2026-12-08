@@ -57,8 +57,8 @@ jobs:
           if [ -z "${TOKEN:-}" ]; then echo "Brak sekretu DEPLOY_TOKEN — przerywam."; exit 1; fi
 
           # Dopóki deploy.php nie leży na serwerze (domena jeszcze nie podpięta), nie ma czego wdrażać.
-          PROBA=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "${ADRES}" || echo 000)
-          if [ "${PROBA}" = "000" ] || [ "${PROBA}" = "404" ]; then
+          PROBA=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "${ADRES}") || true
+          if [ -z "${PROBA}" ] || [ "${PROBA}" = "000" ] || [ "${PROBA}" = "404" ]; then
             echo "novarobots.de/deploy.php jeszcze nie odpowiada (HTTP ${PROBA}). Pomijam wdrożenie." | tee -a $GITHUB_STEP_SUMMARY
             exit 0
           fi
@@ -82,7 +82,7 @@ jobs:
           [ -f /tmp/odpowiedz.txt ] || exit 0
           OCZEKIWANA=$(md5sum site/sitemap.xml | cut -c1-32)
           NA_SERWERZE=$(curl -sS -m 30 -H 'Cache-Control: no-cache' https://novarobots.de/sitemap.xml | md5sum | cut -c1-32)
-          KOD=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' https://novarobots.de/ || echo 000)
+          KOD=$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://novarobots.de/) || true
           echo "https://novarobots.de/ → HTTP ${KOD}"
           if [ "${KOD}" = "200" ] && [ "${OCZEKIWANA}" = "${NA_SERWERZE}" ]; then
             echo "POTWIERDZONE: serwer podaje wdrożoną wersję." | tee -a $GITHUB_STEP_SUMMARY
