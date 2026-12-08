@@ -1,0 +1,5 @@
+Zmiana tego pliku i push na gałąź claude/novarobots-de uruchamia workflow
+„Wdrożenie novarobots.de na cyber_Folks” (gdy ręczne „Run workflow” jest niedostępne).
+Plik nie trafia na serwer: wdrażana jest tylko zawartość katalogu site/.
+
+Ostatnie wyzwolenie: 2026-12-08 — pierwsze wdrożenie po instalacji SSL na novarobots.de.
