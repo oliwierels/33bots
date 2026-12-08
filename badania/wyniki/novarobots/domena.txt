@@ -1,73 +1,36 @@
-== DEPLOY_TOKEN zgodny z tokenem 33bots: TAK
+Tue Dec  8 16:24:37 UTC 2026
 == NS
-== A
-109.234.110.254
-== AAAA
-== MX
-== TXT
-== www A
-== 33bots.pl A (porownanie)
-195.78.66.229
-== whois
-Domain: novarobots.de
-Status: connect
-Changed: 2026-12-07T15:01:47+01:00
-== http
-curl: (28) Connection timed out after 20000 milliseconds
-== https
-curl: (28) Connection timed out after 20001 milliseconds
-== https cert
-Could not find certificate from <stdin>
-== NS z rejestru .de
-de.			7200	IN	SOA	f.nic.de. dns-operations.denic.de. 1796736240 7200 7200 3600000 7200
-== SOA
-== PTR 109.234.110.254
-== whois IP
-inetnum:        109.234.104.0 - 109.234.111.255
-netname:        DE-KEY-SYSTEMS-20100113
-country:        DE
-org-name:       Key-Systems GmbH
-country:        DE
-route:          109.234.104.0/21
-descr:          KEY-SYSTEMS-PA-1
-origin:         AS196763
-== PTR 195.78.66.229
-s126.cyber-folks.pl.
-== whois IP 33bots
-netname:        CF-PL
-country:        PL
-descr:          CF-Shared-Hosting GD
-org-name:       Cyber_Folks S.A.
-country:        PL
-== 33bots.pl https (porownanie z GitHuba)
-200
-== ping/port 80 novarobots
-zamkniety
-== NS 33bots.pl
-ns3.cyberfolks.pl.
 ns1.cyberfolks.pl.
+ns3.cyberfolks.pl.
 ns2.cyberfolks.pl.
-== NS novarobots.de (resolver)
-;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+== A
+195.78.66.229
+== TXT
+"v=spf1 a mx include:_spf.cyberfolks.pl -all"
+"d57d11689b38ede20ae516b569b1262b067cfd0ca9f1fc15f85f412fc65a3fd"
+== MX
+10 mail.novarobots.de.
+== CAA
+== A (publiczny resolver)
+195.78.66.229
+195.78.66.229
+== TXT (publiczny resolver)
+"d57d11689b38ede20ae516b569b1262b067cfd0ca9f1fc15f85f412fc65a3fd" dlugosc: 63
+"v=spf1 a mx include:_spf.cyberfolks.pl -all" dlugosc: 43
+== _ TXT warianty
+_dnsauth:
+_acme-challenge:
+_pki-validation:
+== CNAME _ warianty
+== http /
+200 
+== http deploy.php
+Brak dostępu.
 
-;; OPT PSEUDOSECTION:
-; EDNS: version: 0, flags:; udp: 65494
-;; QUESTION SECTION:
---
-;; AUTHORITY SECTION:
-de.			300	IN	SOA	f.nic.de. dns-operations.denic.de. 1796736263 7200 7200 3600000 7200
-
-;; Query time: 10 msec
-;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
-== trace
-;; UDP setup with 2001:678:2::53#53(2001:678:2::53) for novarobots.de failed: network unreachable.
-novarobots.de.		86400	IN	A	109.234.110.254
-de.			86400	IN	NS	a.nic.de.
-de.			86400	IN	NS	f.nic.de.
-de.			86400	IN	NS	l.de.net.
-de.			86400	IN	NS	n.de.net.
-de.			86400	IN	NS	s.de.net.
-de.			86400	IN	NS	z.nic.de.
-== deploy.php
-curl: (28) Connection timed out after 20002 milliseconds
-000
+== https cert
+subject=CN=*.cyber-folks.pl
+issuer=C=PL, O=Asseco Data Systems S.A., CN=Certum DV TLS G2 R39 CA
+notBefore=Jun  8 10:37:44 2026 GMT
+notAfter=Dec 24 10:37:43 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:*.cyber-folks.pl, DNS:cyber-folks.pl
