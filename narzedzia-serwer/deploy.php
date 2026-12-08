@@ -7,11 +7,9 @@
  * po zmiany, więc nie potrzeba FTP z zewnątrz ani hasła poza hostingiem.
  *
  * INSTALACJA
- *   1. Wpisz token w stałej TOKEN poniżej (ten sam, co w sekrecie
- *      DEPLOY_TOKEN w repozytorium na GitHubie).
- *   2. Wgraj ten plik do domains/novarobots.de/public_html.
- *   3. Sprawdź w przeglądarce:
- *      https://novarobots.de/deploy.php?token=TWOJ_TOKEN&test=1
+ *   Wgraj ten plik bez zmian do domains/novarobots.de/public_html.
+ *   Plik nie zawiera tokenu, tylko jego skrót SHA-256 (TOKEN_SHA256), więc może
+ *   leżeć publicznie. GitHub wysyła token z sekretu DEPLOY_TOKEN, a skrypt porównuje skróty.
  *
  * Bez poprawnego tokenu skrypt nie robi nic i zwraca 403.
  * Usuwa tylko pliki, które sam wcześniej wgrał (lista w wdrozenie-lista.php),
@@ -24,7 +22,7 @@ declare(strict_types=1);
 //  KONFIGURACJA
 // ─────────────────────────────────────────────────────────────
 
-const TOKEN      = 'WSTAW_TUTAJ_SWOJ_TOKEN';
+const TOKEN_SHA256 = '0ab394e5cabefabb1a41f5c8fcc7b39da83b3aec7654a29c01730bfd777c2e77';
 const REPO       = 'oliwierels/33bots';
 const GALAZ      = 'claude/novarobots-de';
 const PODKATALOG = 'site';           // w repozytorium: gotowa strona
@@ -42,11 +40,11 @@ header('X-Robots-Tag: noindex');
 
 $podany = $_GET['token'] ?? $_POST['token'] ?? '';
 
-if (strlen(TOKEN) < 16) {
+if (strlen(TOKEN_SHA256) !== 64) {
     http_response_code(500);
-    exit("Skrypt nie został skonfigurowany — wpisz własny token w stałej TOKEN.\n");
+    exit("Skrypt nie został skonfigurowany — brak skrótu tokenu.\n");
 }
-if (!is_string($podany) || !hash_equals(TOKEN, $podany)) {
+if (!is_string($podany) || strlen($podany) < 16 || !hash_equals(TOKEN_SHA256, hash('sha256', $podany))) {
     http_response_code(403);
     exit("Brak dostępu.\n");
 }
