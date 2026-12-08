@@ -27,26 +27,15 @@ jobs:
           sudo apt-get install -y -qq dnsutils >/dev/null 2>&1
           mkdir -p badania/wyniki/novarobots
           {
-            echo "== DEPLOY_TOKEN zgodny z tokenem 33bots: $( [ "$(printf %s "$TOKEN" | sha256sum | cut -c1-64)" = "0ab394e5cabefabb1a41f5c8fcc7b39da83b3aec7654a29c01730bfd777c2e77" ] && echo TAK || echo NIE )"
-            for t in NS A AAAA MX TXT; do echo "== $t"; dig +short novarobots.de $t; done
-            echo "== www A"; dig +short www.novarobots.de A
-            echo "== 33bots.pl A (porownanie)"; dig +short 33bots.pl A
-            echo "== whois"; whois novarobots.de 2>&1 | grep -iE "^(Domain|Status|Changed|Nserver)" | head -20
-            echo "== http"; curl -sS -m 20 -I http://novarobots.de/ 2>&1 | head -12
-            echo "== https"; curl -sS -m 20 -I https://novarobots.de/ 2>&1 | head -12
-            echo "== https cert"; echo | openssl s_client -connect novarobots.de:443 -servername novarobots.de 2>/dev/null | openssl x509 -noout -subject -issuer -dates 2>&1
-            echo "== NS z rejestru .de"; dig +noall +authority +answer NS novarobots.de @a.nic.de
-            echo "== SOA"; dig +short SOA novarobots.de
-            echo "== PTR 109.234.110.254"; dig +short -x 109.234.110.254
-            echo "== whois IP"; whois 109.234.110.254 2>&1 | grep -iE "^(netname|descr|org-name|country|inetnum|route|origin)" | head -10
-            echo "== PTR 195.78.66.229"; dig +short -x 195.78.66.229
-            echo "== whois IP 33bots"; whois 195.78.66.229 2>&1 | grep -iE "^(netname|descr|org-name|country)" | head -6
-            echo "== 33bots.pl https (porownanie z GitHuba)"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" https://33bots.pl/ 2>&1
-            echo "== ping/port 80 novarobots"; timeout 10 bash -c "</dev/tcp/109.234.110.254/80" && echo otwarty || echo zamkniety
-            echo "== NS 33bots.pl"; dig +short NS 33bots.pl
-            echo "== NS novarobots.de (resolver)"; dig NS novarobots.de | grep -A4 "ANSWER\|AUTHORITY"
-            echo "== trace"; dig +trace +nodnssec novarobots.de A 2>&1 | grep -E "novarobots|NS" | tail -8
-            echo "== deploy.php"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" https://novarobots.de/deploy.php 2>&1
+            date -u
+            for t in NS A TXT MX CAA; do echo "== $t"; dig +short novarobots.de $t @ns1.cyberfolks.pl; done
+            echo "== A (publiczny resolver)"; dig +short novarobots.de A @1.1.1.1; dig +short www.novarobots.de A @1.1.1.1
+            echo "== TXT (publiczny resolver)"; dig +short novarobots.de TXT @8.8.8.8 | awk '{print $0, "dlugosc:", length($0)-2}'
+            echo "== _ TXT warianty"; for n in _dnsauth _acme-challenge _pki-validation; do echo "$n:"; dig +short TXT $n.novarobots.de @8.8.8.8; done
+            echo "== CNAME _ warianty"; dig +short CNAME _acme-challenge.novarobots.de @8.8.8.8
+            echo "== http /"; curl -s -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" http://novarobots.de/
+            echo "== http deploy.php"; curl -s -m 20 http://novarobots.de/deploy.php; echo
+            echo "== https cert"; echo | timeout 20 openssl s_client -connect novarobots.de:443 -servername novarobots.de 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName 2>&1
           } > badania/wyniki/novarobots/domena.txt 2>&1
           cat badania/wyniki/novarobots/domena.txt; exit 0
       - name: Zapis wyników na gałąź
