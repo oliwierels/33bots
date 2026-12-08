@@ -35,6 +35,9 @@ jobs:
             echo "== CNAME _ warianty"; dig +short CNAME _acme-challenge.novarobots.de @8.8.8.8
             echo "== http /"; curl -s -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" http://novarobots.de/
             echo "== http deploy.php"; curl -s -m 20 http://novarobots.de/deploy.php; echo
+            echo "== https -k deploy.php"; curl -sk -m 20 -w " [%{http_code}]" https://novarobots.de/deploy.php; echo
+            echo "== https -k /"; curl -sk -m 20 -o /tmp/s.html -w "%{http_code}\n" https://novarobots.de/; head -c 300 /tmp/s.html; echo
+            echo "== http / tresc"; curl -s -m 20 http://novarobots.de/ | head -c 300; echo
             echo "== https cert"; echo | timeout 20 openssl s_client -connect novarobots.de:443 -servername novarobots.de 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName 2>&1
           } > badania/wyniki/novarobots/domena.txt 2>&1
           cat badania/wyniki/novarobots/domena.txt; exit 0
