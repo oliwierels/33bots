@@ -43,6 +43,9 @@ jobs:
             echo "== whois IP 33bots"; whois 195.78.66.229 2>&1 | grep -iE "^(netname|descr|org-name|country)" | head -6
             echo "== 33bots.pl https (porownanie z GitHuba)"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" https://33bots.pl/ 2>&1
             echo "== ping/port 80 novarobots"; timeout 10 bash -c "</dev/tcp/109.234.110.254/80" && echo otwarty || echo zamkniety
+            echo "== NS 33bots.pl"; dig +short NS 33bots.pl
+            echo "== NS novarobots.de (resolver)"; dig NS novarobots.de | grep -A4 "ANSWER\|AUTHORITY"
+            echo "== trace"; dig +trace +nodnssec novarobots.de A 2>&1 | grep -E "novarobots|NS" | tail -8
             echo "== deploy.php"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" https://novarobots.de/deploy.php 2>&1
           } > badania/wyniki/novarobots/domena.txt 2>&1
           cat badania/wyniki/novarobots/domena.txt; exit 0
