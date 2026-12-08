@@ -1,0 +1,91 @@
+name: Wdrożenie novarobots.de na cyber_Folks
+
+# Po każdej zmianie na gałęzi claude/novarobots-de GitHub sprawdza gotową stronę (site/)
+# i puka do https://novarobots.de/deploy.php. Serwer sam pobiera paczkę z GitHuba po HTTPS
+# i kopiuje zawartość site/ do public_html. Token: ten sam sekret DEPLOY_TOKEN co dla 33bots.pl.
+# Ręcznie: Actions → Wdrożenie novarobots.de na cyber_Folks → Run workflow.
+on:
+  push:
+    branches: [claude/novarobots-de]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+  workflow_dispatch:
+
+concurrency:
+  group: wdrozenie-novarobots
+  cancel-in-progress: false
+
+jobs:
+  wdroz:
+    name: Sprawdź i wdroż
+    runs-on: ubuntu-latest
+    env:
+      ADRES: https://novarobots.de/deploy.php
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      # Bramka: gdy coś tu nie zagra, serwer nie dostaje sygnału i zostaje poprzednia wersja.
+      - name: Sprawdź gotową stronę
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys, xml.etree.ElementTree as ET
+          s = pathlib.Path('site')
+          bledy = []
+          for p in ['index.html', 'sitemap.xml', 'robots.txt', '.htaccess', '404.html', 'assets/site.css']:
+              if not (s / p).is_file(): bledy.append(f'brak pliku site/{p}')
+          strony = list(s.rglob('index.html')) + [s / '404.html']
+          for p in strony:
+              t = p.read_text(encoding='utf-8')
+              if '{{' in t or '<!--rechner-->' in t or '<!--anfrage-->' in t or '<!--faq-->' in t:
+                  bledy.append(f'{p}: niepodmieniony znacznik')
+              if not re.search(r'<title>[^<]{10,}</title>', t): bledy.append(f'{p}: brak title')
+              if p.name == 'index.html' and 'noindex' not in t and '<link rel="canonical" href="https://novarobots.de/' not in t:
+                  bledy.append(f'{p}: brak canonical')
+          adresy = [e.text for e in ET.parse(s / 'sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          if len(adresy) < 10: bledy.append(f'sitemap ma tylko {len(adresy)} adresów')
+          if bledy:
+              print('\n'.join(bledy)); sys.exit(1)
+          print(f'Strona w porządku: {len(strony)} stron, {len(adresy)} adresów w sitemap.')
+          PY
+
+      - name: Poproś serwer o pobranie zmian
+        env:
+          TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "${TOKEN:-}" ]; then echo "Brak sekretu DEPLOY_TOKEN — przerywam."; exit 1; fi
+
+          # Dopóki deploy.php nie leży na serwerze (domena jeszcze nie podpięta), nie ma czego wdrażać.
+          PROBA=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "${ADRES}" || echo 000)
+          if [ "${PROBA}" = "000" ] || [ "${PROBA}" = "404" ]; then
+            echo "novarobots.de/deploy.php jeszcze nie odpowiada (HTTP ${PROBA}). Pomijam wdrożenie." | tee -a $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+
+          KOD=$(curl -sS --max-time 600 --retry 2 --retry-delay 5 \
+                     -o /tmp/odpowiedz.txt -w '%{http_code}' \
+                     --data-urlencode "token=${TOKEN}" "${ADRES}") || true
+          echo "── Odpowiedź serwera (HTTP ${KOD}) ──"
+          cat /tmp/odpowiedz.txt; echo ""
+          if [ "${KOD}" != "200" ] || ! grep -q 'WDROŻENIE ZAKOŃCZONE' /tmp/odpowiedz.txt; then
+            echo "Wdrożenie nie powiodło się."; exit 1
+          fi
+          {
+            echo "### novarobots.de zaktualizowana"; echo ""; echo '```'
+            grep -E 'Zaktualizowane|Bez zmian|Usunięte|Błędy|Czas' /tmp/odpowiedz.txt || true
+            echo '```'; echo ""; echo "Commit: \`${GITHUB_SHA::7}\`"
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Potwierdź, że strona serwuje nową wersję
+        run: |
+          [ -f /tmp/odpowiedz.txt ] || exit 0
+          OCZEKIWANA=$(md5sum site/sitemap.xml | cut -c1-32)
+          NA_SERWERZE=$(curl -sS -m 30 -H 'Cache-Control: no-cache' https://novarobots.de/sitemap.xml | md5sum | cut -c1-32)
+          KOD=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' https://novarobots.de/ || echo 000)
+          echo "https://novarobots.de/ → HTTP ${KOD}"
+          if [ "${KOD}" = "200" ] && [ "${OCZEKIWANA}" = "${NA_SERWERZE}" ]; then
+            echo "POTWIERDZONE: serwer podaje wdrożoną wersję." | tee -a $GITHUB_STEP_SUMMARY
+          else
+            echo "UWAGA: strona odpowiada HTTP ${KOD} albo sitemap różni się od wdrożonej — sprawdź ręcznie."; exit 1
+          fi

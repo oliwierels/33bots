@@ -49,6 +49,21 @@ Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). O
 8. **Katalogi** (z raportu, sekcja 8): wpis na robot-rentals.com (33bots już tam jest; dopisz albo zmień adres na novarobots.de), bvents.de, kennstdueinen.de (darmowy), messen.de (599 €/rok, decyzja biznesowa).
 9. **Zdjęcia psa-robota.** Strony `/roboterhund-mieten/` celowo nie ma, bo nie mamy ani jednego zdjęcia Go2 z realizacji. Pies jest opisany jako dodatek na `/preise/`. Zdjęcia z eventu odblokują tę stronę.
 
+## Wdrożenie na cyber_Folks (automatyczne)
+
+Tak samo jak przy 33bots.pl: po każdej zmianie na gałęzi `claude/novarobots-de` GitHub sprawdza gotową stronę i puka do `https://novarobots.de/deploy.php`. Serwer sam pobiera paczkę z GitHuba i kopiuje zawartość `site/` do `public_html`. Usuwa tylko pliki, które sam wcześniej wgrał.
+
+- Workflow: `.github/workflows/wdrozenie.yml`. Korzysta z istniejącego sekretu `DEPLOY_TOKEN`, więc nie trzeba dodawać nowych sekretów.
+- Skrypt serwera: `narzedzia-serwer/deploy.php`. W repozytorium leży bez tokenu, a wersję z tokenem dostajesz osobno.
+- Dopóki `deploy.php` nie odpowiada, workflow pomija wdrożenie i kończy się na zielono.
+
+Jednorazowo w panelu cyber_Folks:
+1. Serwery DNS domeny novarobots.de: `ns1.cyberfolks.pl`, `ns2.cyberfolks.pl`, `ns3.cyberfolks.pl`. Dziś domena nie ma serwerów DNS, a rejestr podaje tylko adres parkingu rejestratora (109.234.110.254, Key-Systems).
+2. W DirectAdmin hostingu z 33bots.pl dodaj domenę `novarobots.de`.
+3. Po propagacji DNS włącz SSL Let's Encrypt dla `novarobots.de` i `www.novarobots.de`. To musi nastąpić przed wdrożeniem, bo `.htaccess` przekierowuje wszystko na https.
+4. Wgraj `deploy.php` z tokenem do `domains/novarobots.de/public_html` i sprawdź `https://novarobots.de/deploy.php?token=…&test=1`.
+5. Pierwsze wdrożenie: Actions → „Wdrożenie novarobots.de na cyber_Folks” → Run workflow. Albo napisz do mnie.
+
 ## Druga fala (nie publikować na start)
 
 - Strony miast: Berlin, Hamburg, München, Dresden, potem Frankfurt, Köln, Düsseldorf. Każda tylko z prawdziwą treścią lokalną: realizacja w tym mieście albo terminy targów potwierdzone u organizatora. Bez szablonu z podmienioną nazwą miasta, bo to zabiło 33bots.de.
