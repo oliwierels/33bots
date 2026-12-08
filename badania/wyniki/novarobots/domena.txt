@@ -1,0 +1,23 @@
+== DEPLOY_TOKEN zgodny z tokenem 33bots: TAK
+== NS
+== A
+109.234.110.254
+== AAAA
+== MX
+== TXT
+== www A
+== 33bots.pl A (porownanie)
+195.78.66.229
+== whois
+Domain: novarobots.de
+Status: connect
+Changed: 2026-12-07T15:01:47+01:00
+== http
+curl: (28) Connection timed out after 20002 milliseconds
+== https
+curl: (28) Connection timed out after 20002 milliseconds
+== https cert
+Could not find certificate from <stdin>
+== deploy.php
+curl: (28) Connection timed out after 20002 milliseconds
+000
