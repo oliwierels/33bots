@@ -19,11 +19,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: whois
         run: sudo apt-get install -y -qq whois >/dev/null || true
-      - name: "NovaRobots: Straßenentfernungen ab der polnischen Grenze (OSRM)"
-        run: mkdir -p badania/wyniki/novarobots && python3 badania/de_entfernungen.py badania/wyniki/novarobots/entfernungen.json
+      - name: "NovaRobots: stan domeny (DNS, HTTP, HTTPS)"
+        run: |
+          mkdir -p badania/wyniki/novarobots
+          {
+            for t in NS A AAAA MX TXT; do echo "== $t"; dig +short novarobots.de $t; done
+            echo "== www A"; dig +short www.novarobots.de A
+            echo "== 33bots.pl A (porownanie)"; dig +short 33bots.pl A
+            echo "== whois"; whois novarobots.de 2>&1 | grep -iE "^(Domain|Status|Changed|Nserver)" | head -20
+            echo "== http"; curl -sS -m 20 -I http://novarobots.de/ 2>&1 | head -12
+            echo "== https"; curl -sS -m 20 -I https://novarobots.de/ 2>&1 | head -12
+            echo "== https cert"; echo | openssl s_client -connect novarobots.de:443 -servername novarobots.de 2>/dev/null | openssl x509 -noout -subject -issuer -dates 2>&1
+            echo "== deploy.php"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" https://novarobots.de/deploy.php 2>&1
+          } > badania/wyniki/novarobots/domena.txt 2>&1
+          cat badania/wyniki/novarobots/domena.txt
       - name: Zapis wyników na gałąź
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add badania/wyniki
-          git commit -q -m "Wyniki: Entfernungen ab Grenze" && git push -q origin HEAD:diagnoza-domen
+          git commit -q -m "Wyniki: stan domeny novarobots.de" && git push -q origin HEAD:diagnoza-domen
