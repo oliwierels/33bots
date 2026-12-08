@@ -15,9 +15,34 @@ Changed: 2026-12-07T15:01:47+01:00
 == http
 curl: (28) Connection timed out after 20002 milliseconds
 == https
-curl: (28) Connection timed out after 20002 milliseconds
+curl: (28) Connection timed out after 20001 milliseconds
 == https cert
 Could not find certificate from <stdin>
+== NS z rejestru .de
+de.			7200	IN	SOA	f.nic.de. dns-operations.denic.de. 1796735985 7200 7200 3600000 7200
+== SOA
+== PTR 109.234.110.254
+== whois IP
+inetnum:        109.234.104.0 - 109.234.111.255
+netname:        DE-KEY-SYSTEMS-20100113
+country:        DE
+org-name:       Key-Systems GmbH
+country:        DE
+route:          109.234.104.0/21
+descr:          KEY-SYSTEMS-PA-1
+origin:         AS196763
+== PTR 195.78.66.229
+s126.cyber-folks.pl.
+== whois IP 33bots
+netname:        CF-PL
+country:        PL
+descr:          CF-Shared-Hosting GD
+org-name:       Cyber_Folks S.A.
+country:        PL
+== 33bots.pl https (porownanie z GitHuba)
+200
+== ping/port 80 novarobots
+zamkniety
 == deploy.php
 curl: (28) Connection timed out after 20002 milliseconds
 000
