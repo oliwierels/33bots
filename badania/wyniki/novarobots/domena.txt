@@ -1,8 +1,8 @@
-Tue Dec  8 16:24:37 UTC 2026
+Tue Dec  8 16:28:29 UTC 2026
 == NS
-ns1.cyberfolks.pl.
-ns3.cyberfolks.pl.
 ns2.cyberfolks.pl.
+ns3.cyberfolks.pl.
+ns1.cyberfolks.pl.
 == A
 195.78.66.229
 == TXT
@@ -27,6 +27,36 @@ _pki-validation:
 == http deploy.php
 Brak dostępu.
 
+== https -k deploy.php
+Brak dostępu.
+ [403]
+== https -k /
+200
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>novarobots.de</title>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <span class="header__logo">
+         <a href="htt
+== http / tresc
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>novarobots.de</title>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <span class="header__logo">
+         <a href="htt
 == https cert
 subject=CN=*.cyber-folks.pl
 issuer=C=PL, O=Asseco Data Systems S.A., CN=Certum DV TLS G2 R39 CA
