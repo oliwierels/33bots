@@ -33,7 +33,7 @@ jobs:
           import pathlib, re, sys, xml.etree.ElementTree as ET
           s = pathlib.Path('site')
           bledy = []
-          for p in ['index.html', 'sitemap.xml', 'robots.txt', '.htaccess', '404.html', 'assets/site.css']:
+          for p in ['index.html', 'sitemap.xml', 'robots.txt', '.htaccess', '404.html', 'assets/nova.css', 'assets/system.js']:
               if not (s / p).is_file(): bledy.append(f'brak pliku site/{p}')
           strony = list(s.rglob('index.html')) + [s / '404.html']
           for p in strony:
