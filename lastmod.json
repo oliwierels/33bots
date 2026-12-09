@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "27ced81bf69ddae6db94cde99ba163cb1f680d187abc62f736d88881480ad071",
+  "hash": "f686c33450bf897b3bf7305f8b69dc74bcf77c5efe052265e70c49f86791dbae",
   "lastmod": "2026-12-09"
  },
  "404": {
@@ -8,71 +8,71 @@
   "lastmod": "2026-12-07"
  },
  "ablauf": {
-  "hash": "080b8bac63b00618f1fb39a489c9b49d5d3018dd328020093ebb1ac3399d6537",
+  "hash": "ee1bcddb0b35e2d034b94dfb5f8e12e52bfc81bc4a46f3aa2de4abdb8ea83181",
   "lastmod": "2026-12-09"
  },
  "datenschutz": {
-  "hash": "cb290858f6d16ed6de2cc046526fe11ae3ab2ac813e727eb5c74e74f469ab8b6",
-  "lastmod": "2026-12-07"
+  "hash": "6bb9e2d2adc3258770d4580c6514c96648e95f0cb64a53afd6a1d6b45ced5ae6",
+  "lastmod": "2026-12-09"
  },
  "impressum": {
-  "hash": "01cbc6408a1aae6a9423c93b98e1e32a499169ef92cf2c574e5c9d99763ae5af",
+  "hash": "c36e2d7cbe25f97b8451644ac93cdb60955f0122e61d49b7a7ca0aa4d363ec25",
   "lastmod": "2026-12-09"
  },
  "kontakt": {
-  "hash": "8df58b786f264e405d40aab5a9e6815d331f2ea119f87e86c7f5503345658f5a",
+  "hash": "936989f09cc003e65605855f7e298cbe0903318e738dfca62c6df517e2d8f617",
   "lastmod": "2026-12-09"
  },
  "magazin": {
-  "hash": "9661d59616ed912e4d2d514cfb17ae49c16e0c3ef73c902f65e40f4b01666fc9",
+  "hash": "1cc770a7fbb9bf35a442374931aa29ef587eec21bc8a3d0b96b1c23889c95d62",
   "lastmod": "2026-12-09"
  },
  "magazin/humanoiden-roboter-kaufen-oder-mieten": {
-  "hash": "eb848708b34fd8738e118d87e771c4883924ab0a9149de0f7ff18b0f5d453c59",
+  "hash": "5c08a3bfebd0148019a1d8346c57e35d7816425018fb3936e929672c5660a3c0",
   "lastmod": "2026-12-09"
  },
  "magazin/unitree-g1-was-er-kann": {
-  "hash": "b4f097fe7155c700caff9dfc92cb4255c889db414b2b11f8763064c9b232fa7c",
+  "hash": "16ed605fef66e5d2279a9594472930e679fca0685eca7f91c4648279cdcb5b99",
   "lastmod": "2026-12-09"
  },
  "messeroboter-mieten": {
-  "hash": "2af2fa3eab354cae9cdad6ad2e63627508587029d0d2d7359a3634cd639b3294",
+  "hash": "ecac7a2dfe2c71a48acab028033f70fdadcb86ba6077b591df89d8ebaec692af",
   "lastmod": "2026-12-09"
  },
  "preise": {
-  "hash": "1e0134687d86e727d5a96e4a96323059107adccadbda712b477d0256b09ec553",
+  "hash": "9d1010ba55e61b1baed34391b348f20f6955d8c3966fc1789cd660abb3d02a38",
   "lastmod": "2026-12-09"
  },
  "referenzen": {
-  "hash": "23d34699be785c52c5f7ef45ec5b97a2d31ea9b3ad44601572cd2fa33da61714",
+  "hash": "a81fcf804b8f2712ff01481570eaadf19171aa504fbe176dde23ca04944665f2",
   "lastmod": "2026-12-09"
  },
  "roboter-firmenfeier": {
-  "hash": "4381dfff3e96bd0fdeed32d6580ac8b012143915ff95e8981826d32ad68d3bb0",
+  "hash": "bc83e65e75584a12bdf7a19274462c724b934023534579af09cbae023c10cb7b",
   "lastmod": "2026-12-09"
  },
  "roboter-hochzeit": {
-  "hash": "0b00fb3033d2108033f4d8932306e0835e527b0217d1d9f59e79f98dc7cfd130",
+  "hash": "a81b41c7004eb2dbb82a2fdc4c3ed42aa3fa3751e049f7ee032037aab4e7dfa4",
   "lastmod": "2026-12-09"
  },
  "roboter-moderator": {
-  "hash": "5169261e0b0a55a9ad2befa80b47b092444706c1e0ea8d3eb0167e247a5281da",
+  "hash": "c56026004381a879d2f6f85ceff4a188670e6c353133f12ba90decf7a69e883c",
   "lastmod": "2026-12-09"
  },
  "roboter-show": {
-  "hash": "e30dacf9202b1643e1745ab75bf073f5dd723f3f789050787d796aa731977b34",
+  "hash": "42ecae619164c3df3483c5553dd54beb7466ba6b54d8010f06fcc20d2a0f59fe",
   "lastmod": "2026-12-09"
  },
  "roboter-weihnachtsfeier": {
-  "hash": "7d0c36cc6018116eb4cb8298ef3683273589145cf110bf482f10e2d743937963",
+  "hash": "2fbe8666d2ad32ba5168e587841ac097f19dc3d3e6e9b28bb50b53f327f9a0c6",
   "lastmod": "2026-12-09"
  },
  "ueber-uns": {
-  "hash": "c683dd1a77c22479e45be0a027da1a0e531398e5c28af9e59e49fdc4d828839d",
+  "hash": "a8be8ced38159e02aa512c0d2b9b185c6fd28cef18b19c9ed6ddc073a8ffa9f9",
   "lastmod": "2026-12-09"
  },
  "unitree-g1-mieten": {
-  "hash": "4fface2a33005325b50a3915b282c61343ac2c4e01852543be289e741e3c8714",
+  "hash": "b21ce168df6bd37d4a7f8ffd0cadb4c30e73bb238106cc80c734c9dbf278393b",
   "lastmod": "2026-12-09"
  }
 }

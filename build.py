@@ -39,15 +39,9 @@ HEUTE = date.today().isoformat()
 
 # Dateien des Kits, die die Seiten laden (Pfade wie im Kit, damit die Prüfung kit-edited sie vergleichen kann)
 KIT_DATEIEN = [
-    "system.css", "system.js",
-    "ui/cards.css", "ui/ui.js",
-    "motion/motion.css", "motion/motion.js",
-    "backgrounds/backgrounds.css",
-    "layout/layout.css", "layout/layout.js",
-    "icons/icon.css",
-    "moments/moments.js", "moments/lib.js",
-    "moments/picture-develops/moment.js", "moments/picture-develops/moment.css",
-    "moments/pinned-chapters/moment.js", "moments/pinned-chapters/moment.css",
+    # seit dem Erscheinungsbild v3 (Dezember 2026) nur noch das Verhalten des Kits: Menü, Formular, Fragen.
+    # Alle Stile kommen aus nova.css.
+    "system.js",
 ]
 
 WARNUNGEN = []
@@ -250,12 +244,16 @@ def css_klein(quelle, ziel):
 
 
 def logo_html(uid):
-    """Wortmarke mit Stern: Nova in Weiß, Robots und der Stern in der Akzentfarbe."""
+    """Wortmarke mit Stern: NOVA in Tinte, ROBOTS in Grau, der Stern in der Akzentfarbe."""
     return (f'<a class="nav__logo" href="/" aria-label="{BRAND}, zur Startseite">'
             '<svg class="nv-mark" viewBox="0 0 32 32" aria-hidden="true">'
-            '<circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>'
-            '<path d="M16 3.5c.9 6.4 2.7 9.9 12.5 12.5C18.7 18.6 16.9 22.1 16 28.5 15.1 22.1 13.3 18.6 3.5 16 13.3 13.4 15.1 9.9 16 3.5z" fill="currentColor"/></svg>'
+            '<path d="M16 2.5c1 7.2 3 11.1 13.5 13.5C19 18.4 17 22.3 16 29.5 15 22.3 13 18.4 2.5 16 13 13.6 15 9.7 16 2.5z" fill="currentColor"/></svg>'
             '<span>Nova<b>Robots</b></span></a>')
+
+
+A11Y_KNOPF = ('<button class="nv-a11y-btn" type="button" aria-label="Barrierefreiheit: Schrift, Kontrast und Bewegung einstellen" '
+              'aria-expanded="false" aria-controls="nv-a11y"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+              '<circle cx="12" cy="4.2" r="2.2"/><path d="M4 7.6c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2l.5 1.9c-2.2.7-4.4 1.1-6.6 1.3V14l2.2 7.4-1.9.6L12 15.3 9.8 22l-1.9-.6L10.1 14v-3.2C7.9 10.6 5.7 10.2 3.5 9.5z"/></svg></button>')
 
 
 def nav_html(aktiv):
@@ -274,14 +272,16 @@ def nav_html(aktiv):
                 f'<div class="nav__menu"><div class="wrap grid">{"".join(spalten)}</div></div></div>')
         else:
             teile.append(f'<div class="nav__item"><a class="nav__link" href="{url}"{cur}>{wort}</a></div>')
-    return f'''<header class="nav nav--centre">
+    return f'''<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
     {logo_html("nv-g-kopf")}
     <nav class="nav__links" aria-label="Hauptmenü">
       {"".join(teile)}
+      <a class="btn btn--primary nav__sheet-cta" href="#anfrage">{HAUPTAKTION}</a>
     </nav>
     <div class="nav__actions">
+      {A11Y_KNOPF}
       <a class="btn btn--primary" href="#anfrage">{HAUPTAKTION}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -301,7 +301,7 @@ def anfrage_html(meta):
           <h2 id="anfrage-h">Angebot für Ihren Veranstaltungstag</h2>
           <p>Schreiben Sie uns Datum und Ort. Das Angebot mit Gesamtpreis kommt {CFG["antwort"]}, ohne Anzahlung.</p>
         </div>
-        <form class="form" action="mailto:{CFG["email"]}" method="post" enctype="text/plain" data-endpoint="{CFG["form_endpoint"]}" data-sent="Ihre Terminanfrage ist angekommen. Wir antworten {CFG["antwort"]}." novalidate>
+        <form class="form" action="mailto:{CFG["email"]}" method="post" enctype="text/plain" data-endpoint="{CFG["form_endpoint"]}" data-sent="Ihre Terminanfrage ist angekommen. Wir antworten {CFG["antwort"]}." data-fix="Bitte prüfen Sie die markierten Felder ({{n}})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Angaben sind noch da, bitte versuchen Sie es erneut oder schreiben Sie an {CFG["email"]}." novalidate>
           <input type="hidden" name="_subject" value="Terminanfrage novarobots.de">
           <input type="hidden" name="seite" value="{seite}">
           <div class="field"><label for="f-name">Name</label>
@@ -333,29 +333,30 @@ def anfrage_html(meta):
 def schluss_html(meta):
     s = meta["schluss"]
     bild = bild_tag({"name": s["bild"], "alt": s["alt"], "subject": s.get("subject", s["alt"]),
-                     "extra": f'style="--pos: {s.get("pos", "50% 50%")}"'}, lazy=True, sizes="1000px")
+                     "extra": f'style="--pos: {s.get("pos", "50% 50%")}"'}, lazy=True, sizes="(min-width: 1400px) 1320px, 100vw")
     spalten = "".join(
-        f'<div class="span-2 footer__col"><h3>{t}</h3><ul>' +
+        f'<div class="nv-foot__col"><h3>{t}</h3><ul>' +
         "".join(f'<li><a href="{u}">{html.escape(n)}</a></li>' for n, u in links) + "</ul></div>"
         for t, links in FUSS_SPALTEN)
-    return f'''<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+    return f'''<footer class="nv-close" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">{s["h2"]}</h2><p class="t-lead">{s["zeile"]}</p></div>
-        <a class="btn btn--primary" href="#anfrage">{HAUPTAKTION}{PFEIL}</a>
-      </div>
-      <div class="close__media">{bild}</div>
+    <div class="nv-close__cta">
+      <div><h2 id="close-h">{s["h2"]}</h2><p>{s["zeile"]}</p></div>
+      <a class="btn btn--primary" href="#anfrage">{HAUPTAKTION}<svg class="nv-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
+    <div class="nv-close__media">{bild}</div>
+  </div>
+  <div class="nv-foot">
+    <div class="wrap">
+      <div class="nv-foot__grid">
+        <div>
           {logo_html("nv-g-fuss")}
-          <p class="footer__lede">Humanoide Roboter mit Operator für Veranstaltungen in Deutschland.</p>
+          <p class="nv-foot__lede">Humanoide Roboter mit Operator für Veranstaltungen in Deutschland.</p>
+          <a class="nv-foot__mail" href="mailto:{CFG["email"]}">{CFG["email"]}</a>
         </div>
         {spalten}
       </div>
-      <div class="footer__legal">
+      <div class="nv-foot__legal">
         <span>&copy; {date.today().year} {BRAND} &nbsp; <a href="/impressum/">Impressum</a> &nbsp; <a href="/datenschutz/">Datenschutz</a></span>
         <span>Unitree und G1 sind Marken von Unitree Robotics.</span>
       </div>
@@ -506,7 +507,7 @@ def schutz(text):
 
 
 def reiner_text(s):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(s))).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(s))).replace("\u00ad", "").strip()
 
 
 # ------------------------------------------------------------------ JSON-LD
@@ -572,7 +573,7 @@ def kopf(meta, url, lastmod):
     t = html.escape(meta["title"], quote=True)
     d = html.escape(meta["description"], quote=True)
     return f'''<!doctype html>
-<html lang="de" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -593,20 +594,13 @@ def kopf(meta, url, lastmod):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0d0e10">
+<meta name="theme-color" content="#f2f1ec">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
+<link rel="preload" href="/assets/fonts/big-shoulders-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/icons/icon.css">
-<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/nova.css">
 <script>(function(){{var h=document.documentElement;h.classList.add('nv-js');window.__nvSafe=setTimeout(function(){{h.classList.add('nv-safe')}},3500);try{{var s=JSON.parse(localStorage.getItem('nv-a11y')||'{{}}'),g={{'2':1.15,'3':1.3,'4':1.5}};if(g[s.groesse])h.style.setProperty('--nv-fs',g[s.groesse]);if(s.kontrast)h.dataset.nvKontrast=s.kontrast;if(s.motion)h.dataset.nvMotion=s.motion;if(s.links)h.dataset.nvLinks=s.links;if(s.schrift)h.dataset.nvSchrift=s.schrift;if(s.abstand)h.dataset.nvAbstand=s.abstand}}catch(e){{}}}})()</script>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {mo}
 <script type="application/ld+json">
 {jsonld(meta, url, lastmod)}
@@ -646,13 +640,13 @@ def versionieren():
     """Hängt an CSS und JS einen Inhalts-Fingerabdruck (?v=…): Browser laden nach jeder Änderung die neue Datei,
     obwohl der Server diese Dateien eine Woche zwischenspeichern lässt."""
     marken = {}
-    for name in ("system.css", "site.css", "nova.css", "nova.js", "system.js", "rechner.js"):
+    for name in ("nova.css", "nova.js", "system.js", "rechner.js"):
         f = OUT / "assets" / name
         if f.exists():
             marken[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
     for seite in OUT.rglob("*.html"):
         t = seite.read_text(encoding="utf-8")
-        n = re.sub(r'(["\'])/assets/(system\.css|site\.css|nova\.css|nova\.js|system\.js|rechner\.js)\1',
+        n = re.sub(r'(["\'])/assets/(nova\.css|nova\.js|system\.js|rechner\.js)\1',
                    lambda m: f'{m.group(1)}/assets/{m.group(2)}?v={marken.get(m.group(2), "1")}{m.group(1)}', t)
         if n != t:
             seite.write_text(n, encoding="utf-8")
@@ -673,11 +667,11 @@ def baue():
         shutil.copytree(MEDIEN / "share", OUT / "assets" / "share")
     shutil.copytree(ROOT / "fonts", OUT / "assets" / "fonts")
     shutil.copy2(MEDIEN / "logo.png", OUT / "assets" / "logo.png")
-    css_klein(ROOT / "site.css", OUT / "assets" / "site.css")
     css_klein(ROOT / "nova.css", OUT / "assets" / "nova.css")
-    css_klein(OUT / "assets" / "system.css", OUT / "assets" / "system.css")
-    shutil.copy2(ROOT / "nova.js", OUT / "assets" / "nova.js")
     shutil.copytree(MEDIEN / "nova", OUT / "assets" / "nova")
+    # das 3D-Modell und sein Programm bekommen einen Fingerabdruck, damit Browser nach einer Änderung neu laden
+    geist_v = hashlib.sha256((MEDIEN / "nova" / "geist.js").read_bytes() + (MEDIEN / "nova" / "g1.glb").read_bytes()).hexdigest()[:10]
+    (OUT / "assets" / "nova.js").write_text((ROOT / "nova.js").read_text(encoding="utf-8").replace("__GEIST_V__", geist_v), encoding="utf-8")
     shutil.copy2(ROOT / "rechner.js", OUT / "assets" / "rechner.js")
     for f in STATISCH.iterdir():
         if f.is_file():
@@ -706,6 +700,9 @@ def baue():
         inhalt = ersetze_bilder(inhalt, verwendet)
         inhalt = ersetze_videos(inhalt)
         inhalt = schutz(inhalt)
+        # Preise in Zeilenlisten groß setzen, Textwerte normal (Erscheinungsbild v3)
+        inhalt = re.sub(r'<span class="rows__value">((?:ab |bis )?[\d.,\u00a0 ]+\u00a0?€[^<]*)</span>',
+                        r'<span class="rows__value rows__value--preis">\1</span>', inhalt)
         if meta.get("faq"):
             meta["faq"] = [[q, schutz(a)] for q, a in meta["faq"]]
         inhalt = inhalt.replace("<!--faq-->", faq_html(meta))
@@ -723,7 +720,7 @@ def baue():
         lastmod = stand[slug or "/"]["lastmod"]
 
         kommentar = ("<!-- type: service · deal: hero split, nav nav-centre, close close-photo, footer footer-dark, "
-                     "look nova-calm 2026-12 (nova.css, nova.js), type hanken grotesk + jetbrains mono · "
+                     "look nova-editorial v3 2026-12 (nova.css, nova.js), type big shoulders + hanken grotesk · "
                      f"moments: {', '.join(meta.get('momente', [])) or 'none'} -->")
         _h1 = re.search(r"<h1[^>]*>(.*?)</h1>", inhalt, re.S)
         meta["h1"] = _h1.group(1) if _h1 else ""
@@ -734,8 +731,6 @@ def baue():
         seite_html = (kopf(meta, url, lastmod) + "\n<body>\n" + kommentar + "\n" + koerper +
                       ('\n<script src="/assets/rechner.js" defer></script>' if 'id="rechner"' in koerper else '') +
                       '\n<script type="module" src="/assets/system.js"></script>\n'
-                      '<script type="module" src="/assets/motion/motion.js"></script>\n'
-                      '<script type="module" src="/assets/layout/layout.js"></script>\n'
                       '<script type="module" src="/assets/nova.js"></script>\n</body>\n</html>\n')
         if slug == "404":
             ziel = OUT / "404.html"

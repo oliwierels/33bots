@@ -1,7 +1,7 @@
 # novarobots.de
 
 Statyczna strona NovaRobots: wynajem humanoidalnego robota Unitree G1 z operatorem na eventy w Niemczech.
-Strona ma 19 adresów, w tym 15 indeksowanych i 4 z noindex. Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd i układ powstały w zestawie design-taste-frontend, a strona główna przeszła końcową bramkę jakości (`GATE: PASS`).
+Strona ma 19 adresów, w tym 15 indeksowanych i 4 z noindex. Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd v3 (grudzień 2026, „techniczny edytorial”, na wzór robonova.pl): papier i tusz, wąska czcionka Big Shoulders w wersalikach, linie włosowe, kanciaste formy, jeden akcent (ultramaryna). Na stronie głównej robot jako „duch” 3D z otwartych danych Unitree (`medien/nova`, licencja BSD-3 w Impressum).
 
 ## Struktura
 
@@ -9,9 +9,11 @@ Strona ma 19 adresów, w tym 15 indeksowanych i 4 z noindex. Każdy tekst jest n
 |---|---|
 | `seiten/*.html` | Treść każdej strony. Na górze jest nagłówek `<!--meta {json}-->`: title, description, FAQ, zdjęcia, okruszki. |
 | `build.py` | Generator. Wspólne elementy (head, nawigacja, formularz, stopka, JSON-LD, sitemap) są tylko tutaj. |
-| `site.css` | Fonty, paleta i CSS strony (to, czego nie ma w kicie). |
-| `kit/` | Nienaruszone pliki kitu, z których korzystają strony. |
-| `fonts/` | Newsreader i Hanken Grotesk (OFL), hostowane lokalnie, bez Google Fonts. |
+| `nova.css` | Całe CSS strony (od v3 bez stylów kitu). |
+| `nova.js` | Panel dostępności, klipy wideo, model 3D ładowany dopiero po pierwszej interakcji. |
+| `kit/` | Nienaruszone pliki kitu; na serwer idzie już tylko `system.js` (menu, formularz). |
+| `medien/nova/` | Model 3D `g1.glb`, program `geist.js` (three.js), stopklatka `geist*.webp`, rysunek techniczny, licencja Unitree. |
+| `fonts/` | Big Shoulders i Hanken Grotesk (OFL), hostowane lokalnie, bez Google Fonts. |
 | `medien/` | Zdjęcia (webp oraz wersje -480) i wideo z naszych realizacji, a także logo. |
 | `statisch/` | `.htaccess`, `robots.txt` i favicony. |
 | `site/` | **Gotowa strona do wgrania na serwer** (wynik `python3 build.py`). |
