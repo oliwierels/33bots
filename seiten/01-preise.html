@@ -1,25 +1,19 @@
 <!--meta
-{"slug": "preise", "nav": "preise", "index": true,
+{"slug": "preise",
+ "nav": "preise",
+ "index": true,
  "title": "Roboter mieten: Preise und Kosten pro Tag | NovaRobots",
  "description": "Was kostet es, einen Roboter zu mieten? Ab {{preis.ab}} netto für zwei Stunden, ab {{preis.tag}} pro Tag. Mit Preisrechner inklusive Anfahrt für {{staedte.anzahl}} Städte.",
  "crumbs": [["Preise", "/preise/"]],
  "share": "roboter-terrasse-firmenevent",
- "momente": ["picture-develops"],
+ "momente": [],
  "service": {"name": "Roboter mieten mit Operator", "typ": "Vermietung eines humanoiden Roboters mit Operator für Veranstaltungen"},
  "faq_titel": "Fragen zu den Kosten",
- "faq_bild": {"name": "roboter-fotos-mit-gaesten", "alt": "Gäste machen Fotos mit dem Roboter in einem hellen Foyer", "pos": "50% 50%"},
+ "faq_bild": {"name": "dresdner-schloessernacht-nacht", "alt": "Der Roboter mit rotem Umhang und Krone bei Nacht vor einem beleuchteten Schloss", "pos": "50% 40%"},
  "faq_zeile": "Was Veranstalter vor dem Angebot am häufigsten wissen wollen.",
- "faq": [
-  ["Wie viel kostet es, einen Roboter zu mieten?", "Ab {{preis.ab}} netto für zwei Stunden, ab {{preis.4h}} für vier und ab {{preis.tag}} für einen ganzen Tag. Dazu kommt die Anfahrt ab der Grenze."],
-  ["Was kostet ein Roboter für drei Messetage?", "Ab {{preis.3}} netto für den Auftritt, weil ab dem zweiten Tag 15 % weniger gelten. In München kommen wir mit Anfahrt auf {{beispiel:München:8:3}}."],
-  ["Kann ich den Roboter nur für ein paar Stunden mieten?", "Ja, für zwei Stunden ab {{preis.ab}} oder für vier Stunden ab {{preis.4h}} netto."],
-  ["Wie berechnen Sie die Anfahrt?", "Ab der deutschen Ostgrenze, {{anfahrt.satz}} pro Kilometer hin und zurück. Über {{anfahrt.schwelle}} fährt das Team einmal und übernachtet, {{anfahrt.nacht}} pro Tag."],
-  ["Wann bezahle ich den Roboter?", "Nach der Veranstaltung. Eine Anzahlung verlangen wir nicht."],
-  ["Warum kostet ein Roboter mit Operator mehr?", "Ohne Personal übernehmen Sie Transport, Aufbau und Steuerung selbst. Bei uns führt ein zertifizierter Operator den Roboter."]
- ],
-
- "schluss": {"h2": "Ein Angebot mit Gesamtpreis", "zeile": "Datum und Stadt genügen, die Antwort kommt meist innerhalb von 30 Minuten.",
-             "bild": "roboter-auf-der-buehne", "alt": "Der Roboter im Branding-T-Shirt hebt auf einer rot beleuchteten Bühne die Hand", "pos": "50% 30%"}}
+ "faq": [["Wie viel kostet es, einen Roboter zu mieten?", "Ab {{preis.ab}} netto für zwei Stunden, ab {{preis.4h}} für vier und ab {{preis.tag}} für einen ganzen Tag. Dazu kommt die Anfahrt, die der Preisrechner für Ihre Stadt zeigt."], ["Was kostet ein Roboter für drei Messetage?", "Ab {{preis.3}} netto für den Auftritt, denn ab zwei Tagen kostet jeder Tag 15 % weniger. Für eine Messe in München ergibt sich mit Anfahrt ein Richtpreis von {{beispiel:München:8:3}} netto."], ["Kann ich den Roboter nur für ein paar Stunden mieten?", "Ja, für zwei Stunden ab {{preis.ab}} oder für vier Stunden ab {{preis.4h}} netto."], ["Wie berechnen Sie die Anfahrt?", "Nach Straßenkilometern ab unserem Standort: {{anfahrt.satz}} pro gefahrenem Kilometer, Hin- und Rückweg. Ab {{anfahrt.schwelle}} einfacher Strecke fährt das Team nur einmal an und übernachtet vor Ort, dafür kommen {{anfahrt.nacht}} pro Tag dazu. Der Preisrechner zeigt den Betrag für Ihre Stadt."], ["Wann bezahle ich den Roboter?", "Nach der Veranstaltung. Eine Anzahlung verlangen wir nicht."], ["Warum kostet ein Roboter mit Operator mehr?", "Ohne Personal übernehmen Sie Transport, Aufbau und Steuerung selbst. Bei uns führt ein geschulter Operator aus unserem Team den Roboter."]],
+ "schluss": {"h2": "Ein Angebot mit Gesamtpreis", "zeile": "Datum und Stadt genügen, die Antwort kommt werktags meist innerhalb von 30 Minuten.", "bild": "roboter-auf-der-buehne", "alt": "Der Roboter im Branding-T-Shirt hebt auf einer rot beleuchteten Bühne die Hand", "pos": "50% 30%"},
+ "anfrage_bild": {"name": "schloessernacht-krone", "alt": "Der Roboter im Paillettensakko mit Krone vor einer Sponsorenwand", "pos": "50% 40%"}}
 -->
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text grid hero__grid">
@@ -46,14 +40,14 @@
     <div class="span-5 stack-5">
       <div class="section-head">
         <h2 id="tage-h">Kosten nach Dauer und Tagen</h2>
-        <p>Alle Beträge netto zuzüglich Umsatzsteuer und Anfahrt. Ab dem zweiten Tag kostet der Auftritt 15 % weniger.</p>
+        <p>Alle Beträge netto zuzüglich Umsatzsteuer und Anfahrt. Ab zwei Tagen kostet jeder Tag 15 % weniger.</p>
       </div>
       <ul class="rows">
         <li><span class="rows__name">2 Stunden<small>etwa Empfang oder ein Bühnenblock</small></span><span class="rows__value">ab {{preis.ab}}</span></li>
         <li><span class="rows__name">4 Stunden</span><span class="rows__value">ab {{preis.4h}}</span></li>
         <li><span class="rows__name">Ganzer Tag, 8 Stunden</span><span class="rows__value">ab {{preis.tag}}</span></li>
-        <li><span class="rows__name">2 Tage, je 8 Stunden<small>2 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.2}}</span></li>
-        <li><span class="rows__name">3 Tage, je 8 Stunden<small>3 × {{preis.tag2}}</small></span><span class="rows__value">ab {{preis.3}}</span></li>
+        <li><span class="rows__name">2 Tage, je 8 Stunden<small>15 % Mehrtagesrabatt</small></span><span class="rows__value">ab {{preis.2}}</span></li>
+        <li><span class="rows__name">3 Tage, je 8 Stunden<small>15 % Mehrtagesrabatt</small></span><span class="rows__value">ab {{preis.3}}</span></li>
         <li><span class="rows__name">Roboterhund<small>nur zusätzlich zum humanoiden Roboter, mit eigenem Operator</small></span><span class="rows__value">{{preis.hund}} pro Tag</span></li>
       </ul>
     </div>
@@ -68,7 +62,7 @@
         <h2 id="enthalten-h">Operator, Branding und Versicherung inklusive</h2>
       </div>
       <ul class="rows">
-        <li><span class="rows__name">Operator</span><p>Ein zertifizierter Operator aus unserem Team, den ganzen Einsatz beim Roboter.</p></li>
+        <li><span class="rows__name">Operator</span><p>Ein geschulter Operator aus unserem Team, während des gesamten Einsatzes beim Roboter.</p></li>
         <li><span class="rows__name">Branding</span><p>Der Roboter tritt in den Farben und mit dem Logo Ihrer Marke auf.</p></li>
         <li><span class="rows__name">Ansagen</span><p>Begrüßungen und Texte bereiten wir vor der Veranstaltung mit Ihnen vor.</p></li>
         <li><span class="rows__name">Haftpflichtversicherung</span><p>Für den Einsatz des Roboters auf Ihrer Veranstaltung.</p></li>
@@ -84,10 +78,10 @@
     <div class="span-5 stack-5">
       <div class="section-head">
         <h2 id="beispiele-h">Vier Rechenbeispiele mit Anfahrt</h2>
-        <p>Gerechnet mit dem Preisrechner oben, netto. Die Entfernung zählt ab dem nächsten Grenzübergang.</p>
+        <p>Gerechnet mit dem Preisrechner oben, netto, jeweils mit Anfahrt.</p>
       </div>
       <ul class="rows">
-        <li><span class="rows__name">Empfang in Berlin<small>2 Stunden, {{km:Berlin}} ab der Grenze</small></span><span class="rows__value">ab {{beispiel:Berlin:2:1}}</span></li>
+        <li><span class="rows__name">Empfang in Berlin<small>2 Stunden, mit Anfahrt</small></span><span class="rows__value">ab {{beispiel:Berlin:2:1}}</span></li>
         <li><span class="rows__name">Firmenfeier in Leipzig<small>4 Stunden, {{km:Leipzig}}</small></span><span class="rows__value">ab {{beispiel:Leipzig:4:1}}</span></li>
         <li><span class="rows__name">Gala in Hamburg<small>8 Stunden, {{km:Hamburg}}</small></span><span class="rows__value">ab {{beispiel:Hamburg:8:1}}</span></li>
         <li><span class="rows__name">Messe in München<small>3 Tage, {{km:München}}</small></span><span class="rows__value">ab {{beispiel:München:8:3}}</span></li>

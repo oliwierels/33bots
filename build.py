@@ -167,7 +167,7 @@ def rechner_html():
           <div class="field field--full"><label for="r-stadt">Stadt der Veranstaltung</label><select id="r-stadt"><option value="">Stadt wählen</option>{opt_stadt}<option value="andere">Andere Stadt</option></select></div>
         </div>
         <div class="rechner__schnell" role="group" aria-labelledby="r-schnell-h"><p class="t-label" id="r-schnell-h">Schnellwahl</p>{knoepfe}</div>
-        <p class="t-small rechner__klein">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt zählt ab der deutschen Ostgrenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück, über {ERSATZ["{{anfahrt.schwelle}}"]} eine Fahrt und {ERSATZ["{{anfahrt.nacht}}"]} Übernachtung pro Tag.</p>
+        <p class="t-small rechner__klein">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt berechnen wir nach Straßenkilometern ab unserem Standort: {ERSATZ["{{anfahrt.satz}}"]} pro gefahrenem Kilometer, Hin- und Rückweg. Ab {ERSATZ["{{anfahrt.schwelle}}"]} einfacher Strecke fährt das Team nur einmal an und übernachtet vor Ort, dafür kommen {ERSATZ["{{anfahrt.nacht}}"]} pro Tag dazu.</p>
       </div>
       <div class="rechner__rechts span-6 start-7">
       <div class="panel rechner__ergebnis" aria-live="polite">
@@ -239,13 +239,22 @@ CHEV = ('<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.
 HAUPTAKTION = "Termin anfragen"
 
 
+def css_klein(quelle, ziel):
+    """CSS ohne Kommentare und überflüssige Leerzeichen (Leerzeichen vor ':' bleiben, sie gehören zu Selektoren)."""
+    t = Path(quelle).read_text(encoding="utf-8")
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s*([{};,>])\s*", r"\1", t)
+    t = t.replace(";}", "}")
+    Path(ziel).write_text(t.strip() + "\n", encoding="utf-8")
+
+
 def logo_html(uid):
-    """Wortmarke mit Stern: Nova in Weiß, Robots im Verlauf des Visierlichts."""
+    """Wortmarke mit Stern: Nova in Weiß, Robots und der Stern in der Akzentfarbe."""
     return (f'<a class="nav__logo" href="/" aria-label="{BRAND}, zur Startseite">'
-            f'<svg class="nv-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="{uid}" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#45e3ff"/><stop offset=".55" stop-color="#8b6bff"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs>'
-            f'<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#{uid})" stroke-width="1.4" opacity=".55"/>'
-            f'<path d="M16 3.5c.9 6.4 2.7 9.9 12.5 12.5C18.7 18.6 16.9 22.1 16 28.5 15.1 22.1 13.3 18.6 3.5 16 13.3 13.4 15.1 9.9 16 3.5z" fill="url(#{uid})"/></svg>'
+            '<svg class="nv-mark" viewBox="0 0 32 32" aria-hidden="true">'
+            '<circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>'
+            '<path d="M16 3.5c.9 6.4 2.7 9.9 12.5 12.5C18.7 18.6 16.9 22.1 16 28.5 15.1 22.1 13.3 18.6 3.5 16 13.3 13.4 15.1 9.9 16 3.5z" fill="currentColor"/></svg>'
             '<span>Nova<b>Robots</b></span></a>')
 
 
@@ -297,16 +306,16 @@ def anfrage_html(meta):
           <input type="hidden" name="seite" value="{seite}">
           <div class="field"><label for="f-name">Name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Schreiben Sie Ihren Namen.</p></div>
+            <p class="field__error" id="f-name-err" hidden>Bitte geben Sie Ihren Namen ein.</p></div>
           <div class="field"><label for="f-email">E-Mail</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Schreiben Sie eine E-Mail-Adresse mit @, etwa name@firma.de.</p></div>
+            <p class="field__error" id="f-email-err" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.</p></div>
           <div class="field"><label for="f-datum">Datum</label>
             <input id="f-datum" name="datum" type="text" autocomplete="off" required aria-describedby="f-datum-err">
-            <p class="field__error" id="f-datum-err" hidden>Schreiben Sie das Datum, auch ungefähr, etwa „12. März“.</p></div>
+            <p class="field__error" id="f-datum-err" hidden>Bitte geben Sie das Datum ein, gern auch ungefähr, z. B. „12. März“.</p></div>
           <div class="field"><label for="f-ort">Stadt</label>
             <input id="f-ort" name="ort" type="text" autocomplete="address-level2" required aria-describedby="f-ort-err">
-            <p class="field__error" id="f-ort-err" hidden>Schreiben Sie die Stadt, in der die Veranstaltung stattfindet.</p></div>
+            <p class="field__error" id="f-ort-err" hidden>Bitte geben Sie die Stadt ein, in der die Veranstaltung stattfindet.</p></div>
           <div class="field field--full"><label for="f-nachricht">Anlass, Wünsche, Telefon für Rückfragen (freiwillig)</label>
             <textarea id="f-nachricht" name="nachricht" rows="3"></textarea></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">{HAUPTAKTION}</button></div>
@@ -319,7 +328,6 @@ def anfrage_html(meta):
   </section>'''
 
 
-ENDLOS = "".join(f"<span>{t}</span>" for t in ["Roboter buchen", "✦", "Termin sichern", "✦", "Gäste begeistern", "✦"])
 
 
 def schluss_html(meta):
@@ -332,7 +340,6 @@ def schluss_html(meta):
         for t, links in FUSS_SPALTEN)
     return f'''<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="nv-endless" aria-hidden="true"><div class="nv-endless__track">{ENDLOS}{ENDLOS}</div></div>
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div><h2 id="close-h">{s["h2"]}</h2><p class="t-lead">{s["zeile"]}</p></div>
@@ -381,6 +388,10 @@ def bild_tag(a, lazy=True, sizes="(min-width: 1024px) 640px, (max-width: 639px) 
     BENUTZT["img"].add(name)
     w, h = bildmasse(gross)
     srcset = f"/assets/img/{name}.webp {w}w"
+    mittel = MEDIEN / "img" / f"{name}-960.webp"
+    if mittel.exists():
+        mw, _ = bildmasse(mittel)
+        srcset = f"/assets/img/{name}-960.webp {mw}w, " + srcset
     if klein.exists():
         kw, _ = bildmasse(klein)
         srcset = f"/assets/img/{name}-480.webp {kw}w, " + srcset
@@ -582,10 +593,9 @@ def kopf(meta, url, lastmod):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#0d0e10">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
@@ -647,8 +657,9 @@ def baue():
         shutil.copytree(MEDIEN / "share", OUT / "assets" / "share")
     shutil.copytree(ROOT / "fonts", OUT / "assets" / "fonts")
     shutil.copy2(MEDIEN / "logo.png", OUT / "assets" / "logo.png")
-    shutil.copy2(ROOT / "site.css", OUT / "assets" / "site.css")
-    shutil.copy2(ROOT / "nova.css", OUT / "assets" / "nova.css")
+    css_klein(ROOT / "site.css", OUT / "assets" / "site.css")
+    css_klein(ROOT / "nova.css", OUT / "assets" / "nova.css")
+    css_klein(OUT / "assets" / "system.css", OUT / "assets" / "system.css")
     shutil.copy2(ROOT / "nova.js", OUT / "assets" / "nova.js")
     shutil.copytree(MEDIEN / "nova", OUT / "assets" / "nova")
     shutil.copy2(ROOT / "rechner.js", OUT / "assets" / "rechner.js")
@@ -696,7 +707,7 @@ def baue():
         lastmod = stand[slug or "/"]["lastmod"]
 
         kommentar = ("<!-- type: service · deal: hero split, nav nav-centre, close close-photo, footer footer-dark, "
-                     "look nova-dark 2026-12 (nova.css, nova.js), type unbounded + hanken grotesk · "
+                     "look nova-calm 2026-12 (nova.css, nova.js), type hanken grotesk + jetbrains mono · "
                      f"moments: {', '.join(meta.get('momente', [])) or 'none'} -->")
         _h1 = re.search(r"<h1[^>]*>(.*?)</h1>", inhalt, re.S)
         meta["h1"] = _h1.group(1) if _h1 else ""
@@ -750,7 +761,7 @@ def baue():
 
     for name in sorted(BENUTZT["img"]):
         for f in (MEDIEN / "img").glob(f"{name}*.webp"):
-            if f.stem in (name, name + "-480"):
+            if f.stem in (name, name + "-480", name + "-960"):
                 shutil.copy2(f, OUT / "assets" / "img" / f.name)
     for name in sorted(BENUTZT["video"]):
         for endung in (".mp4", ".webp"):

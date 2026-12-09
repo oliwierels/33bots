@@ -1,5 +1,5 @@
-// NovaRobots Preisrechner. Dieselbe Formel wie der Kalkulator von robonova.pl, in Euro und mit der Anfahrt ab der
-// deutsch-polnischen Grenze. Läuft im Browser und in Node (require), damit build.py die Beispiele auf der Seite
+// NovaRobots Preisrechner. Dieselbe Formel wie der Kalkulator von robonova.pl, in Euro und mit der Anfahrt ab dem
+// Startpunkt des Teams. Läuft im Browser und in Node (require), damit build.py die Beispiele auf der Seite
 // gegen genau diese Rechnung prüfen kann.
 (function (root) {
   // o: { tag, minimum, anteil {2,4,8}, rabatt, stunden, tage, km (null = Stadt unbekannt), satzKm, uebernachtung, schwelle, limit }
@@ -8,10 +8,10 @@
     if (proTag < o.minimum) proTag = o.minimum;            // kürzester Auftritt: der Mindestpreis
     proTag = Math.ceil(proTag / 100) * 100;                // volle Hunderter
     var auftritt = proTag * o.tage;
-    var rabatt = o.tage >= 2 ? Math.round(auftritt * o.rabatt) : 0; // ab dem zweiten Tag 15 % auf den Auftritt
+    var rabatt = o.tage >= 2 ? Math.round(auftritt * o.rabatt) : 0; // ab zwei Tagen 15 % auf jeden Tag
     var anfahrt = 0, nacht = 0;
     if (o.km != null) {
-      var strecke = o.km * 2 * o.satzKm;                   // hin und zurück ab der Grenze
+      var strecke = o.km * 2 * o.satzKm;                   // hin und zurück
       if (o.km > o.schwelle) { anfahrt = strecke; nacht = o.uebernachtung * o.tage; } // eine Fahrt, Übernachtungen
       else anfahrt = strecke * o.tage;                     // tägliche Fahrt
     }
@@ -40,8 +40,8 @@
     var r = preis({ tag: D.tag, minimum: D.minimum, anteil: D.anteil, rabatt: D.rabatt, stunden: h, tage: n, km: bekannt ? +s : null,
                     satzKm: D.satzKm, uebernachtung: D.uebernachtung, schwelle: D.schwelle, limit: D.limit });
     var z = [zeile('Auftritt, ' + h + ' Stunden' + (n > 1 ? ' × ' + n + ' Tage' : ''), eur(r.auftritt))];
-    if (r.rabatt) z.push(zeile('15 % ab dem zweiten Tag', '−' + eur(r.rabatt)));
-    if (bekannt) z.push(zeile('Anfahrt ab der Grenze, ' + s + ' km', eur(r.reise)));
+    if (r.rabatt) z.push(zeile('15 % Mehrtagesrabatt', '−' + eur(r.rabatt)));
+    if (bekannt) z.push(zeile('Anfahrt, ' + s + ' km', eur(r.reise)));
     zeilen.replaceChildren.apply(zeilen, z);
     summe.textContent = 'ab ' + eur(r.summe);
     hinweis.textContent = s === '' ? 'Wählen Sie eine Stadt, damit die Anfahrt dazukommt.' : s === 'andere' ? 'Für diese Stadt berechnen wir die Anfahrt im Angebot. Der Betrag enthält sie noch nicht.' : '';

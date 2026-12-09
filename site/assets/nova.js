@@ -72,48 +72,22 @@ function kopf() {
   set(); addEventListener('scroll', set, { passive: true });
 }
 
-/* ---------------------------------------------------------------- Einblenden */
+/* ---------------------------------------------------------------- Einblenden
+   Nur Deckkraft, nichts verrutscht. Bei sehr hohen Fenstern (Vorschau, Suchmaschinen) sofort alles zeigen. */
 function einblenden() {
   const ziele = [...D.querySelectorAll('[data-nv-reveal], main > .section')];
-  if (!('IntersectionObserver' in window) || ruhig()) { ziele.forEach(z => z.classList.add('is-in')); return; }
+  const alle = () => ziele.forEach(z => z.classList.add('is-in'));
+  if (!('IntersectionObserver' in window) || ruhig() || innerHeight > 1600) { alle(); return; }
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in'); io.unobserve(e.target);
-    e.target.querySelectorAll?.('.nv-eyebrow').forEach(mischen);
-    if (e.target.matches('.nv-eyebrow')) mischen(e.target);
-  }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  ziele.forEach(z => io.observe(z));
-}
-
-/* Buchstaben mischen sich und finden ihren Platz (Etiketten über den Überschriften) */
-function mischen(el) {
-  if (el.dataset.nvMixed || ruhig()) return; el.dataset.nvMixed = '1';
-  const ziel = el.textContent; const zeichen = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#/+*';
-  el.setAttribute('aria-label', ziel);
-  let f = 0; const n = ziel.length;
-  const tick = () => {
-    f++;
-    el.textContent = [...ziel].map((c, i) => (c === ' ' || i < f / 1.6) ? c : zeichen[(Math.random() * zeichen.length) | 0]).join('');
-    if (f / 1.6 < n) raf(tick); else el.textContent = ziel;
-  };
-  tick();
-}
-
-/* ---------------------------------------------------------------- Zahlen zählen hoch */
-function zaehler() {
-  const els = D.querySelectorAll('[data-nv-count]'); if (!els.length) return;
-  const fmt = n => n.toLocaleString('de-DE');
-  const los = el => {
-    const ziel = parseFloat(el.dataset.nvCount), dez = (el.dataset.nvCount.split(/[.,]/)[1] || '').length;
-    const vor = el.dataset.nvPre || '', nach = el.dataset.nvSuf || '';
-    if (ruhig()) { el.textContent = vor + (dez ? ziel.toFixed(dez).replace('.', ',') : fmt(ziel)) + nach; return; }
-    const t0 = performance.now(), dur = 1600;
-    const step = t => { const p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 4), v = ziel * e;
-      el.textContent = vor + (dez ? v.toFixed(dez).replace('.', ',') : fmt(Math.round(v))) + nach; if (p < 1) raf(step); };
-    raf(step);
-  };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { los(e.target); io.unobserve(e.target); } }), { threshold: .6 });
-  els.forEach(el => io.observe(el));
+  }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  ziele.forEach(z => {
+    if (z.getBoundingClientRect().top < innerHeight) z.classList.add('is-in'); else io.observe(z);
+  });
+  addEventListener('resize', () => { if (innerHeight > 1600) alle(); }, { passive: true });
+  /* Sicherheitsnetz: was über dem sichtbaren Bereich liegt, ist immer zu sehen */
+  addEventListener('scroll', () => ziele.forEach(z => { if (!z.classList.contains('is-in') && z.getBoundingClientRect().bottom < 0) z.classList.add('is-in'); }), { passive: true });
 }
 
 /* ---------------------------------------------------------------- Hero */
@@ -123,114 +97,91 @@ function hero() {
   const rotor = h.querySelector('.nv-rotor');
   if (rotor) {
     const spans = [...rotor.children]; let i = 0;
-    spans[0].classList.add('is-on');
+    rotor.classList.add('is-live'); spans[0].classList.add('is-on');
     setInterval(() => {
       if (ruhig() || D.hidden) return;
-      spans[i].classList.remove('is-on'); spans[i].classList.add('is-out');
-      const alt = spans[i]; setTimeout(() => alt.classList.remove('is-out'), 800);
-      i = (i + 1) % spans.length; spans[i].classList.add('is-on');
-    }, 2400);
+      spans[i].classList.remove('is-on'); i = (i + 1) % spans.length; spans[i].classList.add('is-on');
+    }, 3200);
   }
-  himmel(h.querySelector('.nv-hero__sky canvas'));
-  holo(h.querySelector('.nv-holo canvas'));
-  magnet(h.querySelectorAll('.nv-hero__cta .btn--primary'));
+  const cv = h.querySelector('.nv-holo canvas');
+  const spaeter = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => holo(cv), { timeout: 1500 });
+  if (D.readyState === 'complete') spaeter(); else addEventListener('load', spaeter, { once: true });
 }
 
-/* Sternenhimmel mit Sternschnuppen */
-function himmel(cv) {
-  if (!cv) return;
-  const ctx = cv.getContext('2d'); let w, hgt, dpr, sterne = [], schnuppe = null, an = true, mx = 0, my = 0;
-  const groesse = () => {
-    dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; hgt = cv.clientHeight;
-    cv.width = w * dpr; cv.height = hgt * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(w * hgt / 5200);
-    sterne = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * hgt, z: Math.random() * .9 + .1, p: Math.random() * 6.28 }));
-  };
-  const male = t => {
-    ctx.clearRect(0, 0, w, hgt);
-    for (const s of sterne) {
-      const a = ruhig() ? .6 * s.z : (.35 + .65 * (Math.sin(t / 900 + s.p) * .5 + .5)) * s.z;
-      const x = (s.x + mx * s.z * 14 + (ruhig() ? 0 : t * .004 * s.z)) % w, y = s.y + my * s.z * 10;
-      ctx.fillStyle = `rgba(${200 + 55 * s.z | 0},${225 + 30 * s.z | 0},255,${a})`;
-      ctx.fillRect(x, y, s.z * 1.6, s.z * 1.6);
-    }
-    if (!ruhig()) {
-      if (!schnuppe && Math.random() < .004) schnuppe = { x: Math.random() * w * .8 + w * .2, y: Math.random() * hgt * .4, l: 0 };
-      if (schnuppe) {
-        schnuppe.l += 1;
-        const x = schnuppe.x - schnuppe.l * 9, y = schnuppe.y + schnuppe.l * 4;
-        const g = ctx.createLinearGradient(x, y, x + 120, y - 54);
-        g.addColorStop(0, 'rgba(180,240,255,.9)'); g.addColorStop(1, 'rgba(180,240,255,0)');
-        ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 120, y - 54); ctx.stroke();
-        if (schnuppe.l > 40) schnuppe = null;
-      }
-    }
-  };
-  const loop = t => { if (an) { male(t); if (!ruhig()) raf(loop); } };
-  groesse(); addEventListener('resize', () => { groesse(); male(performance.now()); });
-  if (fein.matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-  new IntersectionObserver(([e]) => { const war = an; an = e.isIntersecting; if (an && !war) raf(loop); }).observe(cv);
-  D.addEventListener('nv:a11y', () => raf(loop));
-  raf(loop);
-}
-
-/* Der Roboter aus Licht: 4.600 Punkte aus seiner Silhouette fliegen zusammen und weichen dem Zeiger aus */
+/* Der Roboter aus Licht: Punkte aus seiner Silhouette finden ruhig zusammen und weichen dem Zeiger sanft aus.
+   Sparsam: Farben in wenigen Stufen vorbereitet (kein Text je Punkt), auf kleinen Geräten jeder zweite Punkt,
+   nach dem Zusammensetzen 30 Bilder pro Sekunde, Pause außerhalb des Bildschirms; Start erst nach dem Laden. */
 async function holo(cv) {
   if (!cv) return;
   let daten;
   try { daten = new DataView(await (await fetch(cv.dataset.src)).arrayBuffer()); } catch { return; }
-  const N = daten.getUint16(0, true), BW = daten.getUint16(2, true), BH = daten.getUint16(4, true);
-  const px = new Float32Array(N * 2), ziel = new Float32Array(N * 2), vel = new Float32Array(N * 2), hell = new Float32Array(N), glow = new Uint8Array(N), verz = new Float32Array(N);
-  const roh = new Float32Array(N * 2);
+  const ALLE = daten.getUint16(0, true), BW = daten.getUint16(2, true), BH = daten.getUint16(4, true);
+  const klein = innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
+  const schritt = klein ? 2 : 1, N = Math.floor(ALLE / schritt);
+  const px = new Float32Array(N * 2), ziel = new Float32Array(N * 2), vel = new Float32Array(N * 2), verz = new Float32Array(N);
+  const roh = new Float32Array(N * 2), groesseP = new Float32Array(N), stufe = new Uint8Array(N);
+  const STUFEN = 6, FARBEN = [];
+  for (let k = 0; k < STUFEN; k++) FARBEN.push(`rgba(225,232,245,${(.3 + .7 * k / (STUFEN - 1)) * .82})`);
+  const BLAU = 'rgba(110,180,255,.95)';
   for (let i = 0; i < N; i++) {
-    const o = 6 + i * 6;
+    const o = 6 + i * schritt * 6;
     roh[i * 2] = daten.getUint16(o, true) / 64 / BW; roh[i * 2 + 1] = daten.getUint16(o + 2, true) / 64 / BH;
-    hell[i] = daten.getUint8(o + 4) / 255; glow[i] = daten.getUint8(o + 5); verz[i] = roh[i * 2 + 1] * .9 + Math.random() * .35;
+    const hell = daten.getUint8(o + 4) / 255, glow = daten.getUint8(o + 5);
+    stufe[i] = glow ? STUFEN : Math.round(hell * (STUFEN - 1));
+    groesseP[i] = (glow ? 1.8 : 1.2 + hell * .55) * (klein ? 1.25 : 1);
+    verz[i] = roh[i * 2 + 1] * .9 + Math.random() * .35;
   }
-  const ctx = cv.getContext('2d'); let w, h, dpr, sk, ox, oy, sichtbar = true, start = performance.now(), maus = { x: -9999, y: -9999 };
+  /* Reihenfolge nach Farbstufe: so wechselt die Farbe nur wenige Male je Bild */
+  const ordnung = Array.from({ length: N }, (_, i) => i).sort((x, y) => stufe[x] - stufe[y]);
+  const ctx = cv.getContext('2d'); let w, h, dpr, ox, oy, sichtbar = true, start = 0, maus = { x: -9999, y: -9999 }, letztes = 0, fertig = false;
   const groesse = () => {
-    dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight;
+    dpr = Math.min(klein ? 1.25 : 1.5, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const hoehe = h * .9; sk = hoehe; const breite = hoehe * BW / BH;
+    const hoehe = h * .9, breite = hoehe * BW / BH;
     ox = (w - breite) / 2; oy = h * .04;
     for (let i = 0; i < N; i++) { ziel[i * 2] = ox + roh[i * 2] * breite; ziel[i * 2 + 1] = oy + roh[i * 2 + 1] * hoehe; }
   };
   groesse();
-  for (let i = 0; i < N; i++) {
-    const a = Math.random() * 6.28, r = (Math.random() * .6 + .5) * Math.max(w, h);
-    px[i * 2] = w / 2 + Math.cos(a) * r; px[i * 2 + 1] = h / 2 + Math.sin(a) * r;
-    if (ruhig()) { px[i * 2] = ziel[i * 2]; px[i * 2 + 1] = ziel[i * 2 + 1]; }
-  }
+  const verteilen = () => {
+    for (let i = 0; i < N; i++) {
+      const a = Math.random() * 6.28, r = (Math.random() * .6 + .5) * Math.max(w, h);
+      px[i * 2] = ruhig() ? ziel[i * 2] : w / 2 + Math.cos(a) * r; px[i * 2 + 1] = ruhig() ? ziel[i * 2 + 1] : h / 2 + Math.sin(a) * r;
+    }
+  };
+  verteilen();
   const male = t => {
     const zeit = (t - start) / 1000, still = ruhig();
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'lighter';
-    const dreh = still ? 1 : 1 + Math.sin(zeit * .45) * .05, cx = w / 2;
-    const scan = still ? -1 : ((zeit * .22) % 1.3) * h - h * .1;
-    for (let i = 0; i < N; i++) {
-      const j = i * 2;
-      let tx = cx + (ziel[j] - cx) * dreh, ty = ziel[j + 1] + (still ? 0 : Math.sin(zeit * 1.4 + ziel[j + 1] * .02) * 1.2);
-      const p = still ? 1 : clamp((zeit - verz[i] * 1.6) / 1.4, 0, 1);
+    const dreh = still ? 1 : 1 + Math.sin(zeit * .3) * .025, cx = w / 2, welle = still ? 0 : zeit * .9;
+    let alleDa = true, aktuelleStufe = -1;
+    for (let n = 0; n < N; n++) {
+      const i = ordnung[n], j = i * 2;
+      const tx = cx + (ziel[j] - cx) * dreh, ty = ziel[j + 1] + (still ? 0 : Math.sin(welle + ziel[j + 1] * .02) * .8);
+      const p = still ? 1 : clamp((zeit - verz[i] * 1.2) / 1.6, 0, 1);
       if (p < 1) {
+        alleDa = false;
         const e = 1 - Math.pow(1 - p, 3);
         px[j] += (tx - px[j]) * (.02 + e * .16); px[j + 1] += (ty - px[j + 1]) * (.02 + e * .16);
       } else {
         const dx = px[j] - maus.x, dy = px[j + 1] - maus.y, d2 = dx * dx + dy * dy;
-        if (d2 < 9000) { const f = (9000 - d2) / 9000 * 3.2; vel[j] += dx * f / 60; vel[j + 1] += dy * f / 60; }
+        if (d2 < 9000) { const f = (9000 - d2) / 9000 * 1.6; vel[j] += dx * f / 60; vel[j + 1] += dy * f / 60; }
         vel[j] += (tx - px[j]) * .06; vel[j + 1] += (ty - px[j + 1]) * .06;
         vel[j] *= .78; vel[j + 1] *= .78; px[j] += vel[j]; px[j + 1] += vel[j + 1];
       }
-      const naheScan = scan > 0 ? Math.max(0, 1 - Math.abs(px[j + 1] - scan) / 26) : 0;
-      const a = (.35 + hell[i] * .65) * (p < 1 ? .4 + p * .6 : 1);
-      if (glow[i]) ctx.fillStyle = `rgba(80,230,255,${Math.min(1, a + .35)})`;
-      else ctx.fillStyle = `rgba(${170 + 85 * naheScan | 0},${205 + 50 * naheScan | 0},255,${Math.min(1, a * .85 + naheScan * .6)})`;
-      const s = (glow[i] ? 1.9 : 1.25 + hell[i] * .6) * (1 + naheScan * .8);
+      if (stufe[i] !== aktuelleStufe) { aktuelleStufe = stufe[i]; ctx.fillStyle = aktuelleStufe === STUFEN ? BLAU : FARBEN[aktuelleStufe]; }
+      const s = groesseP[i];
       ctx.fillRect(px[j] - s / 2, px[j + 1] - s / 2, s, s);
     }
-    ctx.globalCompositeOperation = 'source-over';
+    fertig = alleDa;
   };
-  const loop = t => { if (!sichtbar) return; male(t); if (!ruhig()) raf(loop); };
-  addEventListener('resize', () => { groesse(); male(performance.now()); });
+  const loop = t => {
+    if (!sichtbar) return;
+    if (!start) start = t;
+    /* nach dem Zusammensetzen genügen 30 Bilder pro Sekunde */
+    if (!fertig || t - letztes > 32) { male(t); letztes = t; }
+    if (!ruhig()) raf(loop);
+  };
+  addEventListener('resize', () => { groesse(); if (ruhig()) verteilen(); male(performance.now()); });
   const r = () => cv.getBoundingClientRect();
   if (fein.matches) {
     cv.parentElement.addEventListener('pointermove', e => { const b = r(); maus.x = e.clientX - b.left; maus.y = e.clientY - b.top; }, { passive: true });
@@ -241,27 +192,16 @@ async function holo(cv) {
   raf(loop);
 }
 
-/* Knöpfe, die leicht zum Zeiger gezogen werden */
-function magnet(btns) {
-  if (!fein.matches) return;
-  btns.forEach(b => {
-    b.addEventListener('pointermove', e => { if (ruhig()) return; const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .28}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-}
-
-/* ---------------------------------------------------------------- Showreel */
-function showreel() {
-  const st = D.querySelector('.nv-reel__stage'); if (!st) return;
-  const phones = [...st.querySelectorAll('.nv-phone')];
-  const vids = phones.map(p => p.querySelector('video')).filter(Boolean);
+/* ---------------------------------------------------------------- Clips: spielen, wenn sie zu sehen sind */
+function clips() {
+  const figs = [...D.querySelectorAll('.nv-phone')]; if (!figs.length) return;
+  const vids = figs.map(p => p.querySelector('video')).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target; if (v.dataset.nvUser === 'pause') return;
     if (e.isIntersecting && !ruhig()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-  }), { threshold: .35 });
+  }), { threshold: .4 });
   vids.forEach(v => io.observe(v));
-  phones.forEach(p => {
+  figs.forEach(p => {
     const v = p.querySelector('video'), b = p.querySelector('.nv-phone__pause'); if (!v || !b) return;
     const zeig = () => { const lauf = !v.paused; b.setAttribute('aria-label', lauf ? 'Video anhalten' : 'Video abspielen');
       b.innerHTML = lauf ? '<svg viewBox="0 0 14 14" aria-hidden="true" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>'
@@ -270,106 +210,12 @@ function showreel() {
     b.addEventListener('click', () => { if (v.paused) { v.dataset.nvUser = ''; v.play().catch(() => {}); } else { v.dataset.nvUser = 'pause'; v.pause(); } });
   });
   D.addEventListener('nv:a11y', () => { if (ruhig()) vids.forEach(v => v.pause()); });
-  const breit = matchMedia('(min-width: 768px)');
-  const tick = () => {
-    if (!breit.matches) return;
-    const r = st.getBoundingClientRect(), p = clamp(1 - (r.top + r.height * .5 - innerHeight * .5) / (innerHeight * .9), 0, 1);
-    const k = ruhig() ? 1 : p;
-    phones.forEach((ph, i) => { if (i === 1) return; const s = i === 0 ? 1 : -1;
-      ph.style.setProperty('--ry', `${s * 18 * (1 - k)}deg`); ph.style.setProperty('--rz', `${-s * 4 * (1 - k)}deg`); ph.style.setProperty('--ty', `${40 * (1 - k)}px`); });
-  };
-  addEventListener('scroll', () => raf(tick), { passive: true }); tick();
-}
-
-/* ---------------------------------------------------------------- Anlässe: das Foto folgt dem Zeiger */
-function anlaesse() {
-  const f = D.querySelector('.nv-follow'); const liste = D.querySelector('.nv-uses'); if (!f || !liste || !fein.matches) return;
-  liste.querySelectorAll('.nv-use__thumb img').forEach(t => { const b = D.createElement('img'); b.src = t.currentSrc || t.src; b.alt = ''; b.decoding = 'async'; f.append(b); });
-  const bilder = [...f.querySelectorAll('img')]; let x = 0, y = 0, cx = 0, cy = 0, laeuft = false;
-  const loop = () => { cx += (x - cx) * .14; cy += (y - cy) * .14; f.style.transform = `translate3d(${cx - 150}px, ${cy - 190}px, 0) rotate(${(x - cx) * .04}deg)`;
-    if (laeuft) raf(loop); };
-  liste.querySelectorAll('.nv-use').forEach((a, i) => {
-    a.addEventListener('pointerenter', () => { if (ruhig()) return; f.classList.add('is-on'); bilder.forEach((b, k) => b.classList.toggle('is-on', k === i)); if (!laeuft) { laeuft = true; raf(loop); } });
-    a.addEventListener('pointerleave', () => { f.classList.remove('is-on'); laeuft = false; });
-  });
-  liste.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
-}
-
-/* ---------------------------------------------------------------- Galerie: horizontal, angeheftet */
-function galerie() {
-  const g = D.querySelector('.nv-gallery'); if (!g) return;
-  const track = g.querySelector('.nv-gallery__track'), bar = g.querySelector('.nv-gallery__bar');
-  const shots = [...g.querySelectorAll('.nv-shot')];
-  let weg = 0, statisch = true;
-  const setup = () => {
-    statisch = innerWidth < 900 || ruhig();
-    g.classList.toggle('is-static', statisch);
-    if (statisch) { g.style.height = ''; track.style.transform = ''; shots.forEach(s => s.querySelector('img')?.style.removeProperty('--px')); return; }
-    weg = Math.max(0, track.scrollWidth - innerWidth + Math.max(24, (innerWidth - 1240) / 2));
-    g.style.height = `${weg + innerHeight}px`; tick();
-  };
-  const tick = () => {
-    if (statisch) return;
-    const r = g.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, g.offsetHeight - innerHeight), 0, 1);
-    track.style.transform = `translate3d(${-p * weg}px, 0, 0)`;
-    bar?.style.setProperty('--p', p);
-    shots.forEach(s => { const b = s.getBoundingClientRect(); const m = (b.left + b.width / 2 - innerWidth / 2) / innerWidth;
-      s.querySelector('img')?.style.setProperty('--px', `${m * -60}px`); });
-  };
-  addEventListener('scroll', () => raf(tick), { passive: true });
-  addEventListener('resize', setup); D.addEventListener('nv:a11y', setup);
-  addEventListener('load', setup); setup();
-}
-
-/* ---------------------------------------------------------------- Ablauf: Linie füllt sich */
-function ablauf() {
-  const s = D.querySelector('.nv-steps'); if (!s) return;
-  const line = s.querySelector('.nv-steps__line'), steps = [...s.querySelectorAll('.nv-step')];
-  const tick = () => {
-    const r = s.getBoundingClientRect(), p = ruhig() ? 1 : clamp((innerHeight * .75 - r.top) / (r.height + innerHeight * .25), 0, 1);
-    line?.style.setProperty('--p', p);
-    steps.forEach((st, i) => st.classList.toggle('is-lit', p >= (i + .3) / steps.length));
-  };
-  addEventListener('scroll', () => raf(tick), { passive: true }); D.addEventListener('nv:a11y', tick); tick();
-}
-
-/* ---------------------------------------------------------------- Satz, der sich füllt */
-function satz() {
-  D.querySelectorAll('.nv-statement').forEach(el => {
-    const worte = [];
-    const walk = (n, hl) => [...n.childNodes].forEach(c => {
-      if (c.nodeType === 3) {
-        const frag = D.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { frag.append(t); return; }
-          const s = D.createElement('span'); s.className = 'nv-w' + (hl ? ' nv-w--hl' : ''); s.textContent = t; worte.push(s); frag.append(s); });
-        c.replaceWith(frag);
-      } else if (c.nodeType === 1) walk(c, hl || c.tagName === 'EM');
-    });
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    walk(el, false);
-    [...el.children].forEach(c => c.setAttribute('aria-hidden', 'true'));
-    const tick = () => { const r = el.getBoundingClientRect(), p = ruhig() ? 1 : clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .35), 0, 1);
-      const n = Math.round(p * worte.length); worte.forEach((w, i) => w.classList.toggle('is-lit', i < n)); };
-    addEventListener('scroll', () => raf(tick), { passive: true }); D.addEventListener('nv:a11y', tick); tick();
-  });
-}
-
-/* ---------------------------------------------------------------- Karten: Licht folgt dem Zeiger, leichte Neigung */
-function karten() {
-  if (!fein.matches) return;
-  D.querySelectorAll('.nv-price, .nv-case').forEach(k => {
-    k.addEventListener('pointermove', e => {
-      const r = k.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      k.style.setProperty('--mx', `${x}px`); k.style.setProperty('--my', `${y}px`);
-      if (k.matches('.nv-case') && !ruhig()) { k.style.setProperty('--ry', `${(x / r.width - .5) * 8}deg`); k.style.setProperty('--rx', `${(.5 - y / r.height) * 8}deg`); }
-    });
-    k.addEventListener('pointerleave', () => { k.style.setProperty('--rx', '0deg'); k.style.setProperty('--ry', '0deg'); });
-  });
 }
 
 /* ---------------------------------------------------------------- Start */
 function los() {
   clearTimeout(window.__nvSafe);
-  anwenden(lies()); panel(); kopf(); hero(); einblenden(); zaehler(); showreel(); anlaesse(); galerie(); ablauf(); satz(); karten();
+  anwenden(lies());
+  panel(); kopf(); einblenden(); hero(); clips();
 }
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', los); else los();
