@@ -167,7 +167,7 @@ def rechner_html():
           <div class="field field--full"><label for="r-stadt">Stadt der Veranstaltung</label><select id="r-stadt"><option value="">Stadt wählen</option>{opt_stadt}<option value="andere">Andere Stadt</option></select></div>
         </div>
         <div class="rechner__schnell" role="group" aria-labelledby="r-schnell-h"><p class="t-label" id="r-schnell-h">Schnellwahl</p>{knoepfe}</div>
-        <p class="t-small rechner__klein">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt zählt ab der deutsch-polnischen Grenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück, über {ERSATZ["{{anfahrt.schwelle}}"]} eine Fahrt und {ERSATZ["{{anfahrt.nacht}}"]} Übernachtung pro Tag.</p>
+        <p class="t-small rechner__klein">Richtpreis ohne Umsatzsteuer, mit Operator, Branding und Haftpflichtversicherung. Die Anfahrt zählt ab der deutschen Ostgrenze: {ERSATZ["{{anfahrt.satz}}"]} pro Kilometer hin und zurück, über {ERSATZ["{{anfahrt.schwelle}}"]} eine Fahrt und {ERSATZ["{{anfahrt.nacht}}"]} Übernachtung pro Tag.</p>
       </div>
       <div class="rechner__rechts span-6 start-7">
       <div class="panel rechner__ergebnis" aria-live="polite">
@@ -239,6 +239,16 @@ CHEV = ('<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.
 HAUPTAKTION = "Termin anfragen"
 
 
+def logo_html(uid):
+    """Wortmarke mit Stern: Nova in Weiß, Robots im Verlauf des Visierlichts."""
+    return (f'<a class="nav__logo" href="/" aria-label="{BRAND}, zur Startseite">'
+            f'<svg class="nv-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="{uid}" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#45e3ff"/><stop offset=".55" stop-color="#8b6bff"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs>'
+            f'<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#{uid})" stroke-width="1.4" opacity=".55"/>'
+            f'<path d="M16 3.5c.9 6.4 2.7 9.9 12.5 12.5C18.7 18.6 16.9 22.1 16 28.5 15.1 22.1 13.3 18.6 3.5 16 13.3 13.4 15.1 9.9 16 3.5z" fill="url(#{uid})"/></svg>'
+            '<span>Nova<b>Robots</b></span></a>')
+
+
 def nav_html(aktiv):
     teile = []
     for key, wort, url, menu in NAV:
@@ -258,7 +268,7 @@ def nav_html(aktiv):
     return f'''<header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-    <a class="nav__logo" href="/">{BRAND}</a>
+    {logo_html("nv-g-kopf")}
     <nav class="nav__links" aria-label="Hauptmenü">
       {"".join(teile)}
     </nav>
@@ -309,6 +319,9 @@ def anfrage_html(meta):
   </section>'''
 
 
+ENDLOS = "".join(f"<span>{t}</span>" for t in ["Roboter buchen", "✦", "Termin sichern", "✦", "Gäste begeistern", "✦"])
+
+
 def schluss_html(meta):
     s = meta["schluss"]
     bild = bild_tag({"name": s["bild"], "alt": s["alt"], "subject": s.get("subject", s["alt"]),
@@ -319,6 +332,7 @@ def schluss_html(meta):
         for t, links in FUSS_SPALTEN)
     return f'''<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
+    <div class="nv-endless" aria-hidden="true"><div class="nv-endless__track">{ENDLOS}{ENDLOS}</div></div>
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div><h2 id="close-h">{s["h2"]}</h2><p class="t-lead">{s["zeile"]}</p></div>
@@ -329,7 +343,7 @@ def schluss_html(meta):
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="/">{BRAND}</a>
+          {logo_html("nv-g-fuss")}
           <p class="footer__lede">Humanoide Roboter mit Operator für Veranstaltungen in Deutschland.</p>
         </div>
         {spalten}
@@ -418,9 +432,13 @@ def ersetze_videos(text):
             return ""
         BENUTZT["video"].add(name)
         w, h = bildmasse(poster)
+        stumm = "muted" in attrs
+        for k in ("muted", "loop", "playsinline", "controls", "preload"):
+            attrs.pop(k, None)
         extra = " ".join(f'{k}="{v}"' if v != "" else k for k, v in attrs.items())
+        steuer = "muted loop playsinline" if stumm else "controls playsinline"
         return (f'<video src="/assets/video/{name}.mp4" poster="/assets/video/{name}.webp" width="{w}" height="{h}" '
-                f'controls playsinline preload="none" {extra}></video>')
+                f'{steuer} preload="none" {extra}></video>')
     return re.sub(r"<video\s+([^>]*data-video=\"[^\"]+\"[^>]*)></video>", f, text)
 
 
@@ -564,10 +582,10 @@ def kopf(meta, url, lastmod):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#dedad3">
+<meta name="theme-color" content="#05060a">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="preload" href="/assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
@@ -576,6 +594,8 @@ def kopf(meta, url, lastmod):
 <link rel="stylesheet" href="/assets/layout/layout.css">
 <link rel="stylesheet" href="/assets/icons/icon.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/nova.css">
+<script>(function(){{var h=document.documentElement;h.classList.add('nv-js');window.__nvSafe=setTimeout(function(){{h.classList.add('nv-safe')}},3500);try{{var s=JSON.parse(localStorage.getItem('nv-a11y')||'{{}}'),g={{'2':1.15,'3':1.3,'4':1.5}};if(g[s.groesse])h.style.setProperty('--nv-fs',g[s.groesse]);if(s.kontrast)h.dataset.nvKontrast=s.kontrast;if(s.motion)h.dataset.nvMotion=s.motion;if(s.links)h.dataset.nvLinks=s.links;if(s.schrift)h.dataset.nvSchrift=s.schrift;if(s.abstand)h.dataset.nvAbstand=s.abstand}}catch(e){{}}}})()</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {mo}
 <script type="application/ld+json">
@@ -628,6 +648,9 @@ def baue():
     shutil.copytree(ROOT / "fonts", OUT / "assets" / "fonts")
     shutil.copy2(MEDIEN / "logo.png", OUT / "assets" / "logo.png")
     shutil.copy2(ROOT / "site.css", OUT / "assets" / "site.css")
+    shutil.copy2(ROOT / "nova.css", OUT / "assets" / "nova.css")
+    shutil.copy2(ROOT / "nova.js", OUT / "assets" / "nova.js")
+    shutil.copytree(MEDIEN / "nova", OUT / "assets" / "nova")
     shutil.copy2(ROOT / "rechner.js", OUT / "assets" / "rechner.js")
     for f in STATISCH.iterdir():
         if f.is_file():
@@ -673,7 +696,7 @@ def baue():
         lastmod = stand[slug or "/"]["lastmod"]
 
         kommentar = ("<!-- type: service · deal: hero split, nav nav-centre, close close-photo, footer footer-dark, "
-                     "rhythm space, buttons tonal, mark wordmark, palette putty-black-teal, type newsreader · "
+                     "look nova-dark 2026-12 (nova.css, nova.js), type unbounded + hanken grotesk · "
                      f"moments: {', '.join(meta.get('momente', [])) or 'none'} -->")
         _h1 = re.search(r"<h1[^>]*>(.*?)</h1>", inhalt, re.S)
         meta["h1"] = _h1.group(1) if _h1 else ""
@@ -685,7 +708,8 @@ def baue():
                       ('\n<script src="/assets/rechner.js" defer></script>' if 'id="rechner"' in koerper else '') +
                       '\n<script type="module" src="/assets/system.js"></script>\n'
                       '<script type="module" src="/assets/motion/motion.js"></script>\n'
-                      '<script type="module" src="/assets/layout/layout.js"></script>\n</body>\n</html>\n')
+                      '<script type="module" src="/assets/layout/layout.js"></script>\n'
+                      '<script type="module" src="/assets/nova.js"></script>\n</body>\n</html>\n')
         if slug == "404":
             ziel = OUT / "404.html"
         else:
