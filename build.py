@@ -642,6 +642,22 @@ def lies_seite(pfad):
     return meta, m.group(2)
 
 
+def versionieren():
+    """Hängt an CSS und JS einen Inhalts-Fingerabdruck (?v=…): Browser laden nach jeder Änderung die neue Datei,
+    obwohl der Server diese Dateien eine Woche zwischenspeichern lässt."""
+    marken = {}
+    for name in ("system.css", "site.css", "nova.css", "nova.js", "system.js", "rechner.js"):
+        f = OUT / "assets" / name
+        if f.exists():
+            marken[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+    for seite in OUT.rglob("*.html"):
+        t = seite.read_text(encoding="utf-8")
+        n = re.sub(r'(["\'])/assets/(system\.css|site\.css|nova\.css|nova\.js|system\.js|rechner\.js)\1',
+                   lambda m: f'{m.group(1)}/assets/{m.group(2)}?v={marken.get(m.group(2), "1")}{m.group(1)}', t)
+        if n != t:
+            seite.write_text(n, encoding="utf-8")
+
+
 def baue():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -779,6 +795,7 @@ def baue():
         + eintraege + "</urlset>\n", encoding="utf-8")
 
     pruefe_rechner()
+    versionieren()
     print(f"{len(seiten)} Seiten gebaut.")
     for w in WARNUNGEN:
         print("WARNUNG:", w)
