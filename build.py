@@ -223,7 +223,7 @@ NAV = [
 FUSS_SPALTEN = [
     ("Anlässe", [(t, u) for t, u, _ in NAV[0][3]]),
     ("Roboter", [("Unitree G1 mieten", "/unitree-g1-mieten/"), ("Preise", "/preise/"), ("Ablauf und Technik", "/ablauf/")]),
-    ("Unternehmen", [("Referenzen", "/referenzen/"), ("Über uns", "/ueber-uns/"), ("Magazin", "/magazin/"), ("Kontakt", "/kontakt/")]),
+    ("Unternehmen", [("Referenzen", "/referenzen/"), ("Über uns", "/ueber-uns/"), ("Magazin", "/magazin/"), ("Partnerprogramm", "/partner/"), ("Kontakt", "/kontakt/")]),
 ]
 
 PFEIL = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
@@ -342,7 +342,7 @@ def schluss_html(meta):
   <div class="wrap">
     <div class="nv-close__cta">
       <div><h2 id="close-h">{s["h2"]}</h2><p>{s["zeile"]}</p></div>
-      <a class="btn btn--primary" href="#anfrage">{HAUPTAKTION}<svg class="nv-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn--primary" href="{s.get("ziel", "#anfrage")}">{s.get("aktion", HAUPTAKTION)}<svg class="nv-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     </div>
     <div class="nv-close__media">{bild}</div>
   </div>
