@@ -116,13 +116,10 @@ def faq_html(d):
     </div>
     <div class="faq">''']
     for q, a in d['faq']:
-        w.append(f'''      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          <span>{q}</span>
-          <span class="faq-q__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-a" hidden><p>{a}</p></div>
-      </div>''')
+        w.append(f'''      <details class="faq-item">
+        <summary class="faq-q"><span>{q}</span><span class="faq-q__icon" aria-hidden="true">+</span></summary>
+        <div class="faq-a"><p>{a}</p></div>
+      </details>''')
     w.append('    </div>\n  </section>\n')
     return '\n'.join(w)
 

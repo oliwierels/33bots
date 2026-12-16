@@ -268,15 +268,15 @@ ARTICLES = [
       <span class="article-num">Scena i ceremonie</span>
       <h2>Na scenie i w ceremoniale</h2>
       <p><strong>1. Robot wręcza nagrody na gali.</strong> Statuetka podana przez humanoida to moment, który każdy laureat zapamięta — a fotograf ma gotowy kadr wieczoru. Więcej: <a href="robot-na-gale.html" {L}>robot na galę</a>.</p>
-      <p><strong>2. Robot-prelegent z sesją Q&A.</strong> Wystąpienie robota z pytaniami z sali dzięki AI to slot, na który nikt się nie spóźnia. Zobacz: <a href="robot-prelegent.html" {L}>robot prelegent</a>.</p>
+      <p><strong>2. Robot-prelegent z sesją Q&A.</strong> Wystąpienie robota z pytaniami z sali dzięki AI to slot, na który nikt się nie spóźnia. Zobacz: <a href="robot-konferansjer.html" {L}>robot prelegent</a>.</p>
       <p><strong>3. Duet z artystą.</strong> Wokalista, tancerz albo iluzjonista w duecie z maszyną — kontrast, który niesie cały występ. Piszemy o tym szerzej w artykule <a href="blog-robot-i-artysta-na-scenie.html" {L}>robot i artysta na scenie</a>.</p>
       <p><strong>4. Przecięcie wstęgi i ceremonia otwarcia.</strong> Robot współotwierający nowy sklep, biuro czy salon zamienia formalność w wydarzenie medialne. Szczegóły: <a href="robot-na-otwarcie.html" {L}>robot na otwarcie</a>.</p>
 
       <span class="article-num">Marketing</span>
       <h2>W marketingu i produkcji</h2>
       <p><strong>5. Robot odsłania produkt na premierze.</strong> To robot ściąga zasłonę i prezentuje nowość — dramaturgia premiery gotowa. Zobacz: <a href="robot-na-premiere-produktu.html" {L}>robot na premierę produktu</a>.</p>
-      <p><strong>6. Humanoid w teledysku.</strong> Choreografia zsynchronizowana z utworem i sceny z artystą — klip, który wyróżnia się w pierwszej sekundzie: <a href="robot-do-teledysku.html" {L}>robot do teledysku</a>.</p>
-      <p><strong>7. Sesja modowa lub kampania z robotem.</strong> Model, który utrzyma każdą pozę: <a href="robot-do-sesji-zdjeciowej.html" {L}>robot do sesji zdjęciowej</a>.</p>
+      <p><strong>6. Humanoid w teledysku.</strong> Choreografia zsynchronizowana z utworem i sceny z artystą — klip, który wyróżnia się w pierwszej sekundzie: <a href="robot-do-reklamy-i-filmu.html" {L}>robot do teledysku</a>.</p>
+      <p><strong>7. Sesja modowa lub kampania z robotem.</strong> Model, który utrzyma każdą pozę: <a href="robot-do-reklamy-i-filmu.html" {L}>robot do sesji zdjęciowej</a>.</p>
       <p><strong>8. Roadshow po miastach.</strong> Ten sam pokaz, ta sama ekipa, kolejne lokalizacje sieci — spójna kampania w całej Polsce: <a href="robot-na-roadshow.html" {L}>robot na roadshow</a>.</p>
 
       <span class="article-num">Prywatnie</span>
@@ -288,7 +288,7 @@ ARTICLES = [
 
       <span class="article-num">Zasada</span>
       <h2>Jedna zasada, która łączy wszystkie te pomysły</h2>
-      <p>Każdy z tych scenariuszy działa, bo robot robi coś <strong>dla ludzi i z ludźmi</strong> — wręcza, wita, opowiada, świętuje — a nie tylko „występuje”. Jeśli planujesz własny scenariusz, zacznij od pytania: jaki moment mojego wydarzenia chcę uczynić niezapomnianym? Robot jest odpowiedzią zaskakująco często. Pełny katalog gotowych scenariuszy znajdziesz na stronie <a href="atrakcje-na-event.html" {L}>atrakcje na event</a>.</p>""",
+      <p>Każdy z tych scenariuszy działa, bo robot robi coś <strong>dla ludzi i z ludźmi</strong> — wręcza, wita, opowiada, świętuje — a nie tylko „występuje”. Jeśli planujesz własny scenariusz, zacznij od pytania: jaki moment mojego wydarzenia chcę uczynić niezapomnianym? Robot jest odpowiedzią zaskakująco często. Pełny katalog gotowych scenariuszy znajdziesz na stronie <a href="wynajem-atrakcji-na-imprezy.html" {L}>atrakcje na event</a>.</p>""",
     "faqs": [
         ("Czy robot może wykonać nietypowy, autorski scenariusz?",
          "Tak — większość powyższych pomysłów powstała z nietypowych briefów klientów. Opisz swój pomysł, a powiemy, co jest wykonalne technicznie i jak to wyreżyserować. Gesty i sekwencje ćwiczymy przed wydarzeniem."),
@@ -334,7 +334,7 @@ ARTICLES = [
       <ul>
         <li><strong>Koncept i muzyka.</strong> Zaczynamy od utworu i dramaturgii: kto wchodzi pierwszy, gdzie jest moment kulminacji, jak kończymy. Choreografię robota synchronizujemy z wybranym materiałem muzycznym.</li>
         <li><strong>Próby.</strong> Artysta poznaje możliwości i ograniczenia robota, operator uczy się timingu artysty. Zwykle wystarczy jedna próba techniczna przed wydarzeniem — na scenie, na której odbędzie się występ.</li>
-        <li><strong>Światło i dźwięk.</strong> Współpracujemy z realizatorami wydarzenia: robot świetnie reaguje na kontrę i punktowe światło, a jego sylwetka w kontrze to jeden z najmocniejszych kadrów całego show. Wymogi spisujemy w riderze — takim samym, jak przy każdym <a href="robot-na-wystep-sceniczny.html" {L}>występie scenicznym robota</a>.</li>
+        <li><strong>Światło i dźwięk.</strong> Współpracujemy z realizatorami wydarzenia: robot świetnie reaguje na kontrę i punktowe światło, a jego sylwetka w kontrze to jeden z najmocniejszych kadrów całego show. Wymogi spisujemy w riderze — takim samym, jak przy każdym <a href="robot-tancerz.html" {L}>występie scenicznym robota</a>.</li>
         <li><strong>Bezpieczeństwo.</strong> Sceny kontaktowe (podanie ręki, wspólny ukłon, przejścia obok siebie) planujemy co do gestu; operator prowadzi robota przez cały występ.</li>
       </ul>
 

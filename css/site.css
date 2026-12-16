@@ -388,6 +388,11 @@ figure { margin: 0; }
 .faq__q[aria-expanded="true"] .faq__znak span + span { transform: rotate(0deg); }
 .faq__a { padding-bottom: var(--inset); }
 .faq__a[hidden] { display: none; }
+/* <details>/<summary>: odpowiedź jest w HTML i działa bez skryptu */
+summary.faq__q { list-style: none; }
+summary.faq__q::-webkit-details-marker { display: none; }
+summary.faq__q .faq__h { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+details[open] > .faq__q .faq__znak span + span { transform: rotate(0deg); }
 .faq__a p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-2); max-width: 64ch; }
 @media (max-width: 1023px) {
   .faq__glowa { grid-column: 1 / -1; margin-bottom: 48px; }

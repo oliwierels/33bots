@@ -371,10 +371,10 @@ class Strona:
 
     def faq(self):
         r = self.r
-        pozycje = '\n'.join(f'''      <div class="faq__item">
-        <h3 class="faq__h"><button class="faq__q" type="button" id="faq-{i}-q" aria-expanded="false" aria-controls="faq-{i}" data-faq="{e(q)}">{e(q)}<span class="faq__znak" aria-hidden="true"><span></span><span></span></span></button></h3>
-        <div class="faq__a" id="faq-{i}" role="region" aria-labelledby="faq-{i}-q" hidden><p>{e(a)}</p></div>
-      </div>''' for i, (q, a) in enumerate(r['faq'], 1))
+        pozycje = '\n'.join(f'''      <details class="faq__item" id="faq-{i}">
+        <summary class="faq__q" data-faq="{e(q)}"><h3 class="faq__h">{e(q)}</h3><span class="faq__znak" aria-hidden="true"><span></span><span></span></span></summary>
+        <div class="faq__a"><p>{e(a)}</p></div>
+      </details>''' for i, (q, a) in enumerate(r['faq'], 1))
         return f'''<!-- ══════════ 09 FAQ ══════════ -->
 <section id="faq" class="sec" aria-labelledby="faq-h">
   <div class="wrap grid12">

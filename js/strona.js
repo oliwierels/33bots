@@ -37,7 +37,7 @@
   }
 
   // Akordeon FAQ.
-  document.querySelectorAll('.faq__q').forEach((q) => q.addEventListener('click', () => {
+  document.querySelectorAll('button.faq__q').forEach((q) => q.addEventListener('click', () => {
     const otwarte = q.getAttribute('aria-expanded') === 'true';
     q.setAttribute('aria-expanded', String(!otwarte));
     document.getElementById(q.getAttribute('aria-controls')).hidden = otwarte;

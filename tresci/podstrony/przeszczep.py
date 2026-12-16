@@ -34,7 +34,7 @@ MENU = [('oferta-targi.html', 'Targi'), ('oferta-konferencje.html', 'Konferencje
         ('blog.html', 'Blog')]
 PANEL = [('oferta-targi.html', 'Targi'), ('oferta-konferencje.html', 'Konferencje i gale'),
          ('oferta-dni-otwarte.html', 'Dni otwarte i showroomy'), ('roboty-na-eventy-firmowe.html', 'Eventy firmowe'),
-         ('atrakcje-na-event.html', 'Wszystkie atrakcje'), ('realizacje-wideo.html', 'Realizacje'),
+         ('wynajem-atrakcji-na-imprezy.html', 'Wszystkie atrakcje'), ('realizacje-wideo.html', 'Realizacje'),
          ('blog.html', 'Blog'), ('wdrozenia.html', 'Zakup i wdrożenia')]
 
 

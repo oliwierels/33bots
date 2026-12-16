@@ -115,10 +115,10 @@ def zbuduj(plik_zrodla):
     faq_html = ''
     if pytania:
         elementy = '\n'.join(
-            f'''          <div class="faq__item">
-            <h3 class="faq__h"><button class="faq__q" type="button" id="faq-{n}-q" aria-expanded="false" aria-controls="faq-{n}" data-faq="{html.escape(bez_tagow(q))}">{q}<span class="faq__znak" aria-hidden="true"><span></span><span></span></span></button></h3>
-            <div class="faq__a" id="faq-{n}" role="region" aria-labelledby="faq-{n}-q" hidden><p>{a}</p></div>
-          </div>''' for n, (q, a) in enumerate(pytania, 1))
+            f'''          <details class="faq__item" id="faq-{n}">
+            <summary class="faq__q" data-faq="{html.escape(bez_tagow(q))}"><h3 class="faq__h">{q}</h3><span class="faq__znak" aria-hidden="true"><span></span><span></span></span></summary>
+            <div class="faq__a"><p>{a}</p></div>
+          </details>''' for n, (q, a) in enumerate(pytania, 1))
         faq_html = f'''
         <section class="art__faq" aria-labelledby="faq-h">
           <h2 class="h2" id="faq-h">Najczęstsze pytania</h2>

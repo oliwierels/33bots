@@ -28,8 +28,9 @@ Redirect 301 /oferta.html                         /wypozyczenie-robota.html
 
 # ── Cienki wpis bloga scalony z poradnikiem ───────────────────────────────────
 # „Atrakcja na event firmowy — robot vs inne opcje” (618 słów) wszedł jako
-# rozdział do poradnika „Atrakcje na imprezę firmową”.
-Redirect 301 /blog-atrakcja-na-event-firmowy.html /atrakcje-na-impreze-firmowa.html
+# rozdział do poradnika „Atrakcje na imprezę firmową”, a ten 16.12.2026 do
+# „Pomysły i atrakcje na imprezę firmową”. Kierujemy od razu na cel, bez łańcucha.
+Redirect 301 /blog-atrakcja-na-event-firmowy.html /pomysly-na-impreze-firmowa.html
 
 # Adresy z literówkami i bez .html, które Google pokazywał w Skuteczności (raport z 23.11.2026) — dotąd 404.
 Redirect 301 /blog-co-potrafi-robot-humanoidalny-unitree-g1/ /blog-co-potrafi-robot-humanoidalny.html
@@ -52,8 +53,8 @@ Redirect 301 /robot-humanoidalny-na-event.html       /
 Redirect 301 /robot-na-event-korporacyjny.html       /roboty-na-eventy-firmowe.html
 Redirect 301 /wynajem-robota-do-firmy.html           /roboty-na-eventy-firmowe.html
 Redirect 301 /robot-na-event-miejski.html            /robot-na-dni-miasta.html
-Redirect 301 /robot-na-event-outdoor.html            /blog-robot-na-event-plenerowy.html
-Redirect 301 /robot-na-event-edukacyjny.html         /robot-na-uczelnie.html
+Redirect 301 /robot-na-event-outdoor.html            /robot-na-piknik-firmowy.html
+Redirect 301 /robot-na-event-edukacyjny.html         /robot-na-rozpoczecie-roku-szkolnego.html
 Redirect 301 /robot-na-event-it.html                 /oferta-konferencje.html
 Redirect 301 /robot-na-event-startupowy.html         /oferta-konferencje.html
 Redirect 301 /robot-na-event-telekomunikacyjny.html  /oferta-konferencje.html
@@ -79,6 +80,43 @@ Redirect 301 /robot-na-event-turystyczny.html        /roboty-na-eventy-firmowe.h
 Redirect 301 /robot-na-event-gastronomiczny.html     /roboty-na-eventy-firmowe.html
 Redirect 301 /robot-na-event-vip.html                /roboty-na-eventy-firmowe.html
 Redirect 301 /robot-na-event-hybrydowy.html          /roboty-na-eventy-firmowe.html
+
+# ── Scalenie stron o tej samej intencji (16.12.2026) ─────────────────────────
+# Strony z jednego szablonu odpowiadały na to samo pytanie co strona docelowa,
+# a Google ich nie indeksował (GSC 11.12.2026: „zeskanowana/wykryta, niezindeksowana”).
+# Unikalne treści przeniesiono na strony docelowe. Linki wewnętrzne prowadzą prosto na cel.
+# Robot konferansjer: prezenter, prelegent i prowadzący to ta sama usługa
+Redirect 301 /robot-prezenter.html                             /robot-konferansjer.html
+Redirect 301 /robot-prelegent.html                             /robot-konferansjer.html
+Redirect 301 /robot-prowadzacy-event.html                      /robot-konferansjer.html
+Redirect 301 /blog-czy-robot-moze-prowadzic-event.html         /robot-konferansjer.html
+# Handel: centrum handlowe, sklepy i franczyza
+Redirect 301 /robot-do-centrum-handlowego.html                 /robot-do-galerii-handlowej.html
+Redirect 301 /robot-dla-sklepow.html                           /robot-do-galerii-handlowej.html
+Redirect 301 /robot-dla-franczyzy.html                         /robot-do-galerii-handlowej.html
+# Poradniki o atrakcjach
+Redirect 301 /nowoczesne-atrakcje-eventowe.html                /wynajem-atrakcji-na-imprezy.html
+Redirect 301 /atrakcje-na-event.html                           /wynajem-atrakcji-na-imprezy.html
+Redirect 301 /atrakcje-na-impreze-firmowa.html                 /pomysly-na-impreze-firmowa.html
+# Występy sceniczne i taniec
+Redirect 301 /show-robotow.html                                /robot-tancerz.html
+Redirect 301 /robot-na-wystep-sceniczny.html                   /robot-tancerz.html
+# Okazje firmowe
+Redirect 301 /robot-na-integracje-firmowa.html                 /robot-na-impreze-firmowa.html
+Redirect 301 /robot-na-szkolenie.html                          /roboty-na-eventy-firmowe.html
+Redirect 301 /robot-ai-na-wydarzenie.html                      /robot-na-event.html
+Redirect 301 /blog-robot-na-premiere-produktu.html             /robot-na-premiere-produktu.html
+# Plener, gale, edukacja, produkcje
+Redirect 301 /robot-na-garden-party.html                       /robot-na-piknik-firmowy.html
+Redirect 301 /blog-robot-na-event-plenerowy.html               /robot-na-piknik-firmowy.html
+Redirect 301 /robot-na-ceremonie.html                          /robot-na-gale.html
+Redirect 301 /robot-na-uczelnie.html                           /robot-na-rozpoczecie-roku-szkolnego.html
+Redirect 301 /robot-do-marketingu.html                         /robot-do-reklamy-i-filmu.html
+Redirect 301 /robot-do-sesji-zdjeciowej.html                   /robot-do-reklamy-i-filmu.html
+Redirect 301 /robot-do-teledysku.html                          /robot-do-reklamy-i-filmu.html
+# Wpisy bloga scalone ze stronami o tej samej intencji
+Redirect 301 /blog-roboty-humanoidalne-na-eventach-trendy.html /blog-robot-na-event-korporacyjny-przewodnik.html
+Redirect 301 /blog-robot-na-festyn-i-dni-gminy.html            /robot-na-dni-miasta.html
 
 # ── Pliki ukryte (zaczynające się kropką) ─────────────────────────────────────
 # Paczka wdrożeniowa zawiera np. .mcp.json (konfiguracja narzędzi analitycznych

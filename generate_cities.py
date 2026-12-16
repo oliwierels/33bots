@@ -588,27 +588,18 @@ def generate_html(city):
       <h2 class="section-title">Często zadawane<br />pytania — {name}</h2>
     </div>
     <div class="faq">
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          <span>{city['faq_q1']}</span>
-          <span class="faq-q__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-a" hidden><p>{city['faq_a1']}</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          <span>{city['faq_q2']}</span>
-          <span class="faq-q__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-a" hidden><p>{city['faq_a2']}</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          <span>Czy transport do {name} jest naprawdę bezpłatny?</span>
-          <span class="faq-q__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-a" hidden><p>Tak — darmowy transport to nasza obietnica dla każdego klienta w Polsce, w tym {loc}. Nie ma żadnych ukrytych kosztów dojazdu. Cena w wycenie jest ceną ostateczną.</p></div>
-      </div>
+      <details class="faq-item">
+        <summary class="faq-q"><span>{city['faq_q1']}</span><span class="faq-q__icon" aria-hidden="true">+</span></summary>
+        <div class="faq-a"><p>{city['faq_a1']}</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>{city['faq_q2']}</span><span class="faq-q__icon" aria-hidden="true">+</span></summary>
+        <div class="faq-a"><p>{city['faq_a2']}</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>Czy transport do {name} jest naprawdę bezpłatny?</span><span class="faq-q__icon" aria-hidden="true">+</span></summary>
+        <div class="faq-a"><p>Tak — darmowy transport to nasza obietnica dla każdego klienta w Polsce, w tym {loc}. Nie ma żadnych ukrytych kosztów dojazdu. Cena w wycenie jest ceną ostateczną.</p></div>
+      </details>
     </div>
   </section>
 

@@ -171,7 +171,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="oferta-targi.html">Targi</a>
             <a href="oferta-konferencje.html">Konferencje i Gale</a>
             <a href="oferta-dni-otwarte.html">Dni otwarte i showroomy</a>
-            <a href="atrakcje-na-event.html">Wszystkie atrakcje</a>
+            <a href="wynajem-atrakcji-na-imprezy.html">Wszystkie atrakcje</a>
           </div>
         </div>
         <a href="index.html#o-nas">O nas</a>
@@ -193,7 +193,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="oferta-targi.html" class="mobile-menu__sub">Targi</a>
     <a href="oferta-konferencje.html" class="mobile-menu__sub">Konferencje i Gale</a>
     <a href="oferta-dni-otwarte.html" class="mobile-menu__sub">Dni otwarte i showroomy</a>
-    <a href="atrakcje-na-event.html" class="mobile-menu__sub">Wszystkie atrakcje</a>
+    <a href="wynajem-atrakcji-na-imprezy.html" class="mobile-menu__sub">Wszystkie atrakcje</a>
     <a href="index.html#o-nas">O nas</a>
     <a href="index.html#eventy">Eventy</a>
     <a href="blog.html">Blog</a>
@@ -427,7 +427,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="footer__links">
         <a href="oferta.html">Usługi i oferta</a>
-        <a href="atrakcje-na-event.html">Atrakcje na event</a>
+        <a href="wynajem-atrakcji-na-imprezy.html">Atrakcje na event</a>
         <a href="realizacje-wideo.html">Realizacje</a>
         <a href="case-study-lexai.html">Case study</a>
         <a href="index.html#o-nas">O nas</a>
@@ -533,13 +533,10 @@ def render_faq_html(faqs):
     out = []
     for q, a in faqs:
         out.append(
-            '      <div class="faq-item">\n'
-            '        <button class="faq-q" aria-expanded="false">\n'
-            f'          <span>{q}</span>\n'
-            '          <span class="faq-q__icon" aria-hidden="true">+</span>\n'
-            '        </button>\n'
-            f'        <div class="faq-a" hidden><p>{a}</p></div>\n'
-            '      </div>'
+            '      <details class="faq-item">\n'
+            f'        <summary class="faq-q"><span>{q}</span><span class="faq-q__icon" aria-hidden="true">+</span></summary>\n'
+            f'        <div class="faq-a"><p>{a}</p></div>\n'
+            '      </details>'
         )
     return "\n".join(out)
 

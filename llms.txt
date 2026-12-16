@@ -33,7 +33,8 @@ Asystent AI może sam sprawdzić orientacyjną cenę i — po wyraźnej zgodzie 
 - [Robot na dni otwarte i showroomy](https://33bots.pl/oferta-dni-otwarte.html): pokazy technologii
 - [Robot na event i imprezę firmową](https://33bots.pl/robot-na-impreze.html): imprezy firmowe, integracje
 - [Robot na wesele](https://33bots.pl/robot-na-wesele.html): atrakcja weselna
-- [Atrakcje na event — 40 pomysłów na imprezę firmową, galę i piknik](https://33bots.pl/atrakcje-na-event.html): przewodnik po atrakcjach eventowych z cenami z publicznych cenników 2026, trzema gotowymi programami i miejscem robota wśród innych opcji
+- [Robot konferansjer — prowadzący, prezenter i prelegent](https://33bots.pl/robot-konferansjer.html): role robota na scenie, prowadzenie w duecie z człowiekiem, rozmowa na żywo w dowolnym języku
+- [Robot na komunię](https://33bots.pl/robot-na-komunie.html): przyjęcie w restauracji, domu albo ogrodzie, sezon od końca kwietnia do końca maja, 2 lub 4 godziny, ceny brutto dla rodzin
 
 ## Dowody i realizacje
 
@@ -43,20 +44,19 @@ Asystent AI może sam sprawdzić orientacyjną cenę i — po wyraźnej zgodzie 
 - [Case study Grupa Rekord na targach MSPO](https://33bots.pl/case-study-grupa-rekord-mspo.html): robot jako ambasador grupy spółek na targach obronnych w Kielcach
 - [Case study finał Eco Studio ELECTRO-SYSTEM](https://33bots.pl/case-study-eco-studio-electro-system.html): robot na scenie finału, tytuł Eko Partner 2026, relacja TVP2
 - [Case study Centrum Nauki Kopernik](https://33bots.pl/case-study-centrum-nauki-kopernik.html): wieczór dla dorosłych „O czym śnią roboty”
-- [Case study Ogród Dendrologiczny w Przelewicach](https://33bots.pl/case-study-ogrod-przelewice.html): Noc Bajek po zmroku
+- [Case study Ogród Dendrologiczny w Przelewicach](https://33bots.pl/case-study-ogrod-przelewice.html): Noc Bajek po zmroku; jak przygotować robota na wieczorne wydarzenie w parku
 - [Realizacje wideo](https://33bots.pl/realizacje-wideo.html): nagrania robota z eventów
 
 ## Przewodnik eventowy (atrakcje, pomysły, ceny — robot jako jedna z opcji)
 
-- [Atrakcje na imprezę firmową — 25 pomysłów i ceny 2026](https://33bots.pl/atrakcje-na-impreze-firmowa.html): sala i plener, budżet na 50, 100 i 200 osób, błędy organizatorów
-- [Pomysły na imprezę firmową — 30 scenariuszy od 20 do 500 osób](https://33bots.pl/pomysly-na-impreze-firmowa.html): motywy przewodnie, harmonogram wieczoru, checklista
+- [Pomysły i atrakcje na imprezę firmową — 30 scenariuszy, ceny](https://33bots.pl/pomysly-na-impreze-firmowa.html): scenariusze od 20 do 500 osób, 25 atrakcji z cenami 2026, budżet na 50, 100 i 200 osób, błędy, checklista
 - [Wigilia firmowa — pomysły, atrakcje, menu, organizacja](https://33bots.pl/wigilia-firmowa-pomysly.html): co to jest, kiedy, menu z cenami, zabawy, wersja online, podatki
 - [Integracja firmowa — co to jest, 30 pomysłów, koszty i VAT](https://33bots.pl/integracja-firmowa-pomysly.html): warsztaty, teren, gry, wyjazdy, agenda, przychód pracownika
 - [Pomysły na stoisko targowe: jak zatrzymać ludzi i zebrać kontakty](https://33bots.pl/pomysly-na-stoisko-targowe.html): układ stoiska, atrakcje, zbieranie kontaktów, RODO, praca po targach
-- [Atrakcje na studniówkę 2027: pomysły, ceny i terminy](https://33bots.pl/atrakcje-na-studniowke.html): terminy studniówek 2027, budżet na osobę, atrakcje z cenami, polonez, plan przygotowań
-- [Dzień Kobiet w firmie: pomysły, prezenty i podatek 2027](https://33bots.pl/dzien-kobiet-w-firmie.html): pomysły, prezenty, podatek i ZFŚS, budżet
+- [Atrakcje na studniówkę 2027: pomysły, ceny i terminy](https://33bots.pl/atrakcje-na-studniowke.html): terminy studniówek 2027, ferie zimowe 2027 według województw, budżet na osobę, atrakcje z cenami, polonez, plan przygotowań
+- [Dzień Kobiet w firmie: pomysły, prezenty i podatek 2027](https://33bots.pl/dzien-kobiet-w-firmie.html): piątek 5 marca czy poniedziałek 8 marca 2027, pomysły, prezenty, podatek i ZFŚS, zespoły zdalne, budżet
 - [Robot w szkole: rozpoczęcie roku i dni otwarte](https://33bots.pl/robot-na-rozpoczecie-roku-szkolnego.html): plan wydarzenia, zasady przy uczniach, cena
-- [Wynajem atrakcji na imprezy i eventy — co, za ile, od kogo](https://33bots.pl/wynajem-atrakcji-na-imprezy.html): cennik z publicznych ofert, co jest w cenie, umowa, checklista
+- [Atrakcje na event i imprezę — 40 pomysłów, ceny, wynajem](https://33bots.pl/wynajem-atrakcji-na-imprezy.html): 40 atrakcji z cenami z publicznych cenników 2026, trzy gotowe programy, co jest w cenie wynajmu, umowa, checklista
 - [Pokazy na event — ogień, lasery, drony, barman, robot](https://33bots.pl/pokazy-na-event.html): rodzaje pokazów, ceny, formalności i bezpieczeństwo
 - [Atrakcje na wesele — 30 pomysłów dla gości i ceny 2026](https://33bots.pl/atrakcje-na-wesele.html): atrakcje w tle, momenty wieczoru, tanie pomysły, harmonogram
 - [Zabawy weselne dla gości — 40 pomysłów ze smakiem i bez wodzireja](https://33bots.pl/zabawy-weselne.html): dla wszystkich, dla dzieci, na oczepiny, 20 pytań do pary młodej
@@ -65,9 +65,9 @@ Asystent AI może sam sprawdzić orientacyjną cenę i — po wyraźnej zgodzie 
 ## Poradnik dla organizatorów
 
 - [Atrakcje eventowe — robot humanoidalny i 9 innych opcji](https://33bots.pl/blog-atrakcje-eventowe.html): porównanie fotobudki, iluzjonisty, VR, kasyna, DJ-a i robota; kiedy robot wygrywa, a kiedy wybrać coś innego
-- [Robot humanoidalny na event korporacyjny — przewodnik dla firm](https://33bots.pl/blog-robot-na-event-korporacyjny-przewodnik.html): brief, scenariusz, branding, BHP, umowa i płatność
+- [Robot humanoidalny na event korporacyjny — przewodnik dla firm](https://33bots.pl/blog-robot-na-event-korporacyjny-przewodnik.html): brief, scenariusz, branding, BHP, umowa i płatność, trendy w robotach na eventach
 - [Robot na wydarzenie międzynarodowe](https://33bots.pl/blog-robot-na-event-miedzynarodowy.html): robot mówi w języku gości; przygotowanie i wyjazd za granicę
-- [Robot na festyn, dni gminy i piknik rodzinny](https://33bots.pl/blog-robot-na-festyn-i-dni-gminy.html): program, plener, formalności dla gmin i instytucji
+- [Robot na dni miasta, festyn i dni gminy](https://33bots.pl/robot-na-dni-miasta.html): program dla kilku pokoleń, plener, formalności dla gmin i instytucji
 - [9 lekcji z kilkudziesięciu eventów z robotem humanoidalnym](https://33bots.pl/blog-lekcje-z-eventow-z-robotem.html): rola, miejsce, publiczność, kadry, branding, plener, media, operator, czas
 
 ## Najczęstsze pytania

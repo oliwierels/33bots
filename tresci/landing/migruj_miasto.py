@@ -151,10 +151,10 @@ def migruj(adres):
         f'<span class="l-dowod__opis">{tekst(x).split("·")[0].strip()} →</span></a></li>' for h, x in dowody_a)
 
     faq_html = '\n'.join(
-        f'''      <div class="faq__item">
-        <h3 class="faq__h"><button class="faq__q" type="button" id="faq-{i}-q" aria-expanded="false" aria-controls="faq-{i}">{czysc(q)}<span class="faq__znak" aria-hidden="true"><span></span><span></span></span></button></h3>
-        <div class="faq__a" id="faq-{i}" role="region" aria-labelledby="faq-{i}-q" hidden>{czysc(a)}</div>
-      </div>''' for i, (q, a) in enumerate(faq_i, 1))
+        f'''      <details class="faq__item" id="faq-{i}">
+        <summary class="faq__q"><h3 class="faq__h">{czysc(q)}</h3><span class="faq__znak" aria-hidden="true"><span></span><span></span></span></summary>
+        <div class="faq__a">{czysc(a)}</div>
+      </details>''' for i, (q, a) in enumerate(faq_i, 1))
 
     linki = lambda lista: '\n'.join(f'      <li><a href="{h}">{czysc(x)}</a></li>' for h, x in lista)
     cta = onas_cta.group(2).replace('→', '<span aria-hidden="true">→</span>') if onas_cta else ''

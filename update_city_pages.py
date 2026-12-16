@@ -45,7 +45,7 @@ SCENARIOS = [
     ("robot-na-konferencje.html", "Konferencja"),
     ("robot-na-gale.html", "Gala"),
     ("robot-na-impreze-firmowa.html", "Impreza firmowa"),
-    ("robot-na-integracje-firmowa.html", "Integracja"),
+    ("robot-na-komunie.html", "Komunia"),
     ("robot-na-piknik-firmowy.html", "Piknik firmowy"),
     ("robot-na-wesele.html", "Wesele"),
     ("robot-na-urodziny.html", "Urodziny"),
@@ -54,7 +54,7 @@ SCENARIOS = [
     ("robot-na-targi-pracy.html", "Targi pracy"),
     ("robot-do-hotelu.html", "Hotel"),
     ("robot-do-galerii-handlowej.html", "Galeria handlowa"),
-    ("atrakcje-na-event.html", "Wszystkie scenariusze"),
+    ("wynajem-atrakcji-na-imprezy.html", "Wszystkie scenariusze"),
 ]
 
 CHIP_STYLE = ('padding:0.35rem 0.8rem; border:1px solid var(--border); border-radius:999px; '

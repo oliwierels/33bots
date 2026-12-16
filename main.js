@@ -60,7 +60,12 @@ document.querySelectorAll('.tile, .use-item, .process-step, .stat-item, .testimo
   .forEach(el => { el.classList.add('fade-up'); io.observe(el); });
 
 // ── FAQ ───────────────────────────────────────────────────────
-document.querySelectorAll('.faq-item').forEach(item => {
+// FAQ na <details>: przeglądarka sama rozwija odpowiedź, skrypt tylko zamyka
+// pozostałe pytania, żeby naraz było otwarte jedno.
+document.querySelectorAll('details.faq-item').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details.faq-item[open]').forEach(o => { if (o !== d) o.open = false; });
+}));
+document.querySelectorAll('div.faq-item').forEach(item => {
   const btn = item.querySelector('.faq-q');
   const panel = item.querySelector('.faq-a');
   // Na stronach case study .faq-item to statyczny blok pytanie–odpowiedź,
