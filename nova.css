@@ -575,7 +575,7 @@ a.tile:hover .tile__name { color: var(--accent); }
 .nv-foot__legal a { text-decoration: underline; text-underline-offset: .2em; }
 .nv-foot__legal a:hover { color: #fff; }
 @media (min-width: 640px) { .nv-foot__grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .nv-foot__grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; } }
+@media (min-width: 1000px) { .nv-foot__grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; } }
 
 /* ------------------------------------------------------------------ 13. Barrierefreiheit */
 .nv-a11y { position: fixed; z-index: 80; top: calc(var(--kopf) + 8px); right: var(--gut); width: min(380px, calc(100vw - 2 * var(--gut)));

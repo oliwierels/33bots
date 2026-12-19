@@ -44,7 +44,7 @@
     if (bekannt) z.push(zeile('Anfahrt, ' + s + ' km', eur(r.reise)));
     zeilen.replaceChildren.apply(zeilen, z);
     summe.textContent = 'ab ' + eur(r.summe);
-    hinweis.textContent = s === '' ? 'Wählen Sie eine Stadt, damit die Anfahrt dazukommt.' : s === 'andere' ? 'Für diese Stadt berechnen wir die Anfahrt im Angebot. Der Betrag enthält sie noch nicht.' : '';
+    hinweis.textContent = s === '' ? 'Wählen Sie eine Stadt, um die Anfahrt einzurechnen.' : s === 'andere' ? 'Die Anfahrt zu Ihrem Veranstaltungsort berechnen wir im Angebot. Im angezeigten Betrag ist sie noch nicht enthalten.' : '';
     var name = stadt.options[stadt.selectedIndex].text;
     text = 'Richtpreis aus dem Preisrechner: ' + n + (n === 1 ? ' Tag' : ' Tage') + ', ' + h + ' Stunden pro Tag, ' + (bekannt ? name : 'Stadt noch offen') + ', ab ' + eur(r.summe) + ' netto.';
   }

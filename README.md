@@ -1,7 +1,7 @@
 # novarobots.de
 
 Statyczna strona NovaRobots: wynajem humanoidalnego robota Unitree G1 z operatorem na eventy w Niemczech.
-Strona ma 19 adresów, w tym 15 indeksowanych i 4 z noindex. Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd v3 (grudzień 2026, „techniczny edytorial”, na wzór robonova.pl): papier i tusz, wąska czcionka Big Shoulders w wersalikach, linie włosowe, kanciaste formy, jeden akcent (ultramaryna). Na stronie głównej robot jako „duch” 3D z otwartych danych Unitree (`medien/nova`, licencja BSD-3 w Impressum).
+Strona ma 22 adresy, w tym 18 indeksowanych i 4 z noindex. Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd v3 (grudzień 2026, „techniczny edytorial”, na wzór robonova.pl): papier i tusz, wąska czcionka Big Shoulders w wersalikach, linie włosowe, kanciaste formy, jeden akcent (ultramaryna). Na stronie głównej robot jako „duch” 3D z otwartych danych Unitree (`medien/nova`, licencja BSD-3 w Impressum).
 
 ## Struktura
 
@@ -19,6 +19,7 @@ Strona ma 19 adresów, w tym 15 indeksowanych i 4 z noindex. Każdy tekst jest n
 | `site/` | **Gotowa strona do wgrania na serwer** (wynik `python3 build.py`). |
 | `lastmod.json` | Data zmiany każdej strony. Zmienia się tylko wtedy, gdy zmieni się treść. |
 | `werkzeuge/` | Skrypty: ikony i testy wszystkich podstron. |
+| `entwuerfe/` | Strony gotowe, ale wstrzymane (nie trafiają do `site/`). `33-roboter-mieten-dresden.html` czeka na decyzję o zdjęciach z Dresdner Schlössernacht: na koszulce robota widać napis „robotollern”. Żeby ją opublikować, przenieś plik do `seiten/` i dopisz Dresden w `FUSS_SPALTEN` w `build.py`. |
 
 Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). Ostrzeżenia (długość title i description, duplikaty, brakujące zdjęcia, pozostawione placeholdery) wypisuje na końcu.
 
@@ -35,6 +36,7 @@ Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). O
 | `/roboter-hochzeit/` | roboter hochzeit mieten |
 | `/roboter-moderator/` | roboter moderator, konferenz, gala |
 | `/roboter-show/` | roboter show |
+| `/roboter-mieten-berlin/`, `/roboter-mieten-muenchen/`, `/roboter-mieten-frankfurt/` | roboter mieten + miasto; targi danego miasta (daty potwierdzone u organizatorów, stan 12.2026), lokalne zasady targów, ceny z dojazdem |
 | `/referenzen/`, `/ablauf/`, `/ueber-uns/`, `/kontakt/` | zaufanie, planowanie, kontakt |
 | `/magazin/` + 2 artykuły | unitree g1, humanoider roboter kaufen |
 | `/impressum/`, `/datenschutz/`, `/404.html` | noindex |

@@ -27,8 +27,8 @@ function panel() {
     opts.map(([v, t, aria]) => `<button type="button" data-v="${v}" aria-pressed="false"${aria ? ` aria-label="${aria}"` : ''}>${t}</button>`).join('') + '</div></fieldset>';
   const tog = (name, an, label) => `<button type="button" class="nv-toggle" data-k="${name}" data-an="${an}" aria-pressed="false">${label}</button>`;
   box.innerHTML = `<button type="button" class="nv-a11y__close" aria-label="Schließen"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8"/></svg></button>
-    <h2 id="nv-a11y-h">Barrierefreiheit</h2><p>Passen Sie die Seite an. Die Einstellung bleibt auf diesem Gerät gespeichert.</p>
-    ${seg('groesse', 'Schriftgröße', [['1', 'A', 'Normale Schrift'], ['2', 'A+', 'Größere Schrift'], ['3', 'A++', 'Große Schrift'], ['4', 'A+++', 'Sehr große Schrift']])}
+    <h2 id="nv-a11y-h">Barrierefreiheit</h2><p>Passen Sie die Seite an. Ihre Einstellungen bleiben auf diesem Gerät gespeichert.</p>
+    ${seg('groesse', 'Schriftgröße', [['1', 'A', 'Normale Schrift'], ['2', 'A+', 'Etwas größere Schrift'], ['3', 'A++', 'Große Schrift'], ['4', 'A+++', 'Sehr große Schrift']])}
     ${seg('kontrast', 'Kontrast', [['', 'Standard'], ['hoch', 'Hoher Kontrast']])}
     <fieldset><legend>Lesen und Bewegung</legend><div class="nv-toggles">
       ${tog('motion', 'aus', 'Animationen und Videos anhalten')}

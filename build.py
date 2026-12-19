@@ -153,7 +153,7 @@ def rechner_html():
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="rechner-h">Preisrechner mit Anfahrt</h2>
-          <p>Wählen Sie Tage, Dauer und Stadt. Der Rechner zeigt sofort einen Richtpreis, netto.</p>
+          <p>Wählen Sie Tage, Dauer und Stadt. Der Rechner zeigt sofort einen Richtpreis (netto).</p>
         </div>
         <div class="form rechner" role="group" aria-label="Angaben für den Richtpreis">
           <div class="field"><label for="r-tage">Tage</label><select id="r-tage">{opt_tage}</select></div>
@@ -168,7 +168,7 @@ def rechner_html():
         <p class="t-label">Richtpreis</p>
         <p class="rechner__summe" id="r-summe">ab {euro(start["summe"])}</p>
         <ul class="rows rows--spec" id="r-zeilen"><li><span class="rows__name">Auftritt, 8 Stunden</span><span class="rows__value">{euro(start["auftritt"])}</span></li></ul>
-        <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, damit die Anfahrt dazukommt.</p>
+        <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, um die Anfahrt einzurechnen.</p>
         <p><a class="btn btn--secondary" href="#anfrage" id="r-uebernehmen">Preis in die Anfrage übernehmen</a></p>
       </div>
       <figure class="rechner-photo"><img data-img="messe-mspo-rekord-gruppe" alt="Nahaufnahme des Unitree G1 mit Brustplatte in einer abgedunkelten Messehalle" data-subject="der Unitree G1 aus der Nähe" sizes="(min-width: 1024px) 640px, (max-width: 639px) 600px, 100vw" style="--pos: 50% 22%"></figure>
@@ -211,7 +211,7 @@ NAV = [
         ("Firmenfeier", "/roboter-firmenfeier/", "Sommerfest, Jubiläum, Teamtag"),
         ("Weihnachtsfeier", "/roboter-weihnachtsfeier/", "Empfang, Bühne, Tanzfläche"),
         ("Konferenz und Gala", "/roboter-moderator/", "Ansagen und Siegerverkündung"),
-        ("Hochzeit", "/roboter-hochzeit/", "Empfang, Fotos, erster Tanz"),
+        ("Hochzeit", "/roboter-hochzeit/", "Empfang, Fotos, Tanzfläche"),
         ("Roboter-Show", "/roboter-show/", "Choreografie auf der Bühne"),
     ]),
     ("g1", "Unitree G1", "/unitree-g1-mieten/", None),
@@ -223,6 +223,7 @@ NAV = [
 FUSS_SPALTEN = [
     ("Anlässe", [(t, u) for t, u, _ in NAV[0][3]]),
     ("Roboter", [("Unitree G1 mieten", "/unitree-g1-mieten/"), ("Preise", "/preise/"), ("Ablauf und Technik", "/ablauf/")]),
+    ("Städte", [("Berlin", "/roboter-mieten-berlin/"), ("München", "/roboter-mieten-muenchen/"), ("Frankfurt am Main", "/roboter-mieten-frankfurt/")]),
     ("Unternehmen", [("Referenzen", "/referenzen/"), ("Über uns", "/ueber-uns/"), ("Magazin", "/magazin/"), ("Partnerprogramm", "/partner/"), ("Kontakt", "/kontakt/")]),
 ]
 
@@ -299,9 +300,9 @@ def anfrage_html(meta):
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="anfrage-h">Angebot für Ihren Veranstaltungstag</h2>
-          <p>Schreiben Sie uns Datum und Ort. Das Angebot mit Gesamtpreis kommt {CFG["antwort"]}, ohne Anzahlung.</p>
+          <p>Schreiben Sie uns Datum und Ort. Das Angebot mit Gesamtpreis erhalten Sie {CFG["antwort"]}. Eine Anzahlung verlangen wir nicht.</p>
         </div>
-        <form class="form" action="mailto:{CFG["email"]}" method="post" enctype="text/plain" data-endpoint="{CFG["form_endpoint"]}" data-sent="Ihre Terminanfrage ist angekommen. Wir antworten {CFG["antwort"]}." data-fix="Bitte prüfen Sie die markierten Felder ({{n}})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Angaben sind noch da, bitte versuchen Sie es erneut oder schreiben Sie an {CFG["email"]}." novalidate>
+        <form class="form" action="mailto:{CFG["email"]}" method="post" enctype="text/plain" data-endpoint="{CFG["form_endpoint"]}" data-sent="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir antworten {CFG["antwort"]}." data-fix="Bitte prüfen Sie die markierten Felder ({{n}})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder schreiben Sie an {CFG["email"]}." novalidate>
           <input type="hidden" name="_subject" value="Terminanfrage novarobots.de">
           <input type="hidden" name="seite" value="{seite}">
           <div class="field"><label for="f-name">Name</label>
@@ -312,7 +313,7 @@ def anfrage_html(meta):
             <p class="field__error" id="f-email-err" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.</p></div>
           <div class="field"><label for="f-datum">Datum</label>
             <input id="f-datum" name="datum" type="text" autocomplete="off" required aria-describedby="f-datum-err">
-            <p class="field__error" id="f-datum-err" hidden>Bitte geben Sie das Datum ein, gern auch ungefähr, z. B. „12. März“.</p></div>
+            <p class="field__error" id="f-datum-err" hidden>Bitte geben Sie das Datum ein, gern auch ungefähr, z. B. „Mitte März“.</p></div>
           <div class="field"><label for="f-ort">Stadt</label>
             <input id="f-ort" name="ort" type="text" autocomplete="address-level2" required aria-describedby="f-ort-err">
             <p class="field__error" id="f-ort-err" hidden>Bitte geben Sie die Stadt ein, in der die Veranstaltung stattfindet.</p></div>
@@ -618,7 +619,7 @@ def brotkrumen(meta):
             teile.append(f'<span aria-current="page">{html.escape(n)}</span>')
         else:
             teile.append(f'<a href="{u}">{html.escape(n)}</a>')
-    return '<nav class="crumbs hero__kicker" aria-label="Brotkrumen">' + '<span aria-hidden="true">/</span>'.join(teile) + "</nav>"
+    return '<nav class="crumbs hero__kicker" aria-label="Brotkrümelnavigation">' + '<span aria-hidden="true">/</span>'.join(teile) + "</nav>"
 
 
 def _ersetze(t):
