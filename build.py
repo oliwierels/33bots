@@ -171,7 +171,7 @@ def rechner_html():
         <p class="t-small" id="r-hinweis">Wählen Sie eine Stadt, um die Anfahrt einzurechnen.</p>
         <p><a class="btn btn--secondary" href="#anfrage" id="r-uebernehmen">Preis in die Anfrage übernehmen</a></p>
       </div>
-      <figure class="rechner-photo"><img data-img="messe-mspo-rekord-gruppe" alt="Nahaufnahme des Unitree G1 mit Brustplatte in einer abgedunkelten Messehalle" data-subject="der Unitree G1 aus der Nähe" sizes="(min-width: 1024px) 640px, (max-width: 639px) 600px, 100vw" style="--pos: 50% 22%"></figure>
+      <figure class="rechner-photo"><img data-img="messe-rekord-group" alt="Nahaufnahme des Unitree G1 mit Brustplatte in einer abgedunkelten Messehalle" data-subject="der Unitree G1 aus der Nähe" sizes="(min-width: 1024px) 640px, (max-width: 639px) 600px, 100vw" style="--pos: 50% 22%"></figure>
       </div>
     </div>
     <script type="application/json" id="rechner-daten">{daten}</script>
@@ -516,7 +516,7 @@ def reiner_text(s):
 def jsonld(meta, url, lastmod):
     org = {"@type": "Organization", "@id": f"{DOMAIN}/#organisation", "name": BRAND, "url": f"{DOMAIN}/",
            "email": CFG["email"], "logo": f"{DOMAIN}/assets/logo.png",
-           "legalName": CFG["firma"]["name"], "areaServed": {"@type": "Country", "name": "Deutschland"}}
+           "areaServed": {"@type": "Country", "name": "Deutschland"}}
     graph = [org,
              {"@type": "WebSite", "@id": f"{DOMAIN}/#website", "url": f"{DOMAIN}/", "name": BRAND,
               "inLanguage": "de-DE", "publisher": {"@id": f"{DOMAIN}/#organisation"}}]

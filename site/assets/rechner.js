@@ -1,4 +1,4 @@
-// NovaRobots Preisrechner. Dieselbe Formel wie der Kalkulator von robonova.pl, in Euro und mit der Anfahrt ab dem
+// NovaRobots Preisrechner. Preis nach Dauer, Tagen und Mehrtagesrabatt, in Euro und mit der Anfahrt ab dem
 // Startpunkt des Teams. Läuft im Browser und in Node (require), damit build.py die Beispiele auf der Seite
 // gegen genau diese Rechnung prüfen kann.
 (function (root) {
@@ -16,7 +16,7 @@
       else anfahrt = strecke * o.tage;                     // tägliche Fahrt
     }
     var reise = anfahrt + nacht, vorher = auftritt - rabatt + reise;
-    if (reise > o.limit * vorher) reise = Math.round(reise / o.limit) - (auftritt - rabatt); // wie robonova: Obergrenze
+    if (reise > o.limit * vorher) reise = Math.round(reise / o.limit) - (auftritt - rabatt); // Obergrenze
     reise = reise > 0 ? Math.ceil(reise / 10) * 10 : 0;
     var summe = Math.ceil((auftritt - rabatt + reise) / 10) * 10;
     return { proTag: proTag, auftritt: auftritt, rabatt: rabatt, reise: reise, summe: summe };
