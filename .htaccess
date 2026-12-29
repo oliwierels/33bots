@@ -1,205 +1,43 @@
+# 33bots.de istnieje już tylko jako przekierowanie. Decyzja z 29.12.2026: niemiecką stroną jest novarobots.de.
+# Każdy dawny adres prowadzi jednym skokiem (301) do odpowiedniej strony novarobots.de, reszta na stronę główną.
+# Zostają dostępne: deploy.php (wdrożenie), .well-known (certyfikat), robots.txt i sitemap.xml, żeby Google
+# szybko odwiedził dawne adresy i zobaczył przekierowania, oraz klucz IndexNow.
+# Domeny nie wolno wyłączać co najmniej przez rok, bo wtedy przekierowania przestaną działać.
+Options -Indexes
 RewriteEngine On
+RewriteRule ^(deploy\.php|robots\.txt|sitemap\.xml|[0-9a-f]{32}\.txt)$ - [L]
+RewriteRule ^\.well-known/ - [L]
 
-# HTTPS und non-www (kanonische Adresse: https://33bots.de)
-#
-# ACHTUNG: hier stand bis 2026-09 eine unveränderte Kopie der polnischen Datei. Die Regel
-# leitete jeden Aufruf ohne HTTPS auf https://33bots.pl/... um — also auf eine fremde Domain.
-# Für Google sah 33bots.de damit wie eine Weiterleitung auf die polnische Seite aus, was
-# eine Indexierung der deutschen Seiten von vornherein ausschloss.
-RewriteCond %{HTTP_HOST} ^www\.33bots\.de$ [NC,OR]
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://33bots.de/$1 [L,R=301]
+RewriteRule ^(angebot-konferenzen-galas|blog-attraktion-firmengala|blog-ki-roboter-spricht-deutsch|blog-roboter-als-empfang|blog-roboter-statt-hostess|ki-roboter-veranstaltung|kick-off-veranstaltung|konferenz-organisieren|moderator-buchen|roboter-bankett|roboter-charity-event|roboter-convention)\.html$ https://novarobots.de/roboter-moderator/ [R=301,L]
+RewriteRule ^(roboter-eventmoderation|roboter-gaesteempfang|roboter-gala|roboter-konferenz|roboter-moderator|roboter-redner|roboter-rezeptionist|roboter-tech-konferenz|roboter-zeremonie)\.html$ https://novarobots.de/roboter-moderator/ [R=301,L]
+RewriteRule ^(angebot-messen|blog-roboter-am-messestand|blog-roboter-karrieremesse|blog-roboter-messe-vs-konferenz|blog-roboter-produktlaunch|blog-roboter-store-eroeffnung|blog-roi-roboter-messestand|eroeffnung-ideen|messestand-ideen|roboter-ausstellung|roboter-einkaufszentrum|roboter-einzelhandel)\.html$ https://novarobots.de/messeroboter-mieten/ [R=301,L]
+RewriteRule ^(roboter-eroeffnung|roboter-expo|roboter-handel-event|roboter-karrieremesse|roboter-messe|roboter-praesentator|roboter-produktlaunch|roboter-shoppingcenter)\.html$ https://novarobots.de/messeroboter-mieten/ [R=301,L]
+RewriteRule ^(attraktionen-mieten|blog-event-attraktionen-ranking|blog-roboter-und-kuenstler-auf-der-buehne|blog-technologische-attraktionen-firmenfeier|event-attraktionen|feuershow-buchen|fotobox-mieten|moderne-event-attraktionen|roboter-buehnenshow|roboter-festival|roboter-fotoshooting|roboter-musikvideo)\.html$ https://novarobots.de/roboter-show/ [R=301,L]
+RewriteRule ^(roboter-roadshow|roboter-show|roboter-taenzer|roboter-werbung-film|showact-buchen)\.html$ https://novarobots.de/roboter-show/ [R=301,L]
+RewriteRule ^(barrierefreiheit|datenschutz)\.html$ https://novarobots.de/datenschutz/ [R=301,L]
+RewriteRule ^(betriebsveranstaltung-steuer|blog-attraktion-firmenevent|blog-roboter-auf-dem-event|blog-roboter-betriebsfest|blog-roboter-branding-event|blog-roboter-outdoor-event|blog-sicherheit-roboter-event|casino-abend|event-planen|firmenfeier-ideen|firmenjubilaeum-ideen|humanoider-roboter-event)\.html$ https://novarobots.de/roboter-firmenfeier/ [R=301,L]
+RewriteRule ^(roboter-automotive-event|roboter-bau-event|roboter-beauty-event|roboter-betriebsfest|roboter-bildungs-event|roboter-corporate-event|roboter-employer-branding|roboter-energie-event|roboter-event|roboter-fashion-event|roboter-finanz-event|roboter-firmenevents)\.html$ https://novarobots.de/roboter-firmenfeier/ [R=301,L]
+RewriteRule ^(roboter-firmenfeier|roboter-firmenjubilaeum|roboter-gaming-event|roboter-gastro-event|roboter-hybrid-event|roboter-immobilien-event|roboter-industrie-event|roboter-it-event|roboter-jubilaeum|roboter-kultur-event|roboter-legal-event|roboter-logistik-event)\.html$ https://novarobots.de/roboter-firmenfeier/ [R=301,L]
+RewriteRule ^(roboter-medizin-event|roboter-nachhaltigkeits-event|roboter-outdoor-event|roboter-pharma-event|roboter-schulung|roboter-sport-event|roboter-stadt-event|roboter-startup-event|roboter-teambuilding|roboter-teamevent|roboter-telekom-event|roboter-tourismus-event)\.html$ https://novarobots.de/roboter-firmenfeier/ [R=301,L]
+RewriteRule ^(roboter-vip-event|sommerfest-ideen|teambuilding-ideen)\.html$ https://novarobots.de/roboter-firmenfeier/ [R=301,L]
+RewriteRule ^(blog-anbieter-roboter-vermietung-waehlen|blog-roboter-mieten-checkliste|blog-was-kostet-humanoider-roboter|blog-was-kostet-roboter-mieten|roboter-mieten-preise)\.html$ https://novarobots.de/preise/ [R=301,L]
+RewriteRule ^(blog-geschaeftsfuehrung-ueberzeugen|blog-kann-roboter-event-moderieren|blog-kreative-einsatzideen-roboter|blog-logistik-am-eventtag|blog-psychologie-humanoider-roboter|blog-roboter-als-markenbotschafter|blog-roboter-campusfest|blog-roboter-kinderveranstaltung|blog-roboter-mieten-leitfaden|blog-roboter-viral-marketing|blog-robotik-im-marketing|blog-trends-humanoide-roboter-events)\.html$ https://novarobots.de/magazin/ [R=301,L]
+RewriteRule ^(blog)\.html$ https://novarobots.de/magazin/ [R=301,L]
+RewriteRule ^(blog-humanoider-vs-mobiler-roboter|blog-roboter-fuer-event-auswaehlen|blog-unitree-g1-roboter|blog-was-kann-ein-humanoider-roboter|unitree-g1-mieten)\.html$ https://novarobots.de/unitree-g1-mieten/ [R=301,L]
+RewriteRule ^(blog-roboter-auf-der-hochzeit|dj-hochzeit|freie-trauung|hochzeit-ablaufplan|hochzeit-kosten|hochzeit-unterhaltung|hochzeitsband|hochzeitsspiele|jga-ideen|polterabend|roboter-hochzeit|roboter-junggesellinnenabschied)\.html$ https://novarobots.de/roboter-hochzeit/ [R=301,L]
+RewriteRule ^(roboter-polterabend)\.html$ https://novarobots.de/roboter-hochzeit/ [R=301,L]
+RewriteRule ^(case-study-centrum-nauki-kopernik|case-study-eco-studio-electro-system|case-study-grupa-rekord-mspo|case-study-lexai|case-study-ogrod-przelewice|case-study-wallstreet|case-study-women-in-tech|referenzen-videos|vorlage-case-study)\.html$ https://novarobots.de/referenzen/ [R=301,L]
+RewriteRule ^(humanoiden-roboter-kaufen)\.html$ https://novarobots.de/magazin/humanoiden-roboter-kaufen-oder-mieten/ [R=301,L]
+RewriteRule ^(impressum)\.html$ https://novarobots.de/impressum/ [R=301,L]
+RewriteRule ^(roboter-franchise|roboter-fuer-eventagenturen)\.html$ https://novarobots.de/partner/ [R=301,L]
+RewriteRule ^(roboter-mieten-augsburg|roboter-mieten-muenchen)\.html$ https://novarobots.de/roboter-mieten-muenchen/ [R=301,L]
+RewriteRule ^(roboter-mieten-berlin)\.html$ https://novarobots.de/roboter-mieten-berlin/ [R=301,L]
+RewriteRule ^(roboter-mieten-frankfurt|roboter-mieten-mainz|roboter-mieten-mannheim|roboter-mieten-wiesbaden)\.html$ https://novarobots.de/roboter-mieten-frankfurt/ [R=301,L]
+RewriteRule ^(roboter-nikolaus|roboter-weihnachtsfeier|weihnachtsfeier-ideen|weihnachtsfeier-spiele)\.html$ https://novarobots.de/roboter-weihnachtsfeier/ [R=301,L]
+RewriteRule ^(ueber-uns)\.html$ https://novarobots.de/ueber-uns/ [R=301,L]
 
-# Die Startseite hat genau eine Adresse: / , nicht /index.html. Sonst sieht ein Crawler
-# zwei Seiten mit identischem Titel und Google wählt selbst, welche er zeigt.
-RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-RewriteRule ^index\.html$ https://33bots.de/ [L,R=301]
-# Entwurf der Startseite war öffentlich und indexierbar — dauerhaft auf die Startseite.
-RewriteRule ^index-redesign\.html$ https://33bots.de/ [L,R=301]
-
-# Konsolidacja 2026-10-23: strony z jednego szablonu i mniejsze miasta → najbliższa mocna strona.
-# Mapa w tresci/zagranica/konsolidacja-de.md (repozytorium 33bots.pl).
-RewriteRule ^humanoider\-roboter\-event\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^leistungen\.html$ https://33bots.de/ [L,R=301]
-RewriteRule ^moderne\-event\-attraktionen\.html$ https://33bots.de/roboter-show.html [L,R=301]
-RewriteRule ^roboter\-ausstellung\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^roboter\-automotive\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-bankett\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-bau\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-beauty\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-betriebsfest\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^roboter\-bildungs\-event\.html$ https://33bots.de/roboter-hochschule.html [L,R=301]
-RewriteRule ^roboter\-buehnenshow\.html$ https://33bots.de/roboter-show.html [L,R=301]
-RewriteRule ^roboter\-charity\-event\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-convention\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-corporate\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-einkaufszentrum\.html$ https://33bots.de/roboter-eroeffnung.html [L,R=301]
-RewriteRule ^roboter\-einzelhandel\.html$ https://33bots.de/roboter-eroeffnung.html [L,R=301]
-RewriteRule ^roboter\-energie\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-event\.html$ https://33bots.de/ [L,R=301]
-RewriteRule ^roboter\-expo\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^roboter\-fashion\-event\.html$ https://33bots.de/roboter-produktlaunch.html [L,R=301]
-RewriteRule ^roboter\-festival\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-finanz\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-firmenjubilaeum\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^roboter\-fotoshooting\.html$ https://33bots.de/roboter-werbung-film.html [L,R=301]
-RewriteRule ^roboter\-franchise\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-fuer\-kinder\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-fuer\-unternehmen\-mieten\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-gala\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-gaming\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-gartenparty\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-gastro\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-geburtstag\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-halloween\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-handel\-event\.html$ https://33bots.de/roboter-eroeffnung.html [L,R=301]
-RewriteRule ^roboter\-hotel\.html$ https://33bots.de/roboter-gaesteempfang.html [L,R=301]
-RewriteRule ^roboter\-hybrid\-event\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-immobilien\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-industrie\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-it\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-jubilaeum\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^roboter\-junggesellinnenabschied\.html$ https://33bots.de/roboter-hochzeit.html [L,R=301]
-RewriteRule ^roboter\-karneval\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-karrieremesse\.html$ https://33bots.de/roboter-employer-branding.html [L,R=301]
-RewriteRule ^roboter\-kinderfest\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-kommunion\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-konferenz\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-kultur\-event\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-legal\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-logistik\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-marketing\.html$ https://33bots.de/roboter-produktlaunch.html [L,R=301]
-RewriteRule ^roboter\-medizin\-event\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-messe\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^roboter\-mieten\.html$ https://33bots.de/ [L,R=301]
-RewriteRule ^roboter\-mieten\-aachen\.html$ https://33bots.de/roboter-mieten-koeln.html [L,R=301]
-RewriteRule ^roboter\-mieten\-augsburg\.html$ https://33bots.de/roboter-mieten-muenchen.html [L,R=301]
-RewriteRule ^roboter\-mieten\-bielefeld\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-bochum\.html$ https://33bots.de/roboter-mieten-duesseldorf.html [L,R=301]
-RewriteRule ^roboter\-mieten\-bonn\.html$ https://33bots.de/roboter-mieten-koeln.html [L,R=301]
-RewriteRule ^roboter\-mieten\-braunschweig\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-chemnitz\.html$ https://33bots.de/roboter-mieten-dresden.html [L,R=301]
-RewriteRule ^roboter\-mieten\-duisburg\.html$ https://33bots.de/roboter-mieten-duesseldorf.html [L,R=301]
-RewriteRule ^roboter\-mieten\-freiburg\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-halle\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-karlsruhe\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-kiel\.html$ https://33bots.de/roboter-mieten-hamburg.html [L,R=301]
-RewriteRule ^roboter\-mieten\-krefeld\.html$ https://33bots.de/roboter-mieten-duesseldorf.html [L,R=301]
-RewriteRule ^roboter\-mieten\-luebeck\.html$ https://33bots.de/roboter-mieten-hamburg.html [L,R=301]
-RewriteRule ^roboter\-mieten\-magdeburg\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-mainz\.html$ https://33bots.de/roboter-mieten-frankfurt.html [L,R=301]
-RewriteRule ^roboter\-mieten\-mannheim\.html$ https://33bots.de/roboter-mieten-frankfurt.html [L,R=301]
-RewriteRule ^roboter\-mieten\-moenchengladbach\.html$ https://33bots.de/roboter-mieten-duesseldorf.html [L,R=301]
-RewriteRule ^roboter\-mieten\-muenster\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^roboter\-mieten\-wiesbaden\.html$ https://33bots.de/roboter-mieten-frankfurt.html [L,R=301]
-RewriteRule ^roboter\-mieten\-wuppertal\.html$ https://33bots.de/roboter-mieten-duesseldorf.html [L,R=301]
-RewriteRule ^roboter\-moderator\.html$ https://33bots.de/roboter-eventmoderation.html [L,R=301]
-RewriteRule ^roboter\-musikvideo\.html$ https://33bots.de/roboter-werbung-film.html [L,R=301]
-RewriteRule ^roboter\-nachhaltigkeits\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-nikolaus\.html$ https://33bots.de/roboter-weihnachtsfeier.html [L,R=301]
-RewriteRule ^roboter\-oktoberfest\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-outdoor\-event\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-party\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-pharma\-event\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-polterabend\.html$ https://33bots.de/roboter-hochzeit.html [L,R=301]
-RewriteRule ^roboter\-praesentator\.html$ https://33bots.de/roboter-produktlaunch.html [L,R=301]
-RewriteRule ^roboter\-redner\.html$ https://33bots.de/roboter-eventmoderation.html [L,R=301]
-RewriteRule ^roboter\-restaurant\.html$ https://33bots.de/roboter-gaesteempfang.html [L,R=301]
-RewriteRule ^roboter\-rezeptionist\.html$ https://33bots.de/roboter-gaesteempfang.html [L,R=301]
-RewriteRule ^roboter\-roadshow\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-schulung\.html$ https://33bots.de/roboter-hochschule.html [L,R=301]
-RewriteRule ^roboter\-shoppingcenter\.html$ https://33bots.de/roboter-eroeffnung.html [L,R=301]
-RewriteRule ^roboter\-silvester\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-sport\-event\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-stadt\-event\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^roboter\-startup\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-taenzer\.html$ https://33bots.de/roboter-show.html [L,R=301]
-RewriteRule ^roboter\-tag\-der\-offenen\-tuer\.html$ https://33bots.de/angebot-tag-der-offenen-tuer.html [L,R=301]
-RewriteRule ^roboter\-taufe\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-teambuilding\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^roboter\-teamevent\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^roboter\-tech\-konferenz\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-telekom\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-tourismus\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^roboter\-valentinstag\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^roboter\-vip\-event\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^roboter\-zeremonie\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-# Interna Vorlage für Case Studies (2026-10-23 entfernt) → Referenzen.
-RewriteRule ^vorlage\-case\-study\.html$ https://33bots.de/referenzen-videos.html [L,R=301]
-# Blog → mocne strony (2026-10-23): treść wpisów jest teraz na stronach docelowych.
-RewriteRule ^blog\-unitree\-g1\-roboter\.html$ https://33bots.de/unitree-g1-mieten.html [L,R=301]
-RewriteRule ^blog\-was\-kann\-ein\-humanoider\-roboter\.html$ https://33bots.de/unitree-g1-mieten.html [L,R=301]
-RewriteRule ^blog\-humanoider\-vs\-mobiler\-roboter\.html$ https://33bots.de/unitree-g1-mieten.html [L,R=301]
-RewriteRule ^blog\-roboter\-fuer\-event\-auswaehlen\.html$ https://33bots.de/unitree-g1-mieten.html [L,R=301]
-RewriteRule ^blog\-was\-kostet\-roboter\-mieten\.html$ https://33bots.de/roboter-mieten-preise.html [L,R=301]
-RewriteRule ^blog\-was\-kostet\-humanoider\-roboter\.html$ https://33bots.de/roboter-mieten-preise.html [L,R=301]
-RewriteRule ^blog\-anbieter\-roboter\-vermietung\-waehlen\.html$ https://33bots.de/roboter-mieten-preise.html [L,R=301]
-RewriteRule ^blog\-roboter\-mieten\-checkliste\.html$ https://33bots.de/roboter-mieten-preise.html [L,R=301]
-RewriteRule ^blog\-roboter\-mieten\-leitfaden\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^blog\-logistik\-am\-eventtag\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-# Blog → strony tematyczne (2026-10-23): wpisy są teraz rozdziałami tych stron.
-RewriteRule ^blog\-roboter\-am\-messestand\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^blog\-roi\-roboter\-messestand\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^blog\-roboter\-messe\-vs\-konferenz\.html$ https://33bots.de/angebot-messen.html [L,R=301]
-RewriteRule ^blog\-ki\-roboter\-spricht\-deutsch\.html$ https://33bots.de/ki-roboter-veranstaltung.html [L,R=301]
-RewriteRule ^blog\-kann\-roboter\-event\-moderieren\.html$ https://33bots.de/roboter-eventmoderation.html [L,R=301]
-RewriteRule ^blog\-roboter\-als\-empfang\.html$ https://33bots.de/roboter-gaesteempfang.html [L,R=301]
-RewriteRule ^blog\-roboter\-statt\-hostess\.html$ https://33bots.de/roboter-gaesteempfang.html [L,R=301]
-RewriteRule ^blog\-roboter\-und\-kuenstler\-auf\-der\-buehne\.html$ https://33bots.de/roboter-show.html [L,R=301]
-RewriteRule ^blog\-roboter\-produktlaunch\.html$ https://33bots.de/roboter-produktlaunch.html [L,R=301]
-RewriteRule ^blog\-roboter\-store\-eroeffnung\.html$ https://33bots.de/roboter-eroeffnung.html [L,R=301]
-RewriteRule ^blog\-roboter\-karrieremesse\.html$ https://33bots.de/roboter-employer-branding.html [L,R=301]
-RewriteRule ^blog\-roboter\-auf\-der\-hochzeit\.html$ https://33bots.de/roboter-hochzeit.html [L,R=301]
-RewriteRule ^blog\-roboter\-kinderveranstaltung\.html$ https://33bots.de/roboter-privatfeier.html [L,R=301]
-RewriteRule ^blog\-roboter\-campusfest\.html$ https://33bots.de/roboter-hochschule.html [L,R=301]
-RewriteRule ^blog\-roboter\-outdoor\-event\.html$ https://33bots.de/roboter-stadtfest.html [L,R=301]
-RewriteRule ^blog\-roboter\-betriebsfest\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^blog\-technologische\-attraktionen\-firmenfeier\.html$ https://33bots.de/roboter-firmenfeier.html [L,R=301]
-RewriteRule ^blog\-attraktion\-firmenevent\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^blog\-roboter\-auf\-dem\-event\.html$ https://33bots.de/roboter-firmenevents.html [L,R=301]
-RewriteRule ^blog\-attraktion\-firmengala\.html$ https://33bots.de/angebot-konferenzen-galas.html [L,R=301]
-RewriteRule ^blog\-event\-attraktionen\-ranking\.html$ https://33bots.de/roboter-show.html [L,R=301]
-RewriteRule ^blog\-kreative\-einsatzideen\-roboter\.html$ https://33bots.de/humanoiden-roboter-mieten.html [L,R=301]
-RewriteRule ^blog\-roboter\-als\-markenbotschafter\.html$ https://33bots.de/blog-robotik-im-marketing.html [L,R=301]
-RewriteRule ^blog\-roboter\-branding\-event\.html$ https://33bots.de/blog-robotik-im-marketing.html [L,R=301]
-RewriteRule ^blog\-roboter\-viral\-marketing\.html$ https://33bots.de/blog-robotik-im-marketing.html [L,R=301]
-
-ErrorDocument 404 /404.html
-
-# Der Zustandsbericht des Deployments gehört niemandem außer uns.
-<Files ".ftp-deploy-sync-state.json">
-  Require all denied
-</Files>
-
-# Cache-Politik für statische Dateien
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType video/mp4 "access plus 1 year"
-  ExpiresByType text/html "access plus 1 hour"
-</IfModule>
-
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
-</IfModule>
+RewriteRule ^ https://novarobots.de/ [R=301,L]
 
 <IfModule mod_headers.c>
-  # HSTS: nach dem ersten Besuch erzwingt der Browser selbst HTTPS.
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  Header always set X-Content-Type-Options "nosniff"
-  # Kein Einbetten der Seite in fremde Frames (Clickjacking).
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  # Browser-APIs abschalten, die die Seite nicht braucht.
-  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
-  # CSP nennt genau die Hosts, von denen die Seite wirklich etwas lädt. Die Analytik
-  # ist hier abgeschaltet (GTM_ID leer), Schriften liegen lokal — deshalb ist die
-  # Liste kürzer als auf 33bots.pl. 'unsafe-inline' bleibt: Skripte und Styles stehen
-  # in den Seiten selbst.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://formspree.io; frame-src https://www.googletagmanager.com; media-src 'self'; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'self'"
 </IfModule>

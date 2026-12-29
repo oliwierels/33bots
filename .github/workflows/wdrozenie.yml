@@ -34,133 +34,23 @@ jobs:
           # żeby zgłosić wyłącznie te adresy, które faktycznie się zmieniły.
           fetch-depth: 0
 
-      # Bramka bezpieczeństwa. Gdy cokolwiek tu nie zagra, serwer nie dostanie
-      # sygnału i strona zostaje w poprzedniej, działającej wersji.
-      - name: Sprawdź stronę przed wdrożeniem
+      # 33bots.de jest już tylko przekierowaniem na novarobots.de.
+      - name: Sprawdź reguły przed wdrożeniem
         run: |
           python3 - <<'PY'
-          import json, os, re, sys
-          from html.parser import HTMLParser
-          from urllib.parse import urlparse
-
-          DOMENA = 'https://33bots.de'
-          OBCE_DOMENY = ('https://33bots.pl', 'https://33bots.lt', 'https://33bots.at')
-
-          STRONY = sorted(p for p in os.listdir('.') if p.endswith('.html'))
-          bledy = []
-
-          PUSTE = {'meta','link','img','br','input','source','hr','iframe',
-                   'path','circle','rect','polyline','line','polygon','use','stop','col'}
-
-          class Kontrola(HTMLParser):
-              def __init__(self, plik):
-                  super().__init__(); self.stos = []; self.plik = plik
-              def handle_starttag(self, tag, attrs):
-                  if tag in ('svg', 'iframe'): return
-                  if tag not in PUSTE: self.stos.append(tag)
-              def handle_endtag(self, tag):
-                  if tag in PUSTE or tag == 'svg': return
-                  if self.stos and self.stos[-1] == tag: self.stos.pop()
-                  elif tag in self.stos:
-                      while self.stos and self.stos[-1] != tag:
-                          bledy.append(f'{self.plik}: niezamknięty <{self.stos.pop()}>')
-                      self.stos.pop()
-                  else:
-                      bledy.append(f'{self.plik}: zbłąkany </{tag}>')
-
-          if 'index.html' not in STRONY:
-              bledy.append('brak index.html — nie ma czego wdrażać')
-
-          if 'formspree.io' not in open('main.js', encoding='utf-8').read():
-              bledy.append('main.js: zniknął adres formularza kontaktowego (formspree.io)')
-
-          # Reguły serwera nie mogą wyprowadzać ruchu na inną domenę. Do września 2026
-          # leżała tu kopia polskiego .htaccess, która przekierowywała każde wejście po
-          # HTTP na https://33bots.pl — dla Google 33bots.de było wtedy przekierowaniem
-          # na obcy serwis i nie miało szans trafić do indeksu.
-          for plik in ('.htaccess', '_redirects'):
-              if not os.path.exists(plik):
-                  continue
-              # Komentarze pomijamy — opis błędu wolno w nich przytoczyć.
-              tresc = "\n".join(w for w in open(plik, encoding='utf-8').read().splitlines()
-                                if not w.lstrip().startswith('#'))
-              for obca in OBCE_DOMENY:
-                  if obca in tresc:
-                      bledy.append(f'{plik}: reguła przekierowuje na obcą domenę {obca}')
-
-          kanoniczne = {}
-
-          for plik in STRONY:
-              zrodlo = open(plik, encoding='utf-8').read()
-              # 404 nie jest indeksowana i nie ma adresu kanonicznego — sprawdzamy ją
-              # tylko pod kątem struktury.
-              bez_kanonicznego = plik == '404.html'
-
-              k = Kontrola(plik); k.feed(zrodlo)
-              if k.stos: bledy.append(f'{plik}: niezamknięte znaczniki: {k.stos}')
-
-              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', zrodlo, re.S):
-                  try: json.loads(m.group(1))
-                  except Exception as e: bledy.append(f'{plik}: błędny JSON-LD: {e}')
-
-              # Adres kanoniczny: musi być, musi wskazywać na 33bots.de i być unikalny.
-              m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', zrodlo)
-              if not m:
-                  if not bez_kanonicznego:
-                      bledy.append(f'{plik}: brak adresu kanonicznego')
-              elif not m.group(1).startswith(DOMENA):
-                  bledy.append(f'{plik}: adres kanoniczny spoza {DOMENA}: {m.group(1)}')
-              else:
-                  kanoniczne.setdefault(m.group(1), []).append(plik)
-
-              # hreflang: obca wersja językowa nie może wskazywać na własną domenę,
-              # bo to samowskazanie unieważnia cały klaster językowy.
-              # „x-default" bywa celowo własny — na podstronach bez odpowiednika.
-              for lang, href in re.findall(r'hreflang="([^"]+)" href="([^"]+)"', zrodlo):
-                  if lang not in ('de', 'x-default') and href.startswith(DOMENA):
-                      bledy.append(f'{plik}: hreflang="{lang}" wskazuje na {href} zamiast na obcą wersję językową')
-
-              # Odwołania do plików, które musimy mieć w repozytorium.
-              for m in re.finditer(r'(?:src|href)="([^"#?:]+\.(?:webp|jpg|jpeg|png|svg|css|js|ico|woff2|mp4|html|xml|txt))(?:[?#][^"]*)?"', zrodlo):
-                  if not os.path.exists(m.group(1)):
-                      bledy.append(f'{plik}: odwołanie do nieistniejącego pliku {m.group(1)}')
-
-          for adres, pliki in kanoniczne.items():
-              if len(pliki) > 1:
-                  bledy.append(f'ten sam adres kanoniczny {adres} na stronach: {", ".join(pliki)}')
-
-          # Mapa strony: poprawny XML i każdy adres ma swój plik w repozytorium.
-          import xml.etree.ElementTree as ET
-          try:
-              drzewo = ET.parse('sitemap.xml')
-          except Exception as e:
-              drzewo = None
-              bledy.append(f'sitemap.xml: błędny XML: {e}')
-
-          if drzewo is not None:
-              NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-              adresy = [w.text.strip() for w in drzewo.getroot().iter(NS + 'loc') if w.text]
-              if not adresy:
-                  bledy.append('sitemap.xml: brak adresów')
-              for adres in adresy:
-                  if not adres.startswith(DOMENA):
-                      bledy.append(f'sitemap.xml: adres spoza {DOMENA}: {adres}')
-                      continue
-                  sciezka = urlparse(adres).path.lstrip('/') or 'index.html'
-                  if not os.path.exists(sciezka):
-                      bledy.append(f'sitemap.xml: adres {adres} nie ma pliku {sciezka}')
-
-          if bledy:
-              print('WDROŻENIE WSTRZYMANE — strona zostaje w poprzedniej wersji:')
-              for b in bledy: print('  -', b)
-              sys.exit(1)
-
-          print(f'Sprawdzone strony: {len(STRONY)}')
-          print('Struktura, dane strukturalne, adresy kanoniczne, hreflang, reguły serwera i mapa strony w porządku.')
+          import csv, pathlib, re, sys
+          h = pathlib.Path('.htaccess').read_text(encoding='utf-8')
+          reguly = [(re.compile(m[1]), m[2]) for m in re.finditer(r'^RewriteRule (\S+) (\S+)', h, re.M)]
+          zle = []
+          for w in csv.DictReader(open('przekierowania.csv', encoding='utf-8')):
+              cel = next((c for r, c in reguly if r.search(w['adres'][1:])), None)
+              if cel != w['cel']: zle.append(f"{w['adres']}: {cel} zamiast {w['cel']}")
+          for x in ('deploy.php', '.well-known/acme-challenge/x', 'robots.txt', 'sitemap.xml'):
+              if next(c for r, c in reguly if r.search(x)) != '-': zle.append(f'{x} byłby przekierowany')
+          strony = [p.name for p in pathlib.Path('.').glob('*.html')]
+          if strony: zle.append(f'w repozytorium są strony: {strony}')
+          print('\n'.join(zle) or 'Reguły przekierowań w porządku.'); sys.exit(1 if zle else 0)
           PY
-
-      - name: Audyt SEO (31 kryteriów)
-        run: python3 audit.py . 33bots.de
 
       - name: Poproś serwer o pobranie zmian
         env:
@@ -213,147 +103,36 @@ jobs:
             echo "Commit: \`${GITHUB_SHA::7}\` · https://33bots.de"
           } >> $GITHUB_STEP_SUMMARY
 
-      # Potwierdzenie, że strona nie tylko odpowiada, ale serwuje właśnie tę wersję.
-      - name: Zgłoś zmienione adresy do IndexNow
-        continue-on-error: true
-        env:
-          POPRZEDNI: ${{ github.event.before }}
+      - name: Sprawdź przekierowania na żywo
         run: |
           python3 - <<'PY'
-          import glob, json, os, re, subprocess, urllib.error, urllib.request
-
-          DOMENA = '33bots.de'
-
-          klucze = [p for p in glob.glob('*.txt') if re.fullmatch(r'[0-9a-f]{32}\.txt', p)]
-          if not klucze:
-              print('Brak pliku z kluczem IndexNow — pomijam.')
-              raise SystemExit(0)
-          klucz = klucze[0][:-4]
-
-          poprzedni = os.environ.get('POPRZEDNI', '')
-          zmienione = []
-          if poprzedni and not set(poprzedni) <= {'0'}:
-              wynik = subprocess.run(['git', 'diff', '--name-only', poprzedni, 'HEAD'],
-                                     capture_output=True, text=True)
-              if wynik.returncode == 0:
-                  # 404 nie jest indeksowana, więc nie ma czego zgłaszać.
-                  zmienione = [w for w in wynik.stdout.split()
-                               if w.endswith('.html') and w != '404.html']
-              else:
-                  print('Nie udało się porównać z poprzednim commitem — zgłaszam stronę główną.')
-
-          if not zmienione:
-              # Ręczne uruchomienie albo pierwsze wdrożenie: zgłaszamy tylko stronę główną,
-              # żeby nie zasypywać wyszukiwarki całą witryną przy każdym przebiegu.
-              adresy = [f'https://{DOMENA}/']
-          else:
-              adresy = [f'https://{DOMENA}/' if p == 'index.html' else f'https://{DOMENA}/{p}'
-                        for p in sorted(zmienione) if os.path.exists(p)]
-
-          if not adresy:
-              print('Brak adresów do zgłoszenia.')
-              raise SystemExit(0)
-
-          dane = json.dumps({
-              'host': DOMENA,
-              'key': klucz,
-              'keyLocation': f'https://{DOMENA}/{klucz}.txt',
-              'urlList': adresy[:10000],
-          }).encode('utf-8')
-
-          zadanie = urllib.request.Request(
-              'https://api.indexnow.org/indexnow', data=dane,
-              headers={'Content-Type': 'application/json; charset=utf-8'})
-
-          try:
-              with urllib.request.urlopen(zadanie, timeout=30) as odp:
-                  print(f'IndexNow: HTTP {odp.status}, zgłoszonych adresów: {len(adresy)}')
-          except urllib.error.HTTPError as e:
-              # 422 oznacza najczęściej, że klucz na serwerze jeszcze się nie pojawił —
-              # przy pierwszym wdrożeniu to normalne i naprawia się samo przy kolejnym.
-              print(f'IndexNow odrzucił zgłoszenie: HTTP {e.code} {e.read()[:200]!r}')
-          except Exception as e:
-              print(f'IndexNow niedostępny: {e}')
-
-          for a in adresy[:15]:
-              print('  ', a)
+          import csv, http.client, sys, time, urllib.parse
+          def pobierz(u):
+              p = urllib.parse.urlsplit(u)
+              c = (http.client.HTTPSConnection if p.scheme == 'https' else http.client.HTTPConnection)(p.netloc, timeout=30)
+              c.request('GET', p.path or '/', headers={'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'})
+              o = c.getresponse(); return o.status, o.getheader('Location')
+          N = 'https://novarobots.de'; zle = []; cele = set()
+          testy = [('https://33bots.de' + w['adres'], w['cel']) for w in csv.DictReader(open('przekierowania.csv', encoding='utf-8'))]
+          testy += [(x, N + '/') for x in ('https://33bots.de/', 'http://33bots.de/', 'https://www.33bots.de/', 'https://33bots.de/logo.png', 'https://33bots.de/nie-ma-takiej')]
+          for u, cel in testy:
+              kod, l = pobierz(u); cele.add(cel)
+              if kod != 301 or l != cel: zle.append(f'{u}: HTTP {kod} → {l}, miało być {cel}')
+              time.sleep(0.03)
+          for u in sorted(cele | {'https://33bots.de/robots.txt', 'https://33bots.de/sitemap.xml'}):
+              kod, _ = pobierz(u)
+              if kod != 200: zle.append(f'{u}: HTTP {kod}')
+          print(f'Sprawdzone przekierowania: {len(testy)}, cele: {len(cele)}, błędy: {len(zle)}'); print('\n'.join(zle[:40]))
+          sys.exit(1 if zle else 0)
           PY
 
-      # Potwierdzenie, że strona nie tylko odpowiada, ale serwuje właśnie tę
-      # wersję, którą wdrażaliśmy. Porównujemy treść strony głównej z repozytorium —
-      # gdyby po drodze stanął jakiś bufor, zobaczymy różnicę.
-      - name: Potwierdź, że strona serwuje nową wersję
-        run: |
-          KOD=$(curl -sS -o /tmp/strona.html -w '%{http_code}' --max-time 30 \
-                     -H 'Cache-Control: no-cache' https://33bots.de/ || echo 000)
-          echo "https://33bots.de → HTTP ${KOD}"
-
-          if [ "${KOD}" != "200" ]; then
-            echo "UWAGA: strona nie zwróciła kodu 200 — sprawdź ręcznie."
-            exit 1
-          fi
-
-          # Sam index.html nie wystarczy: wygląd całego serwisu jedzie na style.css,
-          # a ten plik potrafi zostać na serwerze stary — czy to przez bufor hostingu,
-          # czy przez listę pomijanych plików w deploy.php. Sprawdzamy oba.
-          KOD_CSS=$(curl -sS -o /tmp/arkusz.css -w '%{http_code}' --max-time 30 \
-                         -H 'Cache-Control: no-cache' https://33bots.de/style.css || echo 000)
-          if [ "${KOD_CSS}" = "200" ] && [ "$(md5sum /tmp/arkusz.css | cut -d' ' -f1)" = "$(md5sum style.css | cut -d' ' -f1)" ]; then
-            echo "Arkusz stylów: zgodny z repozytorium."
-          else
-            echo "UWAGA: style.css na serwerze (HTTP ${KOD_CSS}) różni się od tego w repozytorium."
-            echo "  w repozytorium: $(md5sum style.css | cut -d' ' -f1) ($(wc -c < style.css) B)"
-            echo "  na serwerze:    $(md5sum /tmp/arkusz.css | cut -d' ' -f1) ($(wc -c < /tmp/arkusz.css) B)"
-            echo "  Strony wskazują na arkusz, którego serwer nie ma — wygląd zostanie stary."
-          fi
-
-          # Kroje pisma bywają nowymi plikami w nowym katalogu — najłatwiej je zgubić.
-          for PLIK in fonts/space-grotesk-latin.woff2 fonts/space-grotesk-latin-ext.woff2; do
-            K=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://33bots.de/${PLIK}" || echo 000)
-            echo "${PLIK} → HTTP ${K}"
-          done
-
-          W_REPO=$(md5sum index.html | cut -d' ' -f1)
-          NA_SERWERZE=$(md5sum /tmp/strona.html | cut -d' ' -f1)
-
-          if [ "${W_REPO}" = "${NA_SERWERZE}" ]; then
-            echo "POTWIERDZONE: strona serwuje wdrożoną wersję."
-            echo "Strona potwierdzona — index.html zgodny z repozytorium" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "UWAGA: serwer podaje inną treść strony głównej niż wdrożona."
-            echo "Najczęstsza przyczyna to bufor po stronie hostingu — odśwież stronę za chwilę."
-          fi
-
-      # Kontrola żywej strony tak, jak widzą ją roboty: ten sam tytuł co w repozytorium, kod 200,
-      # canonical, brak noindex (także w nagłówku X-Robots-Tag). Każdy adres z mapy witryny.
-      - name: Sprawdź żywe podstrony
+      - name: Zgłoś dawne adresy do IndexNow
+        continue-on-error: true
         run: |
           python3 - <<'PY'
-          import re, sys, time, urllib.error, urllib.request
-          BOTY = {'zwykły': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36',
-                  'Googlebot': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
-                  'Bingbot': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
-                  'Facebook': 'facebookexternalhit/1.1', 'GPTBot': 'GPTBot/1.2'}
-          def pobierz(u, ua):
-              z = urllib.request.Request(u, headers={'User-Agent': ua})
-              try:
-                  with urllib.request.urlopen(z, timeout=30) as o: return o.status, o.headers, o.read().decode('utf-8', 'replace')
-              except urllib.error.HTTPError as e: return e.code, e.headers, e.read().decode('utf-8', 'replace')
-          tytul = lambda t: (re.search(r'<title>(.*?)</title>', t, re.S) or [0, ''])[1].strip()
-          mapa = open('sitemap.xml', encoding='utf-8').read()
-          adresy = re.findall(r'<loc>([^<]+)</loc>', mapa); zle = []
-          for nazwa, ua in BOTY.items():
-              kod, h, t = pobierz(adresy[0], ua)
-              print(f'{nazwa}: HTTP {kod}, {len(t)} znaków, tytuł: {tytul(t)[:60]!r}, X-Robots-Tag: {h.get("X-Robots-Tag")}')
-          for u in adresy:
-              plik = u.split('/', 3)[3] or 'index.html'
-              try: kod, h, t = pobierz(u, BOTY['Googlebot'])
-              except Exception as e: zle.append(f'{u}: {e}'); continue
-              if kod != 200: zle.append(f'{u}: HTTP {kod}'); continue
-              if tytul(t) != tytul(open(plik, encoding='utf-8').read()): zle.append(f'{u}: inny tytuł niż w repozytorium')
-              if re.search(r'<meta[^>]+name="robots"[^>]+noindex', t) or 'noindex' in (h.get('X-Robots-Tag') or ''): zle.append(f'{u}: noindex')
-              if not re.search(r'rel="canonical"[^>]*href="' + re.escape(u) + '"', t): zle.append(f'{u}: canonical')
-              time.sleep(0.05)
-          print(f'Sprawdzone adresy: {len(adresy)}, błędy: {len(zle)}'); print('\n'.join(zle[:40]))
-          sys.exit(1 if zle else 0)
+          import json, re, urllib.request
+          k = 'a2813e79cb1d1017ecf75f8b739153a3'
+          u = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          z = urllib.request.Request('https://api.indexnow.org/indexnow', data=json.dumps({'host': '33bots.de', 'key': k, 'keyLocation': f'https://33bots.de/{k}.txt', 'urlList': u}).encode(), headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(z, timeout=30) as o: print(f'IndexNow: HTTP {o.status}, adresów: {len(u)}')
           PY
