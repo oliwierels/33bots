@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "f00801c69925331169c6c09753135dcf967c800dc2e555a49fc4f20b52798077",
+  "hash": "b4b67d7f673d67b2b24e229eacd7969316e67eab948e98b696a348f57180002d",
   "lastmod": "2026-12-29"
  },
  "404": {
@@ -8,7 +8,7 @@
   "lastmod": "2026-12-19"
  },
  "ablauf": {
-  "hash": "71f59fc1050f6ed38dbffb3115dd9ebd22aef4055861b333f801e0edd19e8746",
+  "hash": "41f9be1562f77c5a941a6f4e9330fac9a552f974b9128b4dedd8251f23e593f7",
   "lastmod": "2026-12-20"
  },
  "datenschutz": {
@@ -20,23 +20,23 @@
   "lastmod": "2026-12-20"
  },
  "kontakt": {
-  "hash": "e05f63286f54152a2530892adfe58858ad2c98aaf6f187faf34e69cd9c7d6ac2",
+  "hash": "597245f67b78660eb76c8b38e1d3e7bf8f3f94cd88d5f937721fec3a26ef0306",
   "lastmod": "2026-12-20"
  },
  "magazin": {
-  "hash": "486c62418f404c547729a112e04775b2300022d0f4ac322b64656ce1fc152799",
+  "hash": "40bec225c23c7e2fea8ed6cb04186a9af494f5491fe278adb53f8681cbf9cfa7",
   "lastmod": "2026-12-20"
  },
  "magazin/humanoiden-roboter-kaufen-oder-mieten": {
-  "hash": "b9db288ffa8f2f848b6bca61aa4528926bc6ecd01ec19e278a1a6baf9371ef6f",
+  "hash": "1c494124cc5c9456be9b71c4693f3207ad5d38fd3e3104c32a1af1d996d30493",
   "lastmod": "2026-12-20"
  },
  "magazin/unitree-g1-was-er-kann": {
-  "hash": "419fdabd3ec5a1f8a2d90b8f554cb955eb2ff580a62c4393376c633dec712858",
+  "hash": "bf7da67935aeaeb074873ce9c3245d9909672b1a8d859faa916eaec36a4674e7",
   "lastmod": "2026-12-20"
  },
  "messeroboter-mieten": {
-  "hash": "1fbeacc62c1d12aa67900cdaa24db6e959cbb1b3e0e0fad85518b56083c7c9b8",
+  "hash": "cc26dfeb2e46b255c70ddbccf9518cd99acb6445e6678de461bba50138d2d8db",
   "lastmod": "2026-12-20"
  },
  "partner": {
@@ -44,23 +44,23 @@
   "lastmod": "2026-12-20"
  },
  "preise": {
-  "hash": "4bbea147546de2cae16aef59f117e6a941d7511c3d0a0a72aa4cb68d8c9b5216",
+  "hash": "ff7d29ef3f6b80671c134255c61411f29d7371762fcbc1e43a6a81f8189a9e2f",
   "lastmod": "2026-12-29"
  },
  "referenzen": {
-  "hash": "b9100fbe595c79620c809afa63ae90ffcd4eadeec3f9b25cbae68b523e37535b",
+  "hash": "9cec5956bb270f26328b4db07edc2dfb215000964203827fb128fb43eb429273",
   "lastmod": "2026-12-29"
  },
  "roboter-firmenfeier": {
-  "hash": "689776c238b86dde07fcfc6c47a79fbcd4e29c5ea57d3673461ca8c766df848a",
+  "hash": "66f35ddbc2b558f1ba9d1f4fa593d70c8518c944eee4e267c573e42e4663a3e5",
   "lastmod": "2026-12-20"
  },
  "roboter-hochzeit": {
-  "hash": "711c4bf101c2f9e1028a29a1c9a033c7e9e1e507ae15981d8596f2afdeac7777",
+  "hash": "d5cbb4f8ae6aed6f940504999f3166578c34c936bd4d5635bc20b46ddab5ed9e",
   "lastmod": "2026-12-20"
  },
  "roboter-mieten-berlin": {
-  "hash": "57b8b1de59ab961eb18c4c14831def5ea712f266b3a9671a70e7857521f59c0e",
+  "hash": "2c691f76997c50fc0d2270b51dae416f0d1af842daffeb4a1441b3466dcc4a5e",
   "lastmod": "2026-12-20"
  },
  "roboter-mieten-dresden": {
@@ -68,31 +68,31 @@
   "lastmod": "2026-12-19"
  },
  "roboter-mieten-frankfurt": {
-  "hash": "422408fffa40ed7d6c17b7e4a2d5a744d4215d2bdff3253b98c166a55fc42675",
+  "hash": "47924505b816018fb93eaa66f6a8a89fd4fec33eba6e01ef627f17253d113dc2",
   "lastmod": "2026-12-20"
  },
  "roboter-mieten-muenchen": {
-  "hash": "a711974bcf5576f9bd13944ecbefb7ab6429a9736316c220c2d47cbf31e69877",
+  "hash": "2d4271e2e8a349048b163090265cfee9013977163fa33a2001f48cf3710bc229",
   "lastmod": "2026-12-20"
  },
  "roboter-moderator": {
-  "hash": "59d15200ade074c8e8eedee651400e31a3a8bf6bdcb69827c8fd1bbb8a6ae55d",
+  "hash": "438029fc894fed4bc028cc035e201c99c63751c359112ab74c524892b3b1e927",
   "lastmod": "2026-12-20"
  },
  "roboter-show": {
-  "hash": "369ad99cc3992413b46b4dd31cb2b130d87c89ae1b6ece5eafdb62a78c07e3e2",
+  "hash": "e9dfd4825169880a24f2185111dca08ce807a3a3659c9bb01e9b3a326a0b6846",
   "lastmod": "2026-12-29"
  },
  "roboter-weihnachtsfeier": {
-  "hash": "d88693daacc47ea7ece2542abe4d333ba274b42ee23ac7ec22ca8b0bf4c597b8",
+  "hash": "cab82bdf9f554e8cfd3bb486ddc9d48f58eba61fcd2ccdeacf1733cf1cbffd05",
   "lastmod": "2026-12-20"
  },
  "ueber-uns": {
-  "hash": "a9c409f8a77677abc5d40b0d98665338148d4d10ad3ddae9d9730f71b7d8cc51",
+  "hash": "06859384fa1b9e7c81038dc491c503e8a8c6f2a7d04228ba8e67da972fd07142",
   "lastmod": "2026-12-19"
  },
  "unitree-g1-mieten": {
-  "hash": "83b19204b4909745902ec046b63a3cb6229ef8f8d7545e36859617b5e9088dbb",
+  "hash": "57ac10f785f13a15563c81c02c1a9816c5fc5ab58918f68dab8001d73b39fe0b",
   "lastmod": "2026-12-20"
  }
 }

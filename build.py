@@ -302,7 +302,7 @@ def anfrage_html(meta):
           <h2 id="anfrage-h">Angebot für Ihren Veranstaltungstag</h2>
           <p>Schreiben Sie uns Datum und Ort. Das Angebot mit Gesamtpreis erhalten Sie {CFG["antwort"]}. Eine Anzahlung verlangen wir nicht.</p>
         </div>
-        <form class="form" action="mailto:{CFG["email"]}" method="post" enctype="text/plain" data-endpoint="{CFG["form_endpoint"]}" data-sent="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir antworten {CFG["antwort"]}." data-fix="Bitte prüfen Sie die markierten Felder ({{n}})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder schreiben Sie an {CFG["email"]}." novalidate>
+        <form class="form" action="{CFG["form_endpoint"]}" method="post" data-endpoint="{CFG["form_endpoint"]}" data-sent="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir antworten {CFG["antwort"]}." data-fix="Bitte prüfen Sie die markierten Felder ({{n}})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder schreiben Sie an {CFG["email"]}." novalidate>
           <input type="hidden" name="_subject" value="Terminanfrage novarobots.de">
           <input type="hidden" name="seite" value="{seite}">
           <div class="field"><label for="f-name">Name</label>
