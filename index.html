@@ -234,9 +234,10 @@
   <script>history.scrollRestoration = 'manual';</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />
 <script>document.documentElement.classList.add('js');</script>
 <script>try{var p=JSON.parse(localStorage.getItem('a11y-prefs')||'{}');['font','theme','contrast','motion'].forEach(function(k){if(p[k])document.documentElement.setAttribute('data-a11y-'+k,p[k]);});}catch(e){}</script>
-<link rel="stylesheet" href="css/site.css?v=eec9cc1b" />
+<link rel="stylesheet" href="css/site.css?v=48f7ddfb" />
 <link rel="stylesheet" href="css/glowna.css?v=7327e8d5" />
 <style>.przeglad{grid-column:6 / -1;display:grid;gap:48px}.przeglad__h{margin:0 0 20px;font:500 .8125rem/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}.przeglad__lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}.przeglad__lista a{display:inline-block;padding-block:4px;color:var(--text);font-size:1.0625rem;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--text-2)}.przeglad__lista a:hover{text-decoration-color:currentColor}.przeglad__lista a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.przeglad__lista span{display:block;margin-top:4px;color:var(--text-2);font-size:.9375rem;line-height:1.5}.przeglad__lead{margin:0;color:var(--text-2);font-size:1.0625rem;line-height:1.6;max-width:34ch}@media (max-width:1023px){.przeglad{grid-column:1 / -1}}@media (max-width:640px){.przeglad__lista{grid-template-columns:1fr}}</style>
 </head>
@@ -335,7 +336,7 @@
     </div>
   </div>
   <figure class="hero__media" id="heroMedia">
-    <img src="realizacja-gala-wsrod-gosci.jpg" alt="Humanoider Roboter unter den Gästen einer Gala" fetchpriority="high" decoding="async" width="900" height="1200">
+    <img src="realizacja-gala-wsrod-gosci.jpg" srcset="realizacja-gala-wsrod-gosci-400.webp 400w, realizacja-gala-wsrod-gosci-760.webp 760w, realizacja-gala-wsrod-gosci.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Humanoider Roboter unter den Gästen einer Gala" fetchpriority="high" decoding="async" width="900" height="1200">
     <figcaption class="hero__podpis">
       <span class="label" id="heroLicznik">01 / 06</span>
       <span class="hero__opis" id="heroOpis"><b>Dresdner Schlössernacht</b> · Dresden</span>
@@ -1078,12 +1079,13 @@
   const pokazSlajd = async (n) => {
     const s = SLAJDY[n];
     const wstepnie = new Image();
-    wstepnie.src = s.src;
+    const zestaw = s.src.replace(/^(.*)\.jpg$/, "$1-400.webp 400w, $1-760.webp 760w, $1.webp 900w");
+    wstepnie.sizes = heroImg.sizes; wstepnie.srcset = zestaw; wstepnie.src = s.src;
     try { await wstepnie.decode(); } catch (e) { }
     heroImg.classList.add('znika');
     await new Promise((r) => setTimeout(r, reduce ? 0 : 400));
     heroImg.removeAttribute('fetchpriority');
-    heroImg.src = s.src; heroImg.alt = s.alt;
+    heroImg.srcset = zestaw; heroImg.src = s.src; heroImg.alt = s.alt;
     heroImg.removeAttribute('width'); heroImg.removeAttribute('height');
     heroLicznik.textContent = `${nr(n + 1)} / ${nr(SLAJDY.length)}`;
     heroOpis.replaceChildren(Object.assign(document.createElement('b'), { textContent: s.klient }), ` · ${s.gdzie}`);
