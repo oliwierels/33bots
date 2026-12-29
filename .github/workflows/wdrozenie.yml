@@ -115,8 +115,10 @@ jobs:
           N = 'https://novarobots.de'; zle = []; cele = set()
           testy = [('https://33bots.de' + w['adres'], w['cel']) for w in csv.DictReader(open('przekierowania.csv', encoding='utf-8'))]
           testy += [(x, N + '/') for x in ('https://33bots.de/', 'http://33bots.de/', 'https://www.33bots.de/', 'https://33bots.de/logo.png', 'https://33bots.de/nie-ma-takiej')]
+          time.sleep(15)  # LiteSpeed wczytuje nowy .htaccess z kilkusekundowym opóźnieniem
           for u, cel in testy:
               kod, l = pobierz(u); cele.add(cel)
+              if u.startswith('http://') and kod == 301 and l == u.replace('http://', 'https://'): kod, l = pobierz(l)  # hosting sam wymusza HTTPS
               if kod != 301 or l != cel: zle.append(f'{u}: HTTP {kod} → {l}, miało być {cel}')
               time.sleep(0.03)
           for u in sorted(cele | {'https://33bots.de/robots.txt', 'https://33bots.de/sitemap.xml'}):
