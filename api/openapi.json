@@ -46,12 +46,11 @@
               "type": "string",
               "enum": [
                 "pl",
-                "de",
                 "at",
                 "lt"
               ],
               "default": "pl",
-              "description": "Kraj wydarzenia: pl = Polska, de = Niemcy, at = Austria, lt = Litwa"
+              "description": "Kraj wydarzenia: pl = Polska, at = Austria, lt = Litwa"
             }
           },
           {
@@ -206,12 +205,11 @@
                     "type": "string",
                     "enum": [
                       "pl",
-                      "de",
                       "at",
                       "lt"
                     ],
                     "default": "pl",
-                    "description": "Kraj wydarzenia: pl = Polska, de = Niemcy, at = Austria, lt = Litwa"
+                    "description": "Kraj wydarzenia: pl = Polska, at = Austria, lt = Litwa"
                   },
                   "zgoda": {
                     "type": "boolean",

@@ -3,7 +3,7 @@
  * Publiczne API 33bots i serwer MCP — jeden plik, bez zależności.
  *
  *   GET  /api/             opis API (JSON)
- *   GET  /api/wycena       orientacyjna cena: ?rynek=pl|de|at|lt&dni=1..30&krotki=1
+ *   GET  /api/wycena       orientacyjna cena: ?rynek=pl|at|lt&dni=1..30&krotki=1
  *   POST /api/zapytania    zapytanie o termin i wycenę (JSON) → ten sam formularz co na stronie
  *   POST /mcp              serwer MCP (Streamable HTTP, bez sesji): get_offer_info, get_quote, request_quote
  *
@@ -33,11 +33,6 @@ const RYNKI = [
         'kraj' => 'Polska', 'jezyk' => 'pl', 'strona' => 'https://33bots.pl/', 'mail' => 'kontakt@33bots.pl',
         'dzien' => 5500, 'waluta' => 'PLN', 'podatek' => 'netto',
         'w_cenie' => ['operator', 'transport', 'branding (logo, kod QR)', 'ubezpieczenie OC'],
-    ],
-    'de' => [
-        'kraj' => 'Deutschland', 'jezyk' => 'de', 'strona' => 'https://33bots.de/', 'mail' => 'kontakt@33bots.de',
-        'dzien' => 2500, 'waluta' => 'EUR', 'podatek' => null,
-        'w_cenie' => ['Operator', 'Anfahrt deutschlandweit', 'Branding (Logo, QR-Code)', 'Haftpflichtversicherung'],
     ],
     'at' => [
         'kraj' => 'Österreich', 'jezyk' => 'de', 'strona' => 'https://33bots.at/', 'mail' => 'kontakt@33bots.at',
@@ -133,7 +128,7 @@ function parametry_wyceny(array $zrodlo): array
 {
     $rynek = strtolower(tekst($zrodlo['rynek'] ?? 'pl', 4)) ?: 'pl';
     if (!isset(RYNKI[$rynek])) {
-        return ['blad' => 'Nieznany rynek. Dozwolone: pl, de, at, lt.'];
+        return ['blad' => 'Nieznany rynek. Dozwolone: pl, at, lt.'];
     }
     $dni = filter_var($zrodlo['dni'] ?? 1, FILTER_VALIDATE_INT);
     if ($dni === false || $dni < 1 || $dni > 30) {
@@ -170,7 +165,7 @@ function sprawdz_zapytanie(array $d): array
         $bledy['telefon'] = 'Numer telefonu może zawierać cyfry, spacje, +, - i nawiasy.';
     }
     if (!isset(RYNKI[$z['rynek']])) {
-        $bledy['rynek'] = 'Dozwolone rynki: pl, de, at, lt.';
+        $bledy['rynek'] = 'Dozwolone rynki: pl, at, lt.';
     }
     if ($z['data'] !== '' && $z['data'] !== 'nieustalony') {
         $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $z['data']);
@@ -322,7 +317,7 @@ function opis_api(): array
         'nazwa' => 'API 33bots', 'wersja' => WERSJA,
         'opis' => 'Orientacyjna cena i zapytanie o termin wynajmu robota humanoidalnego Unitree G1 na wydarzenie. Bez klucza.',
         'zasoby' => [
-            'GET /api/wycena' => 'orientacyjna cena; parametry: rynek (pl|de|at|lt), dni (1–30), krotki (1 = kilka godzin)',
+            'GET /api/wycena' => 'orientacyjna cena; parametry: rynek (pl|at|lt), dni (1–30), krotki (1 = kilka godzin)',
             'POST /api/zapytania' => 'zapytanie o termin i wycenę (JSON); wymagane: imie, email, zgoda=true; opcjonalne: telefon, firma, data (RRRR-MM-DD albo „nieustalony”), miejsce, rodzaj, goscie, opis, rynek',
             'POST /mcp' => 'serwer MCP (Streamable HTTP): narzędzia get_offer_info, get_quote, request_quote',
         ],

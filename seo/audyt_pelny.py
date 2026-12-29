@@ -25,7 +25,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-DOMENY = {'pl': 'https://33bots.pl/', 'de': 'https://33bots.de/', 'at': 'https://33bots.at/', 'lt': 'https://33bots.lt/'}
+DOMENY = {'pl': 'https://33bots.pl/', 'at': 'https://33bots.at/', 'lt': 'https://33bots.lt/'}
 POMIJANE_PLIKI = {'szablon-case-study.html', 'vorlage-case-study.html', 'index-redesign.html'}
 BLOKOWE = {'p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'section', 'article', 'td', 'th', 'tr', 'figcaption', 'blockquote',
            'summary', 'details', 'dt', 'dd', 'br', 'ul', 'ol', 'table', 'figure', 'main', 'label', 'caption', 'time'}

@@ -346,7 +346,7 @@ AT = {**WSPOLNE_DE,
     'blad_wysylki': 'Senden fehlgeschlagen. Rufen Sie an: +48 531 408 004 oder schreiben Sie an kontakt@33bots.at.',
     'stopka_opis': 'Humanoide Roboter mieten · ganz Österreich',
     'stopka_kontakt': [('tel:+48531408004', '+48 531 408 004', 'data-tel'), ('mailto:kontakt@33bots.at', 'kontakt@33bots.at', 'data-mail')],
-    'stopka_jezyki': [('https://33bots.pl/', 'pl', 'Polski — 33bots.pl'), ('https://33bots.de/', 'de', 'Deutschland — 33bots.de'), ('https://33bots.lt/', 'lt', 'Lietuvių — 33bots.lt')],
+    'stopka_jezyki': [('https://33bots.pl/', 'pl', 'Polski — 33bots.pl'), ('https://33bots.lt/', 'lt', 'Lietuvių — 33bots.lt')],
     'stopka_social': [('https://www.instagram.com/robotollern', 'Instagram'), ('https://www.tiktok.com/@robotollern', 'TikTok'), ('https://www.youtube.com/@robotollern', 'YouTube')],
     # None w miejscu listy linków = kolumna z linkami społecznościowymi.
     'stopka_kolumny': [

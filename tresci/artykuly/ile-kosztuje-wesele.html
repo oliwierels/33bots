@@ -46,13 +46,13 @@
 
 <h2 id="kalkulator">Kalkulator kosztu wesela: wpisz liczbę gości</h2>
 <p>Z&nbsp;wyliczeń Interii dla czterech województw da się odczytać prostą zasadę: część kosztów jest stała (od 37&nbsp;800 do 50&nbsp;400 zł), a&nbsp;każdy gość dokłada od 392 do 546 zł. Kalkulator liczy według tej zasady, w&nbsp;cenach z&nbsp;października 2026.</p>
-<div class="kalk" id="kalkWesele">
-  <div class="kalk__pola">
-    <label class="kalk__pole">Liczba gości<input type="number" id="kwGoscie" min="40" max="250" step="1" value="100" inputmode="numeric" /></label>
-    <label class="kalk__pole">Województwo<select id="kwWoj"><option value="50400,546">mazowieckie</option><option value="46200,468">małopolskie</option><option value="44100,444">wielkopolskie</option><option value="37800,392">świętokrzyskie</option></select></label>
+<div class="kwes" id="kalkWesele">
+  <div class="kwes__pola">
+    <label class="kwes__pole">Liczba gości<input type="number" id="kwGoscie" min="40" max="250" step="1" value="100" inputmode="numeric" /></label>
+    <label class="kwes__pole">Województwo<select id="kwWoj"><option value="50400,546">mazowieckie</option><option value="46200,468">małopolskie</option><option value="44100,444">wielkopolskie</option><option value="37800,392">świętokrzyskie</option></select></label>
   </div>
-  <p class="kalk__wynik" aria-live="polite"><strong id="kwSuma">105&nbsp;000 zł</strong> <span id="kwOsoba">to 1&nbsp;050 zł na gościa</span></p>
-  <p class="kalk__opis" id="kwRezerwa">Z&nbsp;rezerwą 10%: 115&nbsp;500 zł. Koszty stałe: 50&nbsp;400 zł, każdy kolejny gość: 546 zł.</p>
+  <p class="kwes__wynik" aria-live="polite"><strong id="kwSuma">105&nbsp;000 zł</strong> <span id="kwOsoba">to 1&nbsp;050 zł na gościa</span></p>
+  <p class="kwes__opis" id="kwRezerwa">Z&nbsp;rezerwą 10%: 115&nbsp;500 zł. Koszty stałe: 50&nbsp;400 zł, każdy kolejny gość: 546 zł.</p>
 </div>
 <script>
 (function(){

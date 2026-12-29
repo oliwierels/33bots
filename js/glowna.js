@@ -92,12 +92,12 @@
 
   /* ——— Kalkulator ceny (cennik 33bots) ———
      8 h na miejscu od 5 500 zł netto, 4 h = 6/8 tej kwoty (4 125 zł), 2 h = połowa (2 750 zł);
-     dwa dni: −10% od całości, trzy dni i więcej: −15%. Godziny po 22:00 liczone × 1,5. */
+     dwa dni i więcej: −15% od całości. Godziny po 22:00 liczone × 1,5. */
   const kalk = document.getElementById('kalkulator');
   if (kalk) {
     const DZIEN = 5500, RABAT = 0.85;
-    const RABAT_2 = 0.9, WEJSCIE = DZIEN / 2, CZTERY = DZIEN * 6 / 8;
-    const rabat = (d) => (d >= 3 ? RABAT : RABAT_2);
+    const WEJSCIE = DZIEN / 2, CZTERY = DZIEN * 6 / 8;
+    const rabat = () => RABAT;  // od dwóch dni 15% mniej od całości
     const el = (id) => document.getElementById(id);
     const pole = { dni: el('kalkDni'), ile: el('kalkIle'), etykieta: el('kalkEtykieta'), od: el('kalkOd'), kwota: el('kalkKwota'), zl: el('kalkZl'), opis: el('kalkOpis') };
     const minus = kalk.querySelector('[data-dni="-1"]'), plus = kalk.querySelector('[data-dni="1"]');
