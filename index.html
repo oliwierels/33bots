@@ -48,10 +48,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      Przebudowa po zmianach w HTML:
      npx tailwindcss -c tailwind.config.js -i tw-input.css -o assets-redesign.css --minify -->
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />
 <link rel="stylesheet" href="assets-redesign.css?v=ecec55be" />
 
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="css/site.css?v=addcee4f" />
+<link rel="stylesheet" href="css/site.css?v=be274d99" />
 <link rel="stylesheet" href="css/glowna.css?v=edda4ed1" />
 
 <script type="application/ld+json">
@@ -258,7 +259,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <figure class="hero__media" id="heroMedia">
-    <img src="realizacja-gala-wsrod-gosci.jpg" alt="Robot humanoidalny wśród gości gali" fetchpriority="high" decoding="async" width="900" height="1200">
+    <img src="realizacja-gala-wsrod-gosci.jpg" srcset="realizacja-gala-wsrod-gosci-400.webp 400w, realizacja-gala-wsrod-gosci-760.webp 760w, realizacja-gala-wsrod-gosci.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Robot humanoidalny wśród gości gali" fetchpriority="high" decoding="async" width="900" height="1200">
     <figcaption class="hero__podpis">
       <span class="label" id="heroLicznik">01 / 06</span>
       <span class="hero__opis" id="heroOpis"><b>Drezdeńska Noc Zamków</b> · Drezno</span>
@@ -905,7 +906,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="dzien-kobiet-w-firmie.html">Dzień Kobiet w&nbsp;firmie</a>
         <a href="atrakcje-na-studniowke.html">Atrakcje na studniówkę</a>
         <a href="atrakcje-na-wesele.html">Atrakcje na wesele</a>
-        <a href="ile-kosztuje-wesele.html">Ile kosztuje wesele w&nbsp;2026</a>
+        <a href="ile-kosztuje-wesele.html">Ile kosztuje wesele w&nbsp;2027</a>
         <a href="blog.html">Wszystkie poradniki</a>
       </div>
     </div>
@@ -1015,12 +1016,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const pokazSlajd = async (n) => {
     const s = SLAJDY[n];
     const wstepnie = new Image();
-    wstepnie.src = s.src;
+    const zestaw = s.src.replace(/^(.*)\.jpg$/, "$1-400.webp 400w, $1-760.webp 760w, $1.webp 900w");
+    wstepnie.sizes = heroImg.sizes; wstepnie.srcset = zestaw; wstepnie.src = s.src;
     try { await wstepnie.decode(); } catch (e) { /* pokaż mimo to */ }
     heroImg.classList.add('znika');
     await new Promise((r) => setTimeout(r, reduce ? 0 : 400));
     heroImg.removeAttribute('fetchpriority');
-    heroImg.src = s.src; heroImg.alt = s.alt;
+    heroImg.srcset = zestaw; heroImg.src = s.src; heroImg.alt = s.alt;
     heroImg.removeAttribute('width'); heroImg.removeAttribute('height');
     heroLicznik.textContent = `${nr(n + 1)} / ${nr(SLAJDY.length)}`;
     heroOpis.replaceChildren(Object.assign(document.createElement('b'), { textContent: s.klient }), ` · ${s.gdzie}`);

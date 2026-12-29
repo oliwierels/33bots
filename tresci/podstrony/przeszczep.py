@@ -137,7 +137,7 @@ def przenies(sciezka):
 
     # Arkusze: nowy system + warstwa podstron zamiast style.css.
     t = re.sub(r'<link rel="stylesheet" href="style\.css[^"]*"\s*/?>',
-               '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />\n'
+               '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />\n<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />\n'
                '  <script>document.documentElement.classList.add(\'js\');</script>\n'
                '  <link rel="stylesheet" href="css/site.css" />\n'
                '  <link rel="stylesheet" href="css/podstrony.css" />', t, count=1)

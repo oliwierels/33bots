@@ -29,12 +29,13 @@
   const pokazSlajd = async (n) => {
     const s = SLAJDY[n];
     const wstepnie = new Image();
-    wstepnie.src = s.src;
+    const zestaw = s.src.replace(/^(.*)\.jpg$/, "$1-400.webp 400w, $1-760.webp 760w, $1.webp 900w");
+    wstepnie.sizes = heroImg.sizes; wstepnie.srcset = zestaw; wstepnie.src = s.src;
     try { await wstepnie.decode(); } catch (e) { /* pokaż mimo to */ }
     heroImg.classList.add('znika');
     await new Promise((r) => setTimeout(r, reduce ? 0 : 400));
     heroImg.removeAttribute('fetchpriority');
-    heroImg.src = s.src; heroImg.alt = s.alt;
+    heroImg.srcset = zestaw; heroImg.src = s.src; heroImg.alt = s.alt;
     heroImg.removeAttribute('width'); heroImg.removeAttribute('height');
     heroLicznik.textContent = `${nr(n + 1)} / ${nr(SLAJDY.length)}`;
     heroOpis.replaceChildren(Object.assign(document.createElement('b'), { textContent: s.klient }), ` · ${s.gdzie}`);

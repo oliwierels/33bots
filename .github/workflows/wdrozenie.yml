@@ -187,3 +187,47 @@ jobs:
             echo "UWAGA: serwer podaje inną wersję niż wdrożona."
             echo "Najczęstsza przyczyna to bufor po stronie hostingu — odśwież stronę za chwilę."
           fi
+
+      # IndexNow: Bing, Seznam i Yandex dostają adresy, których treść zmieniła się dzisiaj
+      # (lastmod w sitemap.xml pochodzi z rejestru treści, więc zmiana stylu niczego nie zgłasza).
+      # Google z tego nie korzysta. Klucz jest jawny z założenia: leży na stronie jako <KLUCZ>.txt.
+      - name: Zgłoś zmienione adresy do IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import datetime, glob, json, re, urllib.request
+          klucz = next(p[:-4] for p in glob.glob('*.txt') if re.fullmatch(r'[0-9a-f]{32}\.txt', p))
+          dni = {datetime.datetime.now(datetime.timezone.utc).date().isoformat()}
+          mapa = open('sitemap.xml', encoding='utf-8').read()
+          adresy = [u for u, d in re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', mapa) if d in dni]
+          if not adresy:
+              print('Dziś nie zmieniła się treść żadnej strony, nie ma czego zgłaszać.'); raise SystemExit(0)
+          dane = json.dumps({'host': '33bots.pl', 'key': klucz, 'keyLocation': f'https://33bots.pl/{klucz}.txt', 'urlList': adresy}).encode()
+          z = urllib.request.Request('https://api.indexnow.org/indexnow', data=dane, headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(z, timeout=30) as o:
+              print(f'IndexNow: HTTP {o.status}, adresów: {len(adresy)}')
+          print('\n'.join(adresy))
+          PY
+
+      # Kontrola żywej strony: nowe tytuły, brak noindex i pliki, od których zależy wygląd.
+      - name: Sprawdź żywe podstrony
+        run: |
+          python3 - <<'PY'
+          import re, sys, time, urllib.request
+          def pobierz(u):
+              z = urllib.request.Request(u, headers={'User-Agent': 'kontrola-wdrozenia', 'Cache-Control': 'no-cache'})
+              with urllib.request.urlopen(z, timeout=30) as o: return o.status, o.read().decode('utf-8', 'replace')
+          mapa = open('sitemap.xml', encoding='utf-8').read()
+          adresy = re.findall(r'<loc>([^<]+)</loc>', mapa); zle = []
+          for u in adresy:
+              plik = u.rsplit('/', 1)[1] or 'index.html'
+              tytul = lambda t: (re.search(r'<title>(.*?)</title>', t, re.S) or [0, ''])[1].strip()
+              try: kod, t = pobierz(u)
+              except Exception as e: zle.append(f'{u}: {e}'); continue
+              if tytul(t) != tytul(open(plik, encoding='utf-8').read()): zle.append(f'{u}: inny tytuł niż w repozytorium')
+              if re.search(r'<meta[^>]+robots[^>]+noindex', t): zle.append(f'{u}: noindex')
+              if f'rel="canonical" href="{u}"' not in t: zle.append(f'{u}: canonical')
+              time.sleep(0.05)
+          print(f'Sprawdzone adresy: {len(adresy)}, błędy: {len(zle)}'); print('\n'.join(zle[:40]))
+          sys.exit(1 if zle else 0)
+          PY

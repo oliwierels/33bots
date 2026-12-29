@@ -182,6 +182,7 @@ def zbuduj(plik_zrodla):
 <link rel="alternate" type="application/rss+xml" title="33bots – blog RSS" href="https://33bots.pl/feed.xml" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="css/site.css" />
 {ld_html}

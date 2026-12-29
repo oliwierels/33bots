@@ -680,7 +680,7 @@ class Strona:
         r = self.r
         glowa = (TU / f'glowa-{r["kod"]}.html').read_text(encoding='utf-8')
         style = [
-            '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />',
+            '<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk-latin-wght-normal.woff2" />\n<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" />',
             "<script>document.documentElement.classList.add('js');</script>",
         ]
         if r['panel_dostepnosci']:

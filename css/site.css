@@ -31,6 +31,10 @@
   font-weight: 200 800; font-style: normal; font-display: swap;
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* Font zastępczy o metrykach dopasowanych do właściwego: po doczytaniu fontu tekst nie przeskakuje (CLS). */
+@font-face { font-family: "Space Grotesk Zapas"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 106%; ascent-override: 92.8%; descent-override: 27.5%; line-gap-override: 0%; }
+@font-face { font-family: "Plus Jakarta Zapas"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 103.7%; ascent-override: 100.1%; descent-override: 21.4%; line-gap-override: 0%; }
+
 
 /* ——— Tokeny ——— */
 :root {
@@ -51,8 +55,8 @@
   --container: 1440px; --margin: 20px; --gutter: 16px; --nav-h: 72px;
   /* Najmniejszy odstęp tekstu od krawędzi kontenera z ramką lub tłem. */
   --inset: 24px;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Zapas", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Plus Jakarta Zapas", system-ui, sans-serif;
 }
 @media (min-width: 640px)  { :root { --margin: 32px; } }
 @media (min-width: 1024px) { :root { --margin: 64px; --gutter: 24px; --inset: 32px; } }
@@ -582,6 +586,17 @@ fieldset.pole > legend { margin-bottom: 8px; }
 .ramka { margin: 40px 0 0; padding: var(--inset); border: 1px solid var(--line-strong); }
 .ramka > :first-child { margin-top: 0; }
 .ramka .label { margin-bottom: 12px; }
+/* Kalkulator w artykule (ile-kosztuje-wesele) */
+.kalk { margin: 40px 0 0; padding: 24px 0; border-block: 1px solid var(--line-strong); }
+.kalk__pola { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.kalk__pole { display: grid; gap: 8px; font: 500 0.9375rem/1.4 var(--font-body); color: var(--text-2); }
+.kalk__pole input, .kalk__pole select { width: 100%; height: 52px; margin: 0; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text); font: 400 1.0625rem/1 var(--font-body); color-scheme: dark; }
+.kalk__pole option { background: #111; color: #fff; }
+.kalk__pole input:focus-visible, .kalk__pole select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prose .kalk__wynik { margin: 24px 0 0; color: var(--text-2); }
+.kalk__wynik strong { font: 300 2.5rem/1.1 var(--font-display); letter-spacing: -.02em; color: var(--text); margin-right: 8px; }
+.prose .kalk__opis { margin: 8px 0 0; font-size: 0.9375rem; color: var(--text-2); }
+@media (max-width: 479px) { .kalk__pola { grid-template-columns: 1fr; gap: 16px; } }
 .tabela { margin: 40px 0 0; overflow-x: auto; }
 .tabela table { width: 100%; min-width: 600px; font: 400 0.9375rem/1.5 var(--font-body); }
 .tabela th { padding: 0 16px var(--inset) 0; text-align: left; vertical-align: bottom; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--line-strong); }
