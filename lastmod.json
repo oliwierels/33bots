@@ -1,15 +1,15 @@
 {
  "/": {
-  "hash": "b4b67d7f673d67b2b24e229eacd7969316e67eab948e98b696a348f57180002d",
-  "lastmod": "2026-12-29"
+  "hash": "5199695d864bf5f2c4076798c2aa088cb20e09567cd32b49f616473a38a522d3",
+  "lastmod": "2026-12-30"
  },
  "404": {
-  "hash": "61dd0aeb527dfa2cbd6886e7ef98a4ace7708f8ca5dcbb2e4145ab47c62dddfd",
-  "lastmod": "2026-12-19"
+  "hash": "bdbbc892a96ec31bf22f2e668779beee7c47507c47edf12fa1843054d1fe79f1",
+  "lastmod": "2026-12-30"
  },
  "ablauf": {
-  "hash": "41f9be1562f77c5a941a6f4e9330fac9a552f974b9128b4dedd8251f23e593f7",
-  "lastmod": "2026-12-20"
+  "hash": "82224898a690a34bba4290678e34a79b11456007fff011c57818699b1a49e8d8",
+  "lastmod": "2026-12-30"
  },
  "datenschutz": {
   "hash": "49b66e7d6c64c0103340a35b58cc26f51555af9e02a9db12d466d366e162bdac",
@@ -28,36 +28,36 @@
   "lastmod": "2026-12-20"
  },
  "magazin/humanoiden-roboter-kaufen-oder-mieten": {
-  "hash": "1c494124cc5c9456be9b71c4693f3207ad5d38fd3e3104c32a1af1d996d30493",
-  "lastmod": "2026-12-20"
+  "hash": "e0d5668a44caa7298c219d791a7ab20bf25cca3ef1b0255a46abad7d9261f40f",
+  "lastmod": "2026-12-30"
  },
  "magazin/unitree-g1-was-er-kann": {
   "hash": "bf7da67935aeaeb074873ce9c3245d9909672b1a8d859faa916eaec36a4674e7",
   "lastmod": "2026-12-20"
  },
  "messeroboter-mieten": {
-  "hash": "cc26dfeb2e46b255c70ddbccf9518cd99acb6445e6678de461bba50138d2d8db",
-  "lastmod": "2026-12-20"
+  "hash": "bb0f7f50fa7e325793ea2dd68063af1ee886731ddab09b8d40d013bac29dc998",
+  "lastmod": "2026-12-30"
  },
  "partner": {
   "hash": "fe8775812563c333e8f9bf848ed0fdd59ca14ca8c6b79af5322d612b6737b694",
   "lastmod": "2026-12-20"
  },
  "preise": {
-  "hash": "ff7d29ef3f6b80671c134255c61411f29d7371762fcbc1e43a6a81f8189a9e2f",
-  "lastmod": "2026-12-29"
+  "hash": "115f1a60e5f44b5377fe2ebe3ceac68688e027e3c255e2c6e1cdb6352e021292",
+  "lastmod": "2026-12-30"
  },
  "referenzen": {
-  "hash": "9cec5956bb270f26328b4db07edc2dfb215000964203827fb128fb43eb429273",
-  "lastmod": "2026-12-29"
+  "hash": "36d6b41aa6a48f39fa1f6232bd0b0deadb4981c583cce9389cf65fb3bd6de8b0",
+  "lastmod": "2026-12-30"
  },
  "roboter-firmenfeier": {
-  "hash": "66f35ddbc2b558f1ba9d1f4fa593d70c8518c944eee4e267c573e42e4663a3e5",
-  "lastmod": "2026-12-20"
+  "hash": "033ed3923e5bee17f92b9670da9a4b5b04d30ffb9a6d01e3bb06c3b2e701e670",
+  "lastmod": "2026-12-30"
  },
  "roboter-hochzeit": {
-  "hash": "d5cbb4f8ae6aed6f940504999f3166578c34c936bd4d5635bc20b46ddab5ed9e",
-  "lastmod": "2026-12-20"
+  "hash": "2598dc98d1671dc60994dd5f5214daac9098281b83aba05857dd0d9a11fa96ff",
+  "lastmod": "2026-12-30"
  },
  "roboter-mieten-berlin": {
   "hash": "2c691f76997c50fc0d2270b51dae416f0d1af842daffeb4a1441b3466dcc4a5e",
@@ -72,27 +72,27 @@
   "lastmod": "2026-12-20"
  },
  "roboter-mieten-muenchen": {
-  "hash": "2d4271e2e8a349048b163090265cfee9013977163fa33a2001f48cf3710bc229",
-  "lastmod": "2026-12-20"
+  "hash": "e97e4bba9277300873202eeea351777db035a6b12eda331cac07cf07b90cf4c7",
+  "lastmod": "2026-12-30"
  },
  "roboter-moderator": {
-  "hash": "438029fc894fed4bc028cc035e201c99c63751c359112ab74c524892b3b1e927",
-  "lastmod": "2026-12-20"
+  "hash": "b569d301cb4c766a49af4d3ae551eb3351428dafebc3b3dd11cdfcc83aa04192",
+  "lastmod": "2026-12-30"
  },
  "roboter-show": {
-  "hash": "e9dfd4825169880a24f2185111dca08ce807a3a3659c9bb01e9b3a326a0b6846",
-  "lastmod": "2026-12-29"
+  "hash": "9fddb07e5585aa88969a83af1f6a74958d2a82229b655ee5d54bb3583dc7554b",
+  "lastmod": "2026-12-30"
  },
  "roboter-weihnachtsfeier": {
-  "hash": "cab82bdf9f554e8cfd3bb486ddc9d48f58eba61fcd2ccdeacf1733cf1cbffd05",
-  "lastmod": "2026-12-20"
+  "hash": "76be5e6fdc3533a71444581fe9f1fcc1e5c76d694c327db01216c9b811a77593",
+  "lastmod": "2026-12-30"
  },
  "ueber-uns": {
   "hash": "06859384fa1b9e7c81038dc491c503e8a8c6f2a7d04228ba8e67da972fd07142",
   "lastmod": "2026-12-19"
  },
  "unitree-g1-mieten": {
-  "hash": "57ac10f785f13a15563c81c02c1a9816c5fc5ab58918f68dab8001d73b39fe0b",
-  "lastmod": "2026-12-20"
+  "hash": "9851740a46f9c06723cf221c6597d0cff21a22d81059969f02e0227c2ce87463",
+  "lastmod": "2026-12-30"
  }
 }
