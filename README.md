@@ -1,7 +1,7 @@
 # novarobots.de
 
 Statyczna strona NovaRobots: wynajem humanoidalnego robota Unitree G1 z operatorem na eventy w Niemczech.
-Strona ma 22 adresy, w tym 18 indeksowanych i 4 z noindex. Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd v3 (grudzień 2026, „techniczny edytorial”, na wzór robonova.pl): papier i tusz, wąska czcionka Big Shoulders w wersalikach, linie włosowe, kanciaste formy, jeden akcent (ultramaryna). Na stronie głównej robot jako „duch” 3D z otwartych danych Unitree (`medien/nova`, licencja BSD-3 w Impressum).
+Strona ma 23 strony: 20 indeksowanych (tyle adresów jest w `sitemap.xml`) i 3 z noindex (`/impressum/`, `/datenschutz/`, `/404.html`). Każdy tekst jest napisany od zera po niemiecku i opiera się tylko na potwierdzonych faktach. Wygląd v3 (grudzień 2026, „techniczny edytorial”, na wzór robonova.pl): papier i tusz, wąska czcionka Big Shoulders w wersalikach, linie włosowe, kanciaste formy, jeden akcent (ultramaryna). Na stronie głównej robot jako „duch” 3D z otwartych danych Unitree (`medien/nova`, licencja BSD-3 w Impressum).
 
 ## Struktura
 
@@ -15,11 +15,11 @@ Strona ma 22 adresy, w tym 18 indeksowanych i 4 z noindex. Każdy tekst jest nap
 | `medien/nova/` | Model 3D `g1.glb`, program `geist.js` (three.js), stopklatka `geist*.webp`, rysunek techniczny, licencja Unitree. |
 | `fonts/` | Big Shoulders i Hanken Grotesk (OFL), hostowane lokalnie, bez Google Fonts. |
 | `medien/` | Zdjęcia (webp oraz wersje -480) i wideo z naszych realizacji, a także logo. |
-| `statisch/` | `.htaccess`, `robots.txt` i favicony. |
+| `statisch/` | `.htaccess`, `robots.txt`, favicony i jawny klucz IndexNow (`<klucz>.txt`, treść pliku = jego nazwa). Wszystko stąd trafia do głównego katalogu `site/`. |
 | `site/` | **Gotowa strona do wgrania na serwer** (wynik `python3 build.py`). |
 | `lastmod.json` | Data zmiany każdej strony. Zmienia się tylko wtedy, gdy zmieni się treść. |
 | `werkzeuge/` | Skrypty: ikony i testy wszystkich podstron. |
-| `entwuerfe/` | Strony gotowe, ale wstrzymane (nie trafiają do `site/`). `33-roboter-mieten-dresden.html` czeka na decyzję o zdjęciach z Dresdner Schlössernacht: na koszulce robota widać napis „robotollern”. Żeby ją opublikować, przenieś plik do `seiten/` i dopisz Dresden w `FUSS_SPALTEN` w `build.py`. |
+| `entwuerfe/` | Strony gotowe, ale wstrzymane (nie trafiają do `site/`). `33-roboter-mieten-dresden.html` czeka na decyzję o zdjęciach z Dresdner Schlössernacht: na koszulce robota widać napis „robotollern”. Żeby ją opublikować, przenieś plik do `seiten/` i dopisz Dresden w `FUSS_SPALTEN` w `build.py`. Od 30.12.2026 żadna żywa strona nie używa czterech zdjęć z tym napisem (`dresdner-schloessernacht-gaeste`, `dresdner-schloessernacht-ballsaal`, `schloessernacht-krone`, `schloessernacht-roter-teppich`) ani `schloessernacht-selfies` (ścianka sponsorów); pliki zostały w `medien/img/` do decyzji. Referencję ilustruje tylko `dresdner-schloessernacht-nacht` (bez napisów). Szkic nadal używa starych zdjęć. |
 
 Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). Ostrzeżenia (długość title i description, duplikaty, brakujące zdjęcia, pozostawione placeholdery) wypisuje na końcu.
 
@@ -38,6 +38,7 @@ Budowanie: `python3 build.py` (potrzebuje Pythona 3 i ImageMagick `identify`). O
 | `/roboter-show/` | roboter show |
 | `/roboter-mieten-berlin/`, `/roboter-mieten-muenchen/`, `/roboter-mieten-frankfurt/` | roboter mieten + miasto; targi danego miasta (daty potwierdzone u organizatorów, stan 12.2026), lokalne zasady targów, ceny z dojazdem |
 | `/referenzen/`, `/ablauf/`, `/ueber-uns/`, `/kontakt/` | zaufanie, planowanie, kontakt |
+| `/partner/` | program partnerski dla firm budujących stoiska i agencji (formularz na ten sam adres Formspree, pole `anfrageart=Partnerprogramm`) |
 | `/magazin/` + 2 artykuły | unitree g1, humanoider roboter kaufen |
 | `/impressum/`, `/datenschutz/`, `/404.html` | noindex |
 
@@ -60,6 +61,7 @@ Tak samo jak przy 33bots.pl: po każdej zmianie na gałęzi `claude/novarobots-d
 - Workflow: `.github/workflows/wdrozenie.yml`. Korzysta z istniejącego sekretu `DEPLOY_TOKEN`, więc nie trzeba dodawać nowych sekretów.
 - Skrypt serwera: `narzedzia-serwer/deploy.php`. Zawiera tylko skrót SHA-256 tokenu, a nie sam token, więc wgrywa się go bez zmian prosto z repozytorium.
 - Dopóki `deploy.php` nie odpowiada, workflow pomija wdrożenie i kończy się na zielono.
+- Po wdrożeniu dwa kroki, które niczego nie cofają ani nie blokują (`continue-on-error`): kontrola wszystkich adresów z sitemapy na żywej stronie (200, ten sam title, brak noindex, canonical, jeden h1, prawdziwe 404, jedno 301 z http://www) oraz zgłoszenie do IndexNow adresów, których `lastmod` zmienił się względem poprzedniego commita (Bing, Seznam, Yandex; Google z tego nie korzysta).
 
 Jednorazowo w panelu cyber_Folks:
 1. Serwery DNS domeny novarobots.de: `ns1.cyberfolks.pl`, `ns2.cyberfolks.pl`, `ns3.cyberfolks.pl`. Dziś domena nie ma serwerów DNS, a rejestr podaje tylko adres parkingu rejestratora (109.234.110.254, Key-Systems).

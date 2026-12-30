@@ -89,3 +89,107 @@ jobs:
           else
             echo "UWAGA: strona odpowiada HTTP ${KOD} albo sitemap różni się od wdrożonej — sprawdź ręcznie."; exit 1
           fi
+
+      # Kontrola żywych podstron: każdy adres z sitemapy ma dać 200, ten sam <title> co w repozytorium,
+      # brak noindex (meta i nagłówek X-Robots-Tag), canonical na siebie i dokładnie jeden <h1>.
+      # Do tego: nieistniejący adres musi dać prawdziwe 404, a http://www → jedno 301 na https bez www.
+      # Krok działa już po wdrożeniu: jego błąd niczego nie cofa i nie blokuje (continue-on-error),
+      # widać go jako ostrzeżenie przy kroku i w podsumowaniu przebiegu.
+      - name: Sprawdź żywe podstrony
+        continue-on-error: true
+        run: |
+          [ -f /tmp/odpowiedz.txt ] || exit 0
+          python3 - <<'PY'
+          import os, re, sys, time, urllib.error, urllib.request
+          UA = 'Mozilla/5.0 (compatible; kontrola-wdrozenia; +https://novarobots.de/)'
+          class BezSkoku(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k): return None
+          bez_skoku = urllib.request.build_opener(BezSkoku)
+          def pobierz(u, skoki=True):
+              # Hosting potrafi chwilowo odpowiedzieć 403 albo zerwać połączenie: trzy ponowienia z przerwą.
+              for proba in range(4):
+                  try:
+                      z = urllib.request.Request(u, headers={'User-Agent': UA, 'Cache-Control': 'no-cache'})
+                      with (urllib.request.urlopen(z, timeout=30) if skoki else bez_skoku.open(z, timeout=30)) as o:
+                          return o.status, o.headers, o.read().decode('utf-8', 'replace')
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (403, 429, 500, 502, 503) or proba == 3: return e.code, e.headers, ''
+                  except Exception as e:
+                      if proba == 3: return 0, {}, str(e)
+                  time.sleep(10 * (proba + 1))
+          tytul = lambda t: (re.search(r'<title>(.*?)</title>', t, re.S) or [0, ''])[1].strip()
+          adresy = re.findall(r'<loc>([^<]+)</loc>', open('site/sitemap.xml', encoding='utf-8').read())
+          zle = []
+          for u in adresy:
+              plik = 'site/' + u.split('novarobots.de/', 1)[1] + 'index.html'
+              kod, nagl, t = pobierz(u)
+              if kod != 200: zle.append(f'{u}: HTTP {kod} {t[:80]}'); continue
+              if tytul(t) != tytul(open(plik, encoding='utf-8').read()): zle.append(f'{u}: inny tytuł niż w repozytorium')
+              if re.search(r'<meta[^>]+name="robots"[^>]+noindex', t) or 'noindex' in (nagl.get('X-Robots-Tag') or ''): zle.append(f'{u}: noindex')
+              if t.count('<link rel="canonical"') != 1 or f'<link rel="canonical" href="{u}">' not in t: zle.append(f'{u}: canonical')
+              if len(re.findall(r'<h1[\s>]', t)) != 1: zle.append(f'{u}: liczba <h1> inna niż 1')
+              time.sleep(1)
+          kod, _, _ = pobierz('https://novarobots.de/kontrola-wdrozenia-nie-ma-takiej-strony/')
+          if kod != 404: zle.append(f'nieistniejący adres daje HTTP {kod} zamiast 404')
+          kod, nagl, _ = pobierz('http://www.novarobots.de/preise/', skoki=False)
+          if kod != 301 or (nagl.get('Location') or '') != 'https://novarobots.de/preise/':
+              zle.append(f'http://www.novarobots.de/preise/: HTTP {kod} → {nagl.get("Location")}, oczekiwane 301 → https://novarobots.de/preise/')
+          wynik = f'Sprawdzone adresy: {len(adresy)} + 404 + przekierowanie, błędy: {len(zle)}'
+          print(wynik); print('\n'.join(zle[:40]))
+          if os.environ.get('GITHUB_STEP_SUMMARY'):
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                  f.write('\n' + wynik + '\n' + ''.join(f'- {z}\n' for z in zle[:40]))
+          sys.exit(1 if zle else 0)
+          PY
+
+      # IndexNow: Bing, Seznam i Yandex dostają adresy, których lastmod w sitemap.xml zmienił się względem
+      # poprzedniego commita (lastmod pochodzi z lastmod.json, więc zmiana stylu niczego nie zgłasza).
+      # Pierwszy przebieg z kluczem zgłasza całą sitemapę. Google z IndexNow nie korzysta.
+      # Klucz jest jawny z założenia: leży na stronie jako <KLUCZ>.txt (źródło: statisch/<KLUCZ>.txt).
+      # Błąd tego kroku niczego nie cofa i nie blokuje (continue-on-error).
+      - name: Zgłoś zmienione adresy do IndexNow
+        continue-on-error: true
+        env:
+          POPRZEDNI: ${{ github.event.before }}
+        run: |
+          [ -f /tmp/odpowiedz.txt ] || exit 0
+          # Checkout pobiera tylko ostatni commit; poprzednią sitemapę dociągamy po identyfikatorze commita.
+          case "${POPRZEDNI:-}" in ''|*[!0]*) ;; *) POPRZEDNI='' ;; esac
+          if [ -n "${POPRZEDNI}" ]; then git fetch --quiet --no-tags --depth=1 origin "${POPRZEDNI}" || true; fi
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, urllib.error, urllib.request
+          DOMENA = 'novarobots.de'
+          klucze = [os.path.basename(p)[:-4] for p in glob.glob('site/*.txt') if re.fullmatch(r'[0-9a-f]{32}\.txt', os.path.basename(p))]
+          if not klucze:
+              print('Brak pliku z kluczem IndexNow w site/ — pomijam.'); raise SystemExit(0)
+          klucz = klucze[0]
+          if open(f'site/{klucz}.txt', encoding='utf-8').read().strip() != klucz:
+              print('Treść pliku klucza nie zgadza się z jego nazwą — pomijam.'); raise SystemExit(0)
+          mapa = lambda s: dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', s))
+          teraz = mapa(open('site/sitemap.xml', encoding='utf-8').read())
+          poprzedni = os.environ.get('POPRZEDNI', '')
+          adresy = []
+          if poprzedni and not set(poprzedni) <= {'0'}:
+              git = lambda sciezka: subprocess.run(['git', 'show', f'{poprzedni}:{sciezka}'], capture_output=True, text=True)
+              stara = git('site/sitemap.xml')
+              if stara.returncode != 0:
+                  print('Nie udało się odczytać poprzedniej sitemapy — nic nie zgłaszam.'); raise SystemExit(0)
+              if git(f'site/{klucz}.txt').returncode != 0:
+                  adresy = sorted(teraz)   # klucz jest nowy: pierwsze zgłoszenie obejmuje całą sitemapę
+              else:
+                  przedtem = mapa(stara.stdout)
+                  adresy = sorted(u for u, d in teraz.items() if przedtem.get(u) != d)
+          if not adresy:
+              print('Żaden lastmod się nie zmienił (albo uruchomienie ręczne) — nie ma czego zgłaszać.'); raise SystemExit(0)
+          dane = json.dumps({'host': DOMENA, 'key': klucz, 'keyLocation': f'https://{DOMENA}/{klucz}.txt', 'urlList': adresy}).encode('utf-8')
+          z = urllib.request.Request('https://api.indexnow.org/indexnow', data=dane, headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              with urllib.request.urlopen(z, timeout=30) as o:
+                  print(f'IndexNow: HTTP {o.status}, zgłoszonych adresów: {len(adresy)}')
+          except urllib.error.HTTPError as e:
+              # 403/422 przy pierwszym wdrożeniu: plik klucza nie był jeszcze widoczny na serwerze.
+              print(f'IndexNow odrzucił zgłoszenie: HTTP {e.code} {e.read()[:200]!r}')
+          except Exception as e:
+              print(f'IndexNow niedostępny: {e}')
+          print('\n'.join(adresy))
+          PY
