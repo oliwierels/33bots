@@ -97,44 +97,54 @@ jobs:
       # widać go jako ostrzeżenie przy kroku i w podsumowaniu przebiegu.
       - name: Sprawdź żywe podstrony
         continue-on-error: true
+        timeout-minutes: 6
         run: |
           [ -f /tmp/odpowiedz.txt ] || exit 0
           python3 - <<'PY'
           import os, re, sys, time, urllib.error, urllib.request
           UA = 'Mozilla/5.0 (compatible; kontrola-wdrozenia; +https://novarobots.de/)'
+          ODSTEP = 2        # sekundy przed każdym zapytaniem, także po błędzie
+          LIMIT = 25        # najwyżej tyle adresów z sitemapy na jeden przebieg
           class BezSkoku(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *a, **k): return None
           bez_skoku = urllib.request.build_opener(BezSkoku)
           def pobierz(u, skoki=True):
-              # Hosting potrafi chwilowo odpowiedzieć 403 albo zerwać połączenie: trzy ponowienia z przerwą.
-              for proba in range(4):
+              # Jedno ponowienie po 20 s. Seria ponowień z adresu, który hosting już odciął, tylko przedłuża blokadę.
+              for proba in range(2):
+                  time.sleep(ODSTEP)
                   try:
                       z = urllib.request.Request(u, headers={'User-Agent': UA, 'Cache-Control': 'no-cache'})
-                      with (urllib.request.urlopen(z, timeout=30) if skoki else bez_skoku.open(z, timeout=30)) as o:
+                      with (urllib.request.urlopen(z, timeout=20) if skoki else bez_skoku.open(z, timeout=20)) as o:
                           return o.status, o.headers, o.read().decode('utf-8', 'replace')
                   except urllib.error.HTTPError as e:
-                      if e.code not in (403, 429, 500, 502, 503) or proba == 3: return e.code, e.headers, ''
+                      if e.code not in (403, 429, 500, 502, 503) or proba == 1: return e.code, e.headers, ''
                   except Exception as e:
-                      if proba == 3: return 0, {}, str(e)
-                  time.sleep(10 * (proba + 1))
+                      if proba == 1: return 0, {}, str(e)
+                  time.sleep(20)
           tytul = lambda t: (re.search(r'<title>(.*?)</title>', t, re.S) or [0, ''])[1].strip()
-          adresy = re.findall(r'<loc>([^<]+)</loc>', open('site/sitemap.xml', encoding='utf-8').read())
-          zle = []
+          wszystkie = re.findall(r'<loc>([^<]+)</loc>', open('site/sitemap.xml', encoding='utf-8').read())
+          adresy = wszystkie[:LIMIT]
+          zle, z_rzedu, przerwane = [], 0, False
           for u in adresy:
               plik = 'site/' + u.split('novarobots.de/', 1)[1] + 'index.html'
               kod, nagl, t = pobierz(u)
-              if kod != 200: zle.append(f'{u}: HTTP {kod} {t[:80]}'); continue
+              if kod != 200:
+                  zle.append(f'{u}: HTTP {kod} {t[:80]}'); z_rzedu += 1
+                  if z_rzedu == 3:
+                      zle.append('trzy błędy z rzędu: kontrola przerwana, żeby nie przedłużać blokady adresu IP'); przerwane = True; break
+                  continue
+              z_rzedu = 0
               if tytul(t) != tytul(open(plik, encoding='utf-8').read()): zle.append(f'{u}: inny tytuł niż w repozytorium')
               if re.search(r'<meta[^>]+name="robots"[^>]+noindex', t) or 'noindex' in (nagl.get('X-Robots-Tag') or ''): zle.append(f'{u}: noindex')
               if t.count('<link rel="canonical"') != 1 or f'<link rel="canonical" href="{u}">' not in t: zle.append(f'{u}: canonical')
               if len(re.findall(r'<h1[\s>]', t)) != 1: zle.append(f'{u}: liczba <h1> inna niż 1')
-              time.sleep(1)
-          kod, _, _ = pobierz('https://novarobots.de/kontrola-wdrozenia-nie-ma-takiej-strony/')
-          if kod != 404: zle.append(f'nieistniejący adres daje HTTP {kod} zamiast 404')
-          kod, nagl, _ = pobierz('http://www.novarobots.de/preise/', skoki=False)
-          if kod != 301 or (nagl.get('Location') or '') != 'https://novarobots.de/preise/':
-              zle.append(f'http://www.novarobots.de/preise/: HTTP {kod} → {nagl.get("Location")}, oczekiwane 301 → https://novarobots.de/preise/')
-          wynik = f'Sprawdzone adresy: {len(adresy)} + 404 + przekierowanie, błędy: {len(zle)}'
+          if not przerwane:
+              kod, _, _ = pobierz('https://novarobots.de/kontrola-wdrozenia-nie-ma-takiej-strony/')
+              if kod != 404: zle.append(f'nieistniejący adres daje HTTP {kod} zamiast 404')
+              kod, nagl, _ = pobierz('http://www.novarobots.de/preise/', skoki=False)
+              if kod != 301 or (nagl.get('Location') or '') != 'https://novarobots.de/preise/':
+                  zle.append(f'http://www.novarobots.de/preise/: HTTP {kod} → {nagl.get("Location")}, oczekiwane 301 → https://novarobots.de/preise/')
+          wynik = f'Sprawdzone adresy: {len(adresy)} z {len(wszystkie)} + 404 + przekierowanie, błędy: {len(zle)}'
           print(wynik); print('\n'.join(zle[:40]))
           if os.environ.get('GITHUB_STEP_SUMMARY'):
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
@@ -142,13 +152,9 @@ jobs:
           sys.exit(1 if zle else 0)
           PY
 
-      # IndexNow: Bing, Seznam i Yandex dostają adresy, których lastmod w sitemap.xml zmienił się względem
-      # poprzedniego commita (lastmod pochodzi z lastmod.json, więc zmiana stylu niczego nie zgłasza).
-      # Pierwszy przebieg z kluczem zgłasza całą sitemapę. Google z IndexNow nie korzysta.
-      # Klucz jest jawny z założenia: leży na stronie jako <KLUCZ>.txt (źródło: statisch/<KLUCZ>.txt).
-      # Błąd tego kroku niczego nie cofa i nie blokuje (continue-on-error).
       - name: Zgłoś zmienione adresy do IndexNow
         continue-on-error: true
+        timeout-minutes: 3
         env:
           POPRZEDNI: ${{ github.event.before }}
         run: |
