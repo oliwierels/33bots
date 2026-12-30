@@ -74,7 +74,7 @@ def glowa(d, adres, data_zmiany):
     usluga = {'@context': 'https://schema.org', '@type': 'Service', 'name': u['name'], 'description': opis, 'url': url,
               'image': BAZA + u.get('image', 'robot-g1.jpg'), 'serviceType': 'Wynajem robota humanoidalnego na wydarzenia',
               'provider': dostawca, 'areaServed': {'@type': 'Country', 'name': 'Polska'},
-              'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'PLN', 'lowPrice': '5500', 'availability': 'https://schema.org/InStock', 'url': url + '#cena'}}
+              'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'PLN', 'lowPrice': u.get('lowPrice', '5500'), 'availability': 'https://schema.org/InStock', 'url': url + '#cena'}}
     strona = {'@context': 'https://schema.org', '@type': 'WebPage', 'url': url, 'name': bez_tagow(d['h1']), 'inLanguage': 'pl',
               'datePublished': d['opublikowano'], 'dateModified': data_zmiany,
               'publisher': {'@type': 'Organization', 'name': '33bots', 'url': BAZA}}
