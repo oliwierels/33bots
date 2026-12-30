@@ -95,9 +95,10 @@
         <h2 id="partner-h">Partner werden</h2>
         <p>Hinterlassen Sie uns Ihre Kontaktdaten. Wir melden uns {{antwort}} und stellen Ihnen die Konditionen vor.</p>
       </div>
-      <form class="form" action="mailto:{{email}}" method="post" enctype="text/plain" data-endpoint="https://formspree.io/f/mnjwvray" data-sent="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir melden uns {{antwort}}." data-fix="Bitte prüfen Sie die markierten Felder ({n})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder schreiben Sie an {{email}}." novalidate>
+      <form class="form" action="{{formular}}" method="post" data-endpoint="{{formular}}" data-sent="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir melden uns {{antwort}}." data-fix="Bitte prüfen Sie die markierten Felder ({n})." data-sending="Wird gesendet …" data-failed="Nicht gesendet: Die Verbindung ist fehlgeschlagen. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es erneut oder schreiben Sie an {{email}}." novalidate>
         <input type="hidden" name="_subject" value="Partneranfrage novarobots.de">
         <input type="hidden" name="seite" value="partner">
+        <input type="hidden" name="anfrageart" value="Partnerprogramm">
         <div class="field"><label for="p-firma">Firma</label>
           <input id="p-firma" name="firma" type="text" autocomplete="organization" required aria-describedby="p-firma-err">
           <p class="field__error" id="p-firma-err" hidden>Bitte geben Sie den Namen Ihrer Firma ein.</p></div>

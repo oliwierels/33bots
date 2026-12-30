@@ -119,6 +119,7 @@ ERSATZ = {
     "{{anfahrt.schwelle}}": f'{A["schwelle_km"]} km',
     "{{staedte.anzahl}}": str(len(STAEDTE)),
     "{{email}}": CFG["email"],
+    "{{formular}}": CFG["form_endpoint"],
     "{{antwort}}": CFG["antwort"],
     "{{brand}}": BRAND,
 }
@@ -535,13 +536,16 @@ def jsonld(meta, url, lastmod):
     graph.append(seite)
     if meta.get("service"):
         sv = meta["service"]
+        # Städteseiten zeigen Preise mit Anfahrt: dieselben Beträge stehen dann auch im Angebot (sichtbar = strukturiert)
+        km = KM[sv["stadt"]] if sv.get("stadt") else None
         graph.append({
             "@type": "Service", "@id": f"{url}#leistung", "name": sv["name"], "serviceType": sv.get("typ", sv["name"]),
             "description": sv.get("beschreibung", meta["description"]),
             "provider": {"@id": f"{DOMAIN}/#organisation"}, "areaServed": {"@type": "Country", "name": "Deutschland"},
             "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "url": url,
-                       "lowPrice": str(preis(2, 1)["summe"]), "highPrice": str(preis(8, 1)["summe"]),
-                       "description": "Netto ohne Anfahrt: Auftritt von 2 Stunden bis zu einem ganzen Veranstaltungstag"}})
+                       "lowPrice": str(preis(2, 1, km)["summe"]), "highPrice": str(preis(8, 1, km)["summe"]),
+                       "description": (f"Netto inklusive Anfahrt nach {sv['stadt']}: " if km else "Netto ohne Anfahrt: ")
+                                      + "Auftritt von 2 Stunden bis zu einem ganzen Veranstaltungstag"}})
     if meta.get("artikel"):
         ar = meta["artikel"]
         graph.append({"@type": "Article", "@id": f"{url}#artikel", "headline": reiner_text(meta["h1"]),
