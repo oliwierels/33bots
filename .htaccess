@@ -49,7 +49,7 @@ Redirect 301 /robot-na-wystawe.html                  /oferta-targi.html
 Redirect 301 /robot-na-konferencje.html              /oferta-konferencje.html
 Redirect 301 /robot-na-konferencje-technologiczna.html /oferta-konferencje.html
 Redirect 301 /wynajem-robotow.html                   /
-Redirect 301 /robot-humanoidalny-na-event.html       /
+Redirect 301 /robot-humanoidalny-na-event.html       /robot-na-event.html
 Redirect 301 /robot-na-event-korporacyjny.html       /roboty-na-eventy-firmowe.html
 Redirect 301 /wynajem-robota-do-firmy.html           /roboty-na-eventy-firmowe.html
 Redirect 301 /robot-na-event-miejski.html            /robot-na-dni-miasta.html

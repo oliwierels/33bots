@@ -43,11 +43,19 @@ def bez_numeru(s):
     return re.sub(r'(<p class="label sec__meta">)\d\d / \d\d · ', r'\1', s)
 
 
+def h2_formaty(s, naglowek):
+    """Nagłówek kalkulatora na podstronie. Fraza „wynajem robotów humanoidalnych” w H2 należy do strony głównej;
+    podstrony mają nagłówek neutralny, a strona targów własny (jedna intencja = jeden adres)."""
+    nowy, n = re.subn(r'(<h2 id="formaty-h" class="h2">).*?(</h2>)', lambda m: m.group(1) + naglowek + m.group(2), s, count=1, flags=re.S)
+    assert n == 1, 'brak nagłówka kalkulatora w index.html'
+    return nowy
+
+
 # Skala i „Widziani w”, pasy zdjęć z realizacji, kalkulator ceny i proces — wprost ze strony głównej.
 WSPOLNE = {
     'skala': wycinek(INDEX, '<section class="proof"', '</section>'),
     'pasy': wycinek(INDEX, '<div class="pasy wejscie" data-grupa="zdjecia">', '\n    </div>\n  </div>'),
-    'formaty': bez_numeru(wycinek(INDEX, '<section id="formaty"', '</section>')),
+    'formaty': h2_formaty(bez_numeru(wycinek(INDEX, '<section id="formaty"', '</section>')), 'Formaty i&nbsp;cena'),
     'proces': bez_numeru(wycinek(INDEX, '<section id="proces"', '</section>')),
 }
 # Kalkulator na stronie targów: od razu wariant „Targi” (dwa dni i więcej).
@@ -55,6 +63,7 @@ WSPOLNE['formaty-targi'] = (WSPOLNE['formaty']
                             .replace('name="kalk_format" value="dzien" checked', 'name="kalk_format" value="dzien"', 1)
                             .replace('name="kalk_format" value="dni" />', 'name="kalk_format" value="dni" checked />', 1))
 assert WSPOLNE['formaty-targi'].count('checked') == 1 and 'value="dni" checked' in WSPOLNE['formaty-targi']
+WSPOLNE['formaty-targi'] = h2_formaty(WSPOLNE['formaty-targi'], 'Wynajem robotów na targi – formaty i&nbsp;cena')
 GTM_NOSCRIPT = ('<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MR7R7CJ3"\n'
                 'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->')
 ALBACROSS = '<script>window._nQc="89159321";</script>\n<script async src="https://serve.albacross.com/track.js"></script>'
