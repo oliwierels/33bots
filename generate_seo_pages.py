@@ -163,7 +163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="index.html" class="logo">33BOTS</a>
+      <a href="/" class="logo">33BOTS</a>
       <nav class="nav__links">
         <div class="nav__dropdown">
           <button class="nav__dropdown-toggle" aria-haspopup="true" aria-expanded="false" type="button">Oferta <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -174,8 +174,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="wynajem-atrakcji-na-imprezy.html">Wszystkie atrakcje</a>
           </div>
         </div>
-        <a href="index.html#o-nas">O nas</a>
-        <a href="index.html#eventy">Eventy</a>
+        <a href="/">O nas</a>
+        <a href="/#eventy">Eventy</a>
         <a href="blog.html">Blog</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -185,7 +185,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main>
 
   <nav class="crumbs" aria-label="Okruszki" style="max-width:1200px; margin:0 auto; padding:calc(var(--s8) + 48px) var(--s5) 0; font-size:0.78rem; letter-spacing:0.02em;">
-    <a href="index.html" style="color:var(--text-3); text-decoration:none;">Strona główna</a> <span aria-hidden="true" style="color:var(--text-3);">›</span> <span style="color:var(--text-2);">{crumb}</span>
+    <a href="/" style="color:var(--text-3); text-decoration:none;">Strona główna</a> <span aria-hidden="true" style="color:var(--text-3);">›</span> <span style="color:var(--text-2);">{crumb}</span>
   </nav>
 
   <div class="mobile-menu" id="mobileMenu">
@@ -194,8 +194,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="oferta-konferencje.html" class="mobile-menu__sub">Konferencje i Gale</a>
     <a href="oferta-dni-otwarte.html" class="mobile-menu__sub">Dni otwarte i showroomy</a>
     <a href="wynajem-atrakcji-na-imprezy.html" class="mobile-menu__sub">Wszystkie atrakcje</a>
-    <a href="index.html#o-nas">O nas</a>
-    <a href="index.html#eventy">Eventy</a>
+    <a href="/">O nas</a>
+    <a href="/#eventy">Eventy</a>
     <a href="blog.html">Blog</a>
     <a href="#kontakt">Kontakt</a>
   </div>
@@ -419,7 +419,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer__inner">
       <div class="footer__brand">
         <span class="logo">33BOTS</span>
-        <p class="footer__tagline"><a href="index.html" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Wynajem robotów humanoidalnych</a> · Polska</p>
+        <p class="footer__tagline"><a href="/" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">Wynajem robotów humanoidalnych</a> · Polska</p>
         <div class="footer__nap">
           <a href="tel:+48531408004" class="footer__nap-item">+48 531 408 004</a>
           <a href="mailto:kontakt@33bots.pl" class="footer__nap-item">kontakt@33bots.pl</a>
@@ -430,7 +430,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="wynajem-atrakcji-na-imprezy.html">Atrakcje na event</a>
         <a href="realizacje-wideo.html">Realizacje</a>
         <a href="case-study-lexai.html">Case study</a>
-        <a href="index.html#o-nas">O nas</a>
+        <a href="/">O nas</a>
         <a href="blog.html">Blog</a>
         <a href="#kontakt">Kontakt</a>
       </div>

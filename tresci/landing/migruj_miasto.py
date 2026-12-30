@@ -163,7 +163,7 @@ def migruj(adres):
 <main>
 <section class="hero l-hero" aria-labelledby="strona-h1">
   <div class="hero__text">
-    <nav class="l-okruchy" aria-label="Okruszki"><a href="index.html">Strona główna</a> <span aria-hidden="true">›</span> <span>{okruch}</span></nav>
+    <nav class="l-okruchy" aria-label="Okruszki"><a href="/">Strona główna</a> <span aria-hidden="true">›</span> <span>{okruch}</span></nav>
     <p class="label">{eyebrow}</p>
     <h1 id="strona-h1" class="l-h1">{h1}</h1>
     <p class="lead">{czysc(sub)}</p>

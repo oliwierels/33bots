@@ -46,8 +46,8 @@ for (const plik of ARTYKULY) {
     expect(kotwice.length).toBeGreaterThanOrEqual(4);
     for (const id of kotwice) expect(await page.locator(`[id="${id}"]`).count(), id).toBe(1);
 
-    // menu i stopka jak na stronie głównej, linki menu prowadzą na index.html
-    expect(await page.locator('.nav__menu a').evaluateAll((a) => a.every((x) => x.getAttribute('href').startsWith('index.html#') || x.getAttribute('href').endsWith('.html')))).toBe(true);
+    // menu i stopka jak na stronie głównej, linki menu prowadzą na stronę główną („/#…”)
+    expect(await page.locator('.nav__menu a').evaluateAll((a) => a.every((x) => x.getAttribute('href').startsWith('/#') || x.getAttribute('href').endsWith('.html')))).toBe(true);
     await expect(page.locator('.stopka__poradnik a')).toHaveCount(6);
     await expect(page.locator('#cookies')).toHaveCount(1);
 

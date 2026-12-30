@@ -37,9 +37,9 @@ GTM_BODY = wycinek('<!-- Google Tag Manager (noscript) -->', '<!-- End Google Ta
 STOPKA = wycinek('<footer class="stopka">', '</footer>')
 COOKIES = wycinek('<!-- Baner cookie -->', '</div>')
 ALBACROSS = wycinek('<!-- Albacross -->', '</script>\n<script async src="https://serve.albacross.com/track.js"></script>')
-# Menu strony głównej prowadzi do kotwic — z podstrony te same linki idą na index.html.
+# Menu strony głównej prowadzi do kotwic — z podstrony te same linki idą na „/” (index.html ma 301 na „/”).
 NAV = wycinek('<header class="nav" id="nav">', '</header>')
-NAV = NAV.replace('href="#top"', 'href="index.html"').replace('href="#', 'href="index.html#')
+NAV = NAV.replace('href="#top"', 'href="/"').replace('href="#', 'href="/#')
 
 
 def wymiary(plik):
@@ -197,7 +197,7 @@ def zbuduj(plik_zrodla):
   <article>
     <header class="art__glowa">
       <ol class="okruchy" aria-label="Okruszki">
-        <li><a href="index.html">Strona główna</a></li><li aria-hidden="true">/</li>
+        <li><a href="/">Strona główna</a></li><li aria-hidden="true">/</li>
         <li><a href="blog.html">Blog</a></li><li aria-hidden="true">/</li>
         <li aria-current="page">{d['okruch']}</li>
       </ol>
@@ -229,7 +229,7 @@ def zbuduj(plik_zrodla):
           <h2 class="h2" id="cta-h">{d.get('cta_tytul', 'Sprawdź, czy Twój termin jest wolny')}</h2>
           <p class="body">{d.get('cta_tekst', 'Opisz wydarzenie w kilku zdaniach. Oddzwaniamy zwykle w ciągu 30 minut i podajemy konkretną kwotę. Scenariusz ustalamy w kolejnym kroku.')}</p>
           <div class="art__cta-akcje">
-            <a class="btn btn--akcja" href="index.html#kontakt" data-cta="artykul">Sprawdź termin i cenę <span aria-hidden="true">→</span></a>
+            <a class="btn btn--akcja" href="/#kontakt" data-cta="artykul">Sprawdź termin i cenę <span aria-hidden="true">→</span></a>
             <a class="link" href="tel:+48531408004" data-tel="artykul">+48 531 408 004</a>
             <a class="link" href="tel:+48601499947" data-tel="artykul">+48 601 499 947</a>
           </div>
@@ -249,7 +249,7 @@ def zbuduj(plik_zrodla):
 {STOPKA}
 
 <div class="pasek" id="pasekMobilny">
-  <a class="btn btn--akcja" href="index.html#kontakt" data-cta="sticky">Sprawdź termin <span aria-hidden="true">→</span></a>
+  <a class="btn btn--akcja" href="/#kontakt" data-cta="sticky">Sprawdź termin <span aria-hidden="true">→</span></a>
 </div>
 <div class="pasek-odstep"></div>
 

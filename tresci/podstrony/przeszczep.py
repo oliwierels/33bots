@@ -47,7 +47,7 @@ def naglowek(adres, kontakt):
     panel = '\n'.join(f'      <li><a href="{h}"{biezaca(h, adres)}>{n}</a></li>' for h, n in PANEL)
     return f'''<header class="nav" id="nav">
   <div class="nav__in">
-    <a class="nav__logo" href="index.html" aria-label="33bots – strona główna">33BOTS</a>
+    <a class="nav__logo" href="/" aria-label="33bots – strona główna">33BOTS</a>
     <nav class="nav__menu" aria-label="Główna">
 {menu}
       <a class="nav__drugi" href="wdrozenia.html"{biezaca('wdrozenia.html', adres)}>Zakup i wdrożenia</a>
@@ -119,7 +119,7 @@ def przenies(sciezka):
     if 'href="style.css' not in t:
         return False
     adres = sciezka.name
-    kontakt = '#kontakt' if 'id="kontakt"' in t else 'index.html#kontakt'
+    kontakt = '#kontakt' if 'id="kontakt"' in t else '/#kontakt'
     stary_nag = re.search(r'<header class="nav" id="nav">.*?</header>', t, re.S)
     stare_menu = re.search(r'\s*<div class="mobile-menu" id="mobileMenu">.*?</div>', t, re.S)
     stara_stopka = re.search(r'<footer class="footer">.*?</footer>', t, re.S)

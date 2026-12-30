@@ -470,7 +470,7 @@ def generate_html(city):
 
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="index.html" class="logo">33BOTS</a>
+      <a href="/" class="logo">33BOTS</a>
       <nav class="nav__links">
         <div class="nav__dropdown">
           <span class="nav__dropdown-toggle">Oferta <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -480,9 +480,9 @@ def generate_html(city):
             <a href="oferta-dni-otwarte.html">Dni otwarte i showroomy</a>
           </div>
         </div>
-        <a href="index.html#o-nas">O nas</a>
-        <a href="index.html#eventy">Eventy</a>
-        <a href="index.html#blog">Blog</a>
+        <a href="/">O nas</a>
+        <a href="/#eventy">Eventy</a>
+        <a href="/">Blog</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span></button>
@@ -494,9 +494,9 @@ def generate_html(city):
     <a href="oferta-targi.html" class="mobile-menu__sub">Targi</a>
     <a href="oferta-konferencje.html" class="mobile-menu__sub">Konferencje i Gale</a>
     <a href="oferta-dni-otwarte.html" class="mobile-menu__sub">Dni otwarte i showroomy</a>
-    <a href="index.html#o-nas">O nas</a>
-    <a href="index.html#eventy">Eventy</a>
-    <a href="index.html#blog">Blog</a>
+    <a href="/">O nas</a>
+    <a href="/#eventy">Eventy</a>
+    <a href="/">Blog</a>
     <a href="#kontakt">Kontakt</a>
   </div>
 
@@ -507,7 +507,7 @@ def generate_html(city):
       <p class="hero__sub">{city['hero_sub']}</p>
       <div class="hero__ctas">
         <a href="#kontakt" class="btn-primary">Zarezerwuj termin</a>
-        <a href="index.html#uslugi" class="btn-ghost">Zobacz ofertę ↓</a>
+        <a href="/#uslugi" class="btn-ghost">Zobacz ofertę ↓</a>
       </div>
       <div class="hero__trust">
         <span class="hero__trust-item">✓ Najniższe ceny na rynku</span>
@@ -696,10 +696,10 @@ def generate_html(city):
         <p class="footer__tagline">Wynajem robotów humanoidalnych · Polska</p>
       </div>
       <div class="footer__links">
-        <a href="index.html#uslugi">Usługi</a>
-        <a href="index.html#o-nas">O nas</a>
-        <a href="index.html#eventy">Eventy</a>
-        <a href="index.html#blog">Blog</a>
+        <a href="/#uslugi">Usługi</a>
+        <a href="/">O nas</a>
+        <a href="/#eventy">Eventy</a>
+        <a href="/">Blog</a>
         <a href="#kontakt">Kontakt</a>
       </div>
       <div class="footer__right">
